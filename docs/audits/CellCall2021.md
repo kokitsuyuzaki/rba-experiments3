@@ -19,3 +19,8 @@
 - ST→SSC で expr_l_r>0 は 39 対。Table S3 の CellCall 選択 47 対のうち 39 対と一致し、余分はゼロ。欠けた 8 対（AMH–BMPR1B, BMP8B–BMPR1A/1B/2, EFNB1/2–EPHB4/6）は全データとの差による可能性があるが、確認できない（推定で埋めない）。
 - 159 行の文献ラベルに対する再実行連続スコアの AUC = 0.677（原著本文 0.731）。非選択行は同点 0 のため原著 ROC とは比較不能。`results/tables/cellcall_rerun_example.tsv`、図元 `results/plot_data/cellcall_tableS3_with_rerun_score.tsv`。
 - 監査上の主要点は不変: (i) 比較は CellCall の 1,141 LR を他 4 手法へ事前投入（H）、(ii) 正解は各手法選択の和集合に対する事後文献キュレーション（経路C; 非選択の LR は評価対象外）、(iii) Fisher p の CPDB/CellChat 入れ替わり。
+
+## 評価標本・ラベルの他論文での再利用（2026-12-27）
+- DeepCCI（2023, Data S6）: 159 行・79 正例・CellCall 列が Table S3 と完全一致。他手法列は DeepCCI 側で再実行（iTALK 22, SCSR 93, CellChat 49 等）だが評価行は CellCall 論文の 5 手法和集合に固定。
+- TFActProfiler（2026, Fig.2G–H）: "Following prior work [CellCall, VGAE-CCI]"。prior ファイル（LR, literature）は非公開。詳細 docs/audits/TFActProfiler2026.md。
+- 台帳: results/tables/leakage_ledger.tsv
