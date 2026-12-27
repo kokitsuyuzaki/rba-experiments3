@@ -180,3 +180,14 @@ def interval_class(lo, hi, delta_) -> str:
     if -delta_ <= lo and hi <= delta_:
         return "equivalent"
     return "inconclusive"
+
+
+def auroc(y, s) -> float:
+    """AUROC with ties counted 0.5 (Mann-Whitney). NaN if all labels identical."""
+    import numpy as np
+    from scipy.stats import rankdata
+    y = np.asarray(y, dtype=float); s = np.asarray(s, dtype=float)
+    npos = int((y == 1).sum()); nneg = int((y == 0).sum())
+    if npos == 0 or nneg == 0: return float("nan")
+    r = rankdata(s)
+    return float((r[y == 1].sum() - npos * (npos + 1) / 2) / (npos * nneg))

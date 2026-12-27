@@ -161,3 +161,10 @@ def test_verdict():
     assert interval_class(0.03, 0.05, 0.02) == "improved"
     assert interval_class(-0.01, 0.01, 0.02) == "equivalent"
     assert interval_class(-0.01, 0.05, 0.02) == "inconclusive"
+
+
+def test_auroc_ties_and_degenerate():
+    from rba3.metrics import auroc
+    assert auroc([1, 0, 1, 0], [1, 1, 1, 1]) == 0.5
+    assert auroc([1, 1, 0], [3, 2, 1]) == 1.0
+    import math; assert math.isnan(auroc([1, 1], [1, 2]))
