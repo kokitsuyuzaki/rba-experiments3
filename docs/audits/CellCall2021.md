@@ -12,3 +12,10 @@
 
 ## 次
 - 原データ（ref 42 ヒト精巣 scRNA-seq）と CellCall 同梱 1,141 LR を取得し、5 手法を再実行して Fig. 6C ROC を復元。共通候補内の TF項 ON/OFF（CellCall の下流乗数=1）。DeepCCI（04）・TFActProfiler との標本・文献の共通性を実測。
+
+## 再実行（2026-12-27）
+- CellCall commit c40f1e6（2021-07-07, 出版前最後）。環境パッチ: NAMESPACE の enrichplot::plot_grid → cowplot::plot_grid（作図のみ, patches/CellCall2021/README.md）。
+- 入力: パッケージ同梱 example_Data（366 細胞, ST/SSC/SPGing/SPGed の 4 型, Wang 2018 精巣由来と README 記載）。原著 Fig.6 は 15 細胞型の全データで実行されており、入力が異なる。README 既定パラメータ（TransCommuProfile: pValueCor 0.05, CorValue 0.1, p.adjust 0.05, median, probs 0.75, weighted, IS_core TRUE）。
+- ST→SSC で expr_l_r>0 は 39 対。Table S3 の CellCall 選択 47 対のうち 39 対と一致し、余分はゼロ。欠けた 8 対（AMH–BMPR1B, BMP8B–BMPR1A/1B/2, EFNB1/2–EPHB4/6）は全データとの差による可能性があるが、確認できない（推定で埋めない）。
+- 159 行の文献ラベルに対する再実行連続スコアの AUC = 0.677（原著本文 0.731）。非選択行は同点 0 のため原著 ROC とは比較不能。`results/tables/cellcall_rerun_example.tsv`、図元 `results/plot_data/cellcall_tableS3_with_rerun_score.tsv`。
+- 監査上の主要点は不変: (i) 比較は CellCall の 1,141 LR を他 4 手法へ事前投入（H）、(ii) 正解は各手法選択の和集合に対する事後文献キュレーション（経路C; 非選択の LR は評価対象外）、(iii) Fisher p の CPDB/CellChat 入れ替わり。

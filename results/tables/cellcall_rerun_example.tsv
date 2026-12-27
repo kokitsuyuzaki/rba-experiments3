@@ -1,0 +1,2 @@
+paper_id	dataset	cellcall_commit	n_tableS3_cellcall	n_rerun_selected	n_overlap	rerun_support_rate	reported_support_rate	auc_rerun_continuous	auc_reported_text	provenance	implementation	note
+CellCall2021	cellcall example_Data (366 cells, ST/SSC/SPGing/SPGed)	c40f1e6	47	39	39	0.8461538461538461	0.8723404255319149	0.6765822784810127	0.731	rerun	patched(env)	paper used full 15-cell-type testis data; example subset; missing 8: AMH-BMPR1B,BMP8B-BMPR1A/1B/2,EFNB1/2-EPHB4/6
