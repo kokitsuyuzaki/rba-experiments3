@@ -1,0 +1,8 @@
+tool	stage	n	in_scsr_LRdb	in_LRBase110	note
+SingleCellSignalR	measurable	3	3	2	both genes in data
+scTensor	measurable	84	2	84	both genes in Entrez rows
+SingleCellSignalR	scored_paracrine	2	2	1	
+SingleCellSignalR	selected_paracrine_LRscore>0.5	2	2	1	
+scTensor	selected_report_seed6	19	0	19	union over selected core elements
+TableS2	scTensor_rows	14	0	14	
+TableS2	SingleCellSignalR_rows	2	2	1	

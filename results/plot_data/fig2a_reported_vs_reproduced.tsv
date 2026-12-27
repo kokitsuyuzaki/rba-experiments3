@@ -1,0 +1,22 @@
+case	reported	reproduced	provenance
+Liu 2022 A3 DES (16 tools + baseline)	-0.5530844633316381	-0.553084463331638	reaggregated
+Liu 2022 A3 DES (16 tools + baseline)	-0.0712441877730907	-0.07124418777309069	reaggregated
+Liu 2022 A3 DES (16 tools + baseline)	-0.9371123968974774	-0.9371123968974773	reaggregated
+Liu 2022 A3 DES (16 tools + baseline)	-0.17269948717878936	-0.1726994871787893	reaggregated
+Liu 2022 A3 DES (16 tools + baseline)	-0.4363439772305661	-0.436343977230566	reaggregated
+Liu 2022 A3 DES (16 tools + baseline)	-0.6110858962981649	-0.6110858962981648	reaggregated
+Liu 2022 A3 DES (16 tools + baseline)	-0.29193259142647554	-0.2919325914264754	reaggregated
+Liu 2022 A3 DES (16 tools + baseline)	-0.06483364439514856	-0.06483364439514851	reaggregated
+Liu 2022 A3 DES (16 tools + baseline)	-0.7046309475860039	-0.7046309475860038	reaggregated
+Liu 2022 A3 DES (16 tools + baseline)	-0.35709985440339076	-0.3570998544033907	reaggregated
+Liu 2022 A3 DES (16 tools + baseline)	-0.34153413505647306	-0.3415341350564731	reaggregated
+Liu 2022 A3 DES (16 tools + baseline)	-0.413179417942842	-0.4131794179428419	reaggregated
+Liu 2022 A3 DES (16 tools + baseline)	0.17080554822434	0.17080554822433994	reaggregated
+Liu 2022 A3 DES (16 tools + baseline)	-0.45296378469732623	-0.4529637846973262	reaggregated
+Liu 2022 A3 DES (16 tools + baseline)	-0.35196328148056205	-0.35196328148056194	reaggregated
+Liu 2022 A3 DES (16 tools + baseline)	0.10198002246956112	0.1019800224695612	reaggregated
+CellCall Table S3 support rate (%)	0.8723000000000001	0.8723000000000001	reaggregated
+CellCall Table S3 support rate (%)	0.8148000000000001	0.8148000000000001	reaggregated
+CellCall Table S3 support rate (%)	0.7857	0.7857	reaggregated
+CellCall Table S3 support rate (%)	0.5556	0.5556	reaggregated
+CellCall Table S3 support rate (%)	0.3143	0.3143	reaggregated
