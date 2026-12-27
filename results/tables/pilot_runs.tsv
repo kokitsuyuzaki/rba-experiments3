@@ -1,0 +1,11 @@
+run_id	method	db_condition	db_id	feature_state	status	n_injected	n_selected_events	n_selected_ips	selected_sha16	des_liu999	n_ctp_liu999	panel_size_liu999	des_common_h	n_ctp_common_h	panel_size_common_h
+pilotA3_cc_native_triMean	CellChat	N	cellchat_v1.0.0	triMean	done	1945.0	2784	294.0	f21aa2a0ab63f644	-0.07124418777309069	15	999.0	0.04285652373867295	15	153.0
+pilotA3_cc_native_mean	CellChat	N	cellchat_v1.0.0	mean	done	1945.0	6911	991.0	210b8ac7e790eeb4	-0.14589901716312736	15	999.0	-0.15178350789181097	15	153.0
+pilotA3_cc_common_triMean	CellChat	H	common_mono_cc_scsr	triMean	done	569.0	1011	123.0	ff1d1e61c28e3b95	-0.49436786609263816	15	999.0	-0.0011202346235178796	15	153.0
+pilotA3_cc_common_mean	CellChat	H	common_mono_cc_scsr	mean	done	569.0	1646	267.0	eae4299b15498495	-0.4344411413088477	15	999.0	-0.15178350789181097	15	153.0
+pilotA3_cc_scsrdb_triMean	CellChat	X	scsr_LRdb_v1.0.0	triMean	done	3239.0	9522	828.0	442be81ae0ccb7cd	-0.31784955667101167	15	999.0	-0.13014255977781122	15	153.0
+pilotA3_scsr_native	SingleCellSignalR	N	scsr_LRdb_v1.0.0	default	done	3239.0	9445	985.0	cacc929d1fec7b9d	-0.35196328148056194	15	999.0	0.2415497571514931	15	153.0
+pilotA3_scsr_ccmono	SingleCellSignalR	X	cellchat_v1.0.0_mono	default	done	1010.0	1838	249.0	67b75e871259ff10	-0.06290363138288156	15	999.0	0.2415497571514931	15	153.0
+pilotA3_scsr_common	SingleCellSignalR	H	common_mono_cc_scsr	default	done	569.0	817	111.0	a5709565e385b4b8	-0.41689332768480747	15	999.0	0.2415497571514931	15	153.0
+liu_released_cc	CellChat	R	liu_released	default	released		2784			-0.07124418777309069	15		0.04285652373867295	15	
+liu_released_scr	SingleCellSignalR	R	liu_released	default	released		9445			-0.35196328148056194	15		0.2415497571514931	15	
