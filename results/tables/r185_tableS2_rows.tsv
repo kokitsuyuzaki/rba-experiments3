@@ -1,0 +1,49 @@
+tool	row	ligand	receptor	lrbase_version	ligand_id	receptor_id	ligand_alias_ids	receptor_alias_ids	in_scsr_LRdb_LtoR	in_scsr_LRdb_RtoL	in_lrbase_LtoR	in_lrbase_RtoL	lrbase_sourcedb
+scTensor	1	LGALS1	S100A6	1.0.0	3956	6277			False	False	False	False	
+scTensor	2	CXCL10	IFITM3	1.0.0	3627	10410			False	False	False	False	
+scTensor	3	DCN	PDGFRA	1.0.0	1634	5156			False	False	True	False	SWISSPROT_STRING
+scTensor	4	COL3A1	PDGFRA	1.0.0	1281	5156			False	False	False	False	
+scTensor	5	COL1A1	PDGFRA	1.0.0	1277	5156			False	False	False	False	
+scTensor	6	COL1A1	ENG	1.0.0	1277	2022			False	False	False	False	
+scTensor	7	DCN	PDGFRB	1.0.0	1634	5159			False	False	True	False	SWISSPROT_STRING
+scTensor	8	CXCL10	GNG11	1.0.0	3627	2791			False	False	True	False	SWISSPROT_STRING,TREMBL_STRING
+scTensor	9	DCN	GPC3	1.0.0	1634	2719			False	False	True	False	TREMBL_STRING
+scTensor	10	COL3A1	PDGFRB	1.0.0	1281	5159			False	False	True	False	SWISSPROT_STRING
+scTensor	11	COL1A1	PDGFRB	1.0.0	1277	5159			False	False	True	False	SWISSPROT_STRING
+scTensor	12	IGFBP5	GPC3	1.0.0	3488	2719			False	False	False	False	
+scTensor	13	SPARCL1	GPC3	1.0.0	8404	2719			False	False	False	False	
+scTensor	14	COL1A2	PDGFRA	1.0.0	1278	5156			False	False	False	False	
+SingleCellSignalR	1	PTN	PTPRZ1	1.0.0	5764	5803			True	False	True	False	DLRP
+SingleCellSignalR	2	LGALS1	CD69	1.0.0	3956	969			True	False	False	False	
+scTensor	1	LGALS1	S100A6	1.1.0	3956	6277			False	False	True	False	SWISSPROT_STRING
+scTensor	2	CXCL10	IFITM3	1.1.0	3627	10410			False	False	True	False	SWISSPROT_STRING
+scTensor	3	DCN	PDGFRA	1.1.0	1634	5156			False	False	True	False	SWISSPROT_STRING
+scTensor	4	COL3A1	PDGFRA	1.1.0	1281	5156			False	False	True	False	SWISSPROT_STRING
+scTensor	5	COL1A1	PDGFRA	1.1.0	1277	5156			False	False	True	False	SWISSPROT_STRING
+scTensor	6	COL1A1	ENG	1.1.0	1277	2022			False	False	True	False	SWISSPROT_STRING
+scTensor	7	DCN	PDGFRB	1.1.0	1634	5159			False	False	True	False	SWISSPROT_STRING
+scTensor	8	CXCL10	GNG11	1.1.0	3627	2791			False	False	True	False	SWISSPROT_STRING,TREMBL_STRING
+scTensor	9	DCN	GPC3	1.1.0	1634	2719			False	False	True	False	SWISSPROT_STRING,TREMBL_STRING
+scTensor	10	COL3A1	PDGFRB	1.1.0	1281	5159			False	False	True	False	SWISSPROT_STRING
+scTensor	11	COL1A1	PDGFRB	1.1.0	1277	5159			False	False	True	False	SWISSPROT_STRING
+scTensor	12	IGFBP5	GPC3	1.1.0	3488	2719			False	False	True	False	SWISSPROT_STRING
+scTensor	13	SPARCL1	GPC3	1.1.0	8404	2719			False	False	True	False	SWISSPROT_STRING
+scTensor	14	COL1A2	PDGFRA	1.1.0	1278	5156			False	False	True	False	SWISSPROT_STRING
+SingleCellSignalR	1	PTN	PTPRZ1	1.1.0	5764	5803			True	False	True	False	DLRP
+SingleCellSignalR	2	LGALS1	CD69	1.1.0	3956	969			True	False	False	False	
+scTensor	1	LGALS1	S100A6	1.2.0	3956	6277			False	False	True	False	SWISSPROT_STRING
+scTensor	2	CXCL10	IFITM3	1.2.0	3627	10410			False	False	True	False	SWISSPROT_STRING
+scTensor	3	DCN	PDGFRA	1.2.0	1634	5156			False	False	True	False	SWISSPROT_STRING
+scTensor	4	COL3A1	PDGFRA	1.2.0	1281	5156			False	False	True	False	SWISSPROT_STRING
+scTensor	5	COL1A1	PDGFRA	1.2.0	1277	5156			False	False	True	False	SWISSPROT_STRING
+scTensor	6	COL1A1	ENG	1.2.0	1277	2022			False	False	True	False	SWISSPROT_STRING
+scTensor	7	DCN	PDGFRB	1.2.0	1634	5159			False	False	True	False	SWISSPROT_STRING
+scTensor	8	CXCL10	GNG11	1.2.0	3627	2791			False	False	True	False	SWISSPROT_STRING,TREMBL_STRING
+scTensor	9	DCN	GPC3	1.2.0	1634	2719			False	False	True	False	SWISSPROT_STRING,TREMBL_STRING
+scTensor	10	COL3A1	PDGFRB	1.2.0	1281	5159			False	False	True	False	SWISSPROT_STRING
+scTensor	11	COL1A1	PDGFRB	1.2.0	1277	5159			False	False	True	False	SWISSPROT_STRING
+scTensor	12	IGFBP5	GPC3	1.2.0	3488	2719			False	False	True	False	SWISSPROT_STRING
+scTensor	13	SPARCL1	GPC3	1.2.0	8404	2719			False	False	True	False	SWISSPROT_STRING
+scTensor	14	COL1A2	PDGFRA	1.2.0	1278	5156			False	False	True	False	SWISSPROT_STRING
+SingleCellSignalR	1	PTN	PTPRZ1	1.2.0	5764	5803			True	False	True	False	DLRP
+SingleCellSignalR	2	LGALS1	CD69	1.2.0	3956	969			True	False	False	False	

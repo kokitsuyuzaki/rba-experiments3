@@ -1,0 +1,6 @@
+method	n_selected	n_supported	support_rate_pct	fisher_p_vs_CellCall	reported_n	reported_rate_pct	reported_p	binary_auc_on_union	reported_auc	universe
+CellCall	47	41	87.23		47	87.23		0.721993670886076	0.731	union of 5 tools' selections (n=159; labelled supported=79)
+CellPhoneDB	54	44	81.48	0.5862708722320561	54	81.48	0.396	0.7159810126582278	0.725	union of 5 tools' selections (n=159; labelled supported=79)
+CellChat	42	33	78.57	0.39588708235515746	42	78.57	0.586	0.6526107594936709	0.68	union of 5 tools' selections (n=159; labelled supported=79)
+iTALK	63	35	55.56	0.0003700453141396948	63	55.56	0.00037	0.5465189873417722	0.691	union of 5 tools' selections (n=159; labelled supported=79)
+SingleCellSignalR	70	22	31.43	1.5515230716765825e-09	70	31.43	1.5e-09	0.3392405063291139	0.586	union of 5 tools' selections (n=159; labelled supported=79)

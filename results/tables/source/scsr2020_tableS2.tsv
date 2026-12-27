@@ -1,0 +1,17 @@
+paper_id	panel_id	tool	row	ligand_original	receptor_original	provenance	source_location
+SCSR2020	TableS2	scTensor	1	LGALS1	S100A6	digitized	supp PDF p21 image (SCSignalR-supplementary.pdf)
+SCSR2020	TableS2	scTensor	2	CXCL10	IFITM3	digitized	supp PDF p21 image
+SCSR2020	TableS2	scTensor	3	DCN	PDGFRA	digitized	supp PDF p21 image
+SCSR2020	TableS2	scTensor	4	COL3A1	PDGFRA	digitized	supp PDF p21 image
+SCSR2020	TableS2	scTensor	5	COL1A1	PDGFRA	digitized	supp PDF p21 image
+SCSR2020	TableS2	scTensor	6	COL1A1	ENG	digitized	supp PDF p21 image
+SCSR2020	TableS2	scTensor	7	DCN	PDGFRB	digitized	supp PDF p21 image
+SCSR2020	TableS2	scTensor	8	CXCL10	GNG11	digitized	supp PDF p21 image
+SCSR2020	TableS2	scTensor	9	DCN	GPC3	digitized	supp PDF p21 image
+SCSR2020	TableS2	scTensor	10	COL3A1	PDGFRB	digitized	supp PDF p21 image
+SCSR2020	TableS2	scTensor	11	COL1A1	PDGFRB	digitized	supp PDF p21 image
+SCSR2020	TableS2	scTensor	12	IGFBP5	GPC3	digitized	supp PDF p21 image
+SCSR2020	TableS2	scTensor	13	SPARCL1	GPC3	digitized	supp PDF p21 image
+SCSR2020	TableS2	scTensor	14	COL1A2	PDGFRA	digitized	supp PDF p21 image
+SCSR2020	TableS2	SingleCellSignalR	1	PTN	PTPRZ1	digitized	supp PDF p21 image
+SCSR2020	TableS2	SingleCellSignalR	2	LGALS1	CD69	digitized	supp PDF p21 image
