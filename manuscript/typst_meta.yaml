@@ -1,0 +1,5 @@
+papersize: a4
+fontsize: 10pt
+margin:
+  x: 2cm
+  y: 2cm
