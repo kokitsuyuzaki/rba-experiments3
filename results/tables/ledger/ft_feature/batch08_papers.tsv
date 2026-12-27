@@ -1,0 +1,29 @@
+pmid	doi	pmcid	seed_id	eligible_feature	exclusion_reason	method_name	layer	fulltext_source	code_url	n_claims	notes
+31819264	10.1038/s41592-019-0667-5		CCI121	yes		NicheNet	peer_reviewed	abstract_only	https://github.com/saeyslab/nichenetr	2	No PMC copy; publisher site blocked (503); no bioRxiv preprint located via Europe PMC/Crossref
+33597522	10.1038/s41467-021-21246-9	PMC7889871	CCI019	yes		CellChat	peer_reviewed	PMC_xml+supplement	https://github.com/sqjin/CellChat	13	Supplementary Information and peer review file read
+35255944	10.1186/s13059-022-02629-7	PMC8900372	CCI190	yes		TraSig	peer_reviewed	PMC_xml+supplement	https://github.com/doraadong/TraSig	5	
+35983234	10.1016/j.csbj.2022.07.047	PMC9364093	CCI074	yes		dsCellNet	peer_reviewed	PMC_xml+supplement	https://github.com/songzh523/dsCellNet	5	Abstract claims simulation accuracy; no simulation found
+36824286	10.1016/j.isci.2023.106025	PMC9941206	CCI174	yes		SPRUCE	peer_reviewed	PMC_xml+supplement	https://github.com/causalpathlab/spruceTopic	5	No comparisons with variants or other methods
+37660148	10.1038/s42003-023-05283-2	PMC10475079	CCI188	yes		TimeTalk	peer_reviewed	PMC_xml+supplement	https://github.com/ChengLiLab/TimeTalk	4	
+	10.1016/j.eng.2023.12.004		CCI137	yes		scCrossTalk	peer_reviewed	publisher_html	unknown (GitHub link in text not resolved)	2	Biological application paper (liver transplantation) introducing scCrossTalk tool; no component benefit claimed; no PMID in batch
+38858414	10.1038/s41540-024-00391-z		CCI206	yes		interFLOW	peer_reviewed	preprint (Research Square v1 PDF)	https://github.com/madilabcode/interFLOW	5	Published version (npj Syst Biol Appl) blocked; preprint v1 used, may differ from VoR
+39581873	10.1093/bib/bbae619	PMC11586124	CCI191	yes		VGAE-CCI	peer_reviewed	PMC_xml+supplement	https://github.com/zhangxiangz/VGAECCI	6	
+40149878	10.3390/biom15030342	PMC11940051	CCI028	yes		CellGAT	peer_reviewed	PMC_xml+supplement	https://github.com/wuzhenao/CellGAT	4	Database description text (5786 human / 4806 mouse LR pairs) identical to VGAE-CCI SCTDB text; supplementary CSV files have identical byte sizes to VGAE-CCI Supplementary Data 1/2 (recorded as fact only)
+40501363	10.1242/jcs.263927	PMC12276803	CCI101	yes		MatriCom	peer_reviewed	PMC_xml+supplement	https://github.com/Izzilab/MatriCom	3	Supplementary PDF, Tables S1-S8 list and review history checked
+PMC12699777	10.1093/bib/bbaf631.016	PMC12699777	CCI038	yes		CellSigFlow	other	PMC_xml	none	5	Conference abstract; Spearman results table missing from XML
+41877186	10.1186/s13059-026-04043-9	PMC13134144	CCI135	yes		scComm	peer_reviewed	PMC_xml+supplement	https://github.com/ZijieJin/scComm	7	Factorial weight ablation (Fig2c,d)
+42271087	10.1038/s41588-026-02624-9	PMC13263138	CCI062	yes		CytoSignal	peer_reviewed	PMC_xml+supplement	https://github.com/welch-lab/CytoSignal	8	Supp Note 3 ablations read
+42926374	10.64898/2026.09.30.755742		CCI086	yes		HyperCom	preprint	preprint (bioRxiv v1 full text)	https://github.com/pawelab/HyperCom	7	Supplementary figures PDF not downloaded; legends in text used
+PPR1228043	10.64898/2026.01.22.701166		CCI216	yes		HARMONIC	preprint	preprint (bioRxiv v3 full text+PDF)	https://github.com/JYX-111/HARMONIC	8	Supplement not available
+35302849	10.1126/sciadv.abi4757	PMC8932661		yes		REMI	peer_reviewed	PMC_xml+supplement	https://github.com/plevritis-lab/REMI	5	
+38225383	10.1038/s44320-023-00006-5	PMC10897385		yes		ISCHIA	peer_reviewed	PMC_xml+supplement	https://github.com/ati-lz/ISCHIA	5	Peer review file checked
+39975391	10.1101/2025.01.27.635115			yes		FastCCC	preprint	preprint (bioRxiv v1 full text)	https://github.com/Svvord/FastCCC	5	Later published (Nat Commun); preprint v1 audited
+40806243	10.3390/ijms26157110	PMC12345837		yes		PriorCCI	peer_reviewed	PMC_xml	https://github.com/nccpai/PriorCCI	3	No supplementary files listed
+41701761	10.1371/journal.pcbi.1013973	PMC12928580		yes		Driver2Comm	peer_reviewed	PMC_xml+supplement	https://github.com/huBioinfo/Driver2Comm	3	S1 Text (Notes A-E) read
+42465270	10.64898/2026.07.06.736800			yes		SOAAR	preprint	preprint (bioRxiv v1 full text)	https://github.com/pkhatri94/SOAAR	5	
+32353146	10.1093/bioinformatics/btaa282			yes		CiteFuse	peer_reviewed	preprint (bioRxiv v1 full text)	http://SydneyBioX.github.io/CiteFuse/	2	Multi-modal CITE-seq toolkit; LR module is one component; published version not accessed
+37162916	10.1101/2023.04.28.538731			yes		LIANA+Tensor-cell2cell	preprint	preprint (bioRxiv v1 full text)	https://ccc-protocols.readthedocs.io/	3	Protocol paper; claims rely on cited prior work; no new evaluations of components
+38870559	10.1016/j.compbiolchem.2024.108127			uncertain	No full text; abstract lists LR identification among tasks	STPDA	peer_reviewed	abstract_only	unknown	1	Abstract only
+39898810	10.1093/bioinformatics/btaf027	PMC11829803		no	Task is trajectory inference; CCI (from CellChat) is an input feature, benefit evaluated on pseudotime accuracy	TICCI	peer_reviewed	PMC_xml+supplement	https://github.com/mine41/TICCI	0	Fig5 CCI weight 0 vs optimum changes PAS 0.6349->0.7137 (HSMM), 0.7934->0.9005 (AT2): trajectory endpoint, not CCI
+40670711	10.1038/s41587-025-02688-8			no	Task is spatial RNA velocity / cell fate; preprint v1 contains no LR/CCI inference component	TopoVelo	peer_reviewed	preprint (bioRxiv v1 full text)	unknown	0	Published abstract mentions dependencies correlating with LR gene expression (interpretation); VoR blocked
+42779625	10.64898/2026.09.12.751186			yes		SCIRA	preprint	preprint (bioRxiv v1 full text)	not yet available (stated: upon publication)	4	SCIRA is one of three tools in a cohort study

@@ -141,11 +141,29 @@ In a pre-specified reimplementation (TX1; `docs/amendments.md` A003), adding the
 
 ![Evaluation information in the Sertoli→SSC benchmark. (A) Exposure routes per paper. (B) Route D: AUROC per resource as distributed and after adding the evaluated pairs (TX1 reimplementation).](../results/figures/fig3_evaluation_information.pdf)
 
-### Within-method component evidence *[pending]*
+### Few component claims are tested by a direct ablation (Fig. 5)
 
-The feature-population audit (341 records: 274 screened plus 67 seed methods) is in progress. It will report D1/D2/P/N/U per claim, the direct-comparison rate (D1+D2)/K with bounds including U, and rates by component category A–Z.
+The feature population comprised 341 records (274 screened plus 67 seed methods); 281 were eligible, 38 uncertain and 22 excluded. Eligible papers made 1,398 component claims. Of these, 97 were not applicable (X) and 67 could not be determined (U, mostly without full text), leaving K = 1,234 determinable claims:
 
-Among cases audited so far, TFActProfiler's claim that the TF term improves AUROC is coded P (confounded ablation), because the evaluation set changes with the TF term.
+| Evidence | Claims | Share of K |
+|---|---|---|
+| D1 direct ablation | 321 | 0.26 |
+| D2 factorial | 0 | 0 |
+| P confounded, other methods only or case study | 576 | 0.47 |
+| N no comparison found | 337 | 0.27 |
+
+The direct-comparison rate (D1+D2)/K was 0.26, with bounds 0.25–0.30 when the U claims are included. The share that could not be separated, (P+N)/K, was 0.74. Only 0.15 of K were direct comparisons whose endpoint matched the claimed benefit, and 0.11 were direct comparisons using evidence independent of the method's inputs.
+
+At paper level, 57% of the 256 papers with at least one determinable claim tested at least one claim directly, and 0.4% tested all of them.
+
+The rate varied by category (Fig. 5A):
+
+- highest for transport/competition (L, 0.54), multimodal inputs (X, 0.52) and graph/deep models (T, 0.47);
+- lowest for multimer/cofactor handling (C, 0/25), proximity-only scoring (H, 0.04), novel-LR prediction (G, 0.07) and directional constraints (W, 0.10).
+
+The 38 uncertain-eligibility papers are reported separately (`results/tables/ablation_rates.tsv`). Coding was AI-assisted and single-pass, and was spot-checked against our manual audits (for example, CellChat's trimean claim is coded D1 in both). Applying the same rules to our own earlier work, the released scTensor (2023) evaluation code chooses, for each true pattern, the scTensor output component that best matches the ground truth, whereas every comparator is scored as a single output (`docs/audits/collation_notes.md`).
+
+![Within-method component evidence. (A) Evidence per determinable claim by component category A–Z. (B) Rates over all eligible claims; the bar on the direct rate shows the bounds with U.](../results/figures/fig5_component_evidence.pdf)
 
 ### Component increments depend on the resource and the evaluation design (Fig. 4)
 

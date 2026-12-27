@@ -126,5 +126,85 @@ def fig4():
     a.set_title("B  TF-term increment by evaluation design")
     save(fig, "fig4_db_dependence")
 
+# ---------------- Fig 5: within-method component evidence (feature population) ----------------
+AZ = {"A": "LR expression scoring", "B": "Group representative", "C": "Multimer / cofactor", "D": "Cell-type specificity", "E": "Null / test / speed-up",
+      "F": "Resource extension", "G": "Novel LR prediction", "H": "Proximity / contact only", "I": "Spatial candidate restriction", "J": "Distance weight / co-expression",
+      "K": "Neighbourhood composition", "L": "Transport / diffusion / competition", "M": "Deconvolution / mixing", "N": "Receptor→TF path", "O": "Target genes / response",
+      "P": "Feedback / relay", "Q": "Single cell / subpopulation", "R": "Tensor / many-to-many", "S": "Network / hierarchy", "T": "Graph / deep model",
+      "U": "Condition / individual differences", "V": "Time / pseudotime", "W": "Direction / causal constraint", "X": "Multimodal / histology",
+      "Y": "Special molecules / species", "Z": "Consensus / integration"}
+def fig5():
+    r = pd.read_csv(T / "ablation_rates.tsv", sep="\t")
+    c = r[r.subset.str.startswith("code ")].copy(); c["code"] = c.subset.str[-1]; c["label"] = [f"{k}  {AZ[k]}" for k in c.code]
+    c.to_csv(D / "fig5_ablation_by_code.tsv", sep="\t", index=False)
+    tot = r[r.subset == "claims: eligible papers"].iloc[0]
+    fig, ax = plt.subplots(1, 2, figsize=(11, 5.6), gridspec_kw={"width_ratios": [1.7, 1]})
+    a = ax[0]; c = c.iloc[::-1]; y = np.arange(len(c))
+    parts = [("D1", C1, "D1 direct ablation"), ("P", C2, "P confounded / other methods / case"), ("N", "#9c9c9c", "N none found")]
+    left = np.zeros(len(c))
+    for k, col, lab in parts:
+        v = (c[k] / c.K).values; a.barh(y, v, left=left, color=col, height=0.7, label=lab, edgecolor="white", linewidth=1); left += v
+    for yi, (_, rr) in zip(y, c.iterrows()): a.text(1.01, yi, f"K={rr.K}", va="center", fontsize=6.5, color=INK2)
+    a.set_yticks(y, c.label, fontsize=7); a.set_xlim(0, 1.12); a.set_xlabel("share of determinable claims (K = D1+D2+P+N)")
+    a.legend(loc="upper center", bbox_to_anchor=(0.45, -0.07), ncol=3, fontsize=7); a.grid(axis="y", visible=False)
+    a.set_title(f"A  Evidence per claim by component category (D2 = 0)")
+    a = ax[1]
+    m = [("Direct (D1+D2)/K", tot.direct, (tot.direct_lo, tot.direct_hi)), ("Direct with matching endpoint", tot.direct_with_matching_endpoint, None),
+         ("Direct with independent truth", tot.direct_with_independent_truth, None), ("Non-separable (P+N)/K", tot.nonseparable, None), ("None found N/K", tot.none_found, None)]
+    yy = np.arange(len(m))[::-1]
+    for yi, (lab, v, b) in zip(yy, m):
+        a.barh(yi, v, color=C1 if "Direct" in lab else "#9c9c9c", height=0.6)
+        if b: a.hlines(yi, b[0], b[1], color=INK, lw=1.5)
+        a.text(max(v, b[1] if b else 0) + 0.02, yi, f"{v:.2f}" + (f" [{b[0]:.2f}, {b[1]:.2f}]" if b else ""), va="center", fontsize=7, color=INK)
+    a.set_yticks(yy, [x[0] for x in m], fontsize=7); a.set_xlim(0, 1); a.set_xlabel("share of K"); a.grid(axis="y", visible=False)
+    a.set_title(f"B  All eligible claims (K={int(tot.K)}, U={int(tot.U)})")
+    a.text(0.98, 0.02, "bar on direct: bounds with U\nAI-assisted single-pass coding", transform=a.transAxes, ha="right", va="bottom", fontsize=6.5, color=INK2)
+    save(fig, "fig5_component_evidence")
+
+# ---------------- Fig 6: focus experiments (spatial, multimer, receiver response) ----------------
+def fig6():
+    sp = pd.read_csv(T / "sp1_spatial.tsv", sep="\t").groupby(["task", "condition"]).value.mean().reset_index()
+    sp.to_csv(D / "fig6a_sp1.tsv", sep="\t", index=False)
+    mx = pd.read_csv(T / "mx1_multimer.tsv", sep="\t"); mx = mx[mx.variant.isin(["OFF", "ON_min"]) & (mx.thr == 0.10)]
+    ctl = pd.read_csv(T / "mx1_matched_control.tsv", sep="\t"); ctl = ctl[ctl.thr == 0.10]
+    mx.to_csv(D / "fig6b_mx1.tsv", sep="\t", index=False); ctl.to_csv(D / "fig6b_mx1_control.tsv", sep="\t", index=False)
+    fig, ax = plt.subplots(1, 3, figsize=(12, 3.6))
+    a = ax[0]; tasks = ["celltype_pair", "pair_x_LR", "within_pair_LR_rank"]; conds = ["base", "LR", "prox", "LR_prox", "local"]
+    cols = {"base": "#9c9c9c", "LR": C1, "prox": C2, "LR_prox": C3, "local": C4}
+    x = np.arange(len(tasks)); w = 0.16
+    for i, cnd in enumerate(conds):
+        v = [sp[(sp.task == t) & (sp.condition == cnd)].value.iloc[0] for t in tasks]
+        a.bar(x + (i - 2) * w, v, w * 0.92, color=cols[cnd], label=cnd.replace("_", "+"))
+    a.axhline(0, color=INK2, lw=0.8); a.axhline(0.5, color=INK2, lw=0.6, ls=":")
+    a.set_xticks(x, ["cell-type pair\n(Spearman)", "pair × LR\n(AUROC)", "LR rank within pair\n(mean AUROC)"]); a.grid(axis="x", visible=False)
+    a.set_title("A  SP1: proximity vs LR (one ST section)"); a.legend(fontsize=6.5, ncol=3, loc="lower left")
+    a.text(0.98, 0.98, "truth = spatial consistency", transform=a.transAxes, ha="right", va="top", fontsize=6.5, color=INK2)
+    a = ax[1]; Ks = [50, 100, 250]; x = np.arange(3)
+    off = [mx[(mx.K == k) & (mx.variant == "OFF")].des.iloc[0] for k in Ks]; on = [mx[(mx.K == k) & (mx.variant == "ON_min")].des.iloc[0] for k in Ks]
+    a.bar(x - 0.22, off, 0.2, color=C1, label="OFF (any subunit)"); a.bar(x, on, 0.2, color=C2, label="ON (all subunits, min)")
+    for i, k in enumerate(Ks):
+        g = ctl[ctl.K == k].des; a.vlines(x[i] + 0.22, g.min(), g.max(), color=INK2, lw=1.5); a.scatter([x[i] + 0.22], [g.mean()], color=INK2, s=18, zorder=3)
+    a.scatter([], [], color=INK2, s=18, label="matched random thinning (20 seeds)")
+    a.axhline(0, color=INK2, lw=0.8); a.set_xticks(x, [f"K={k}" for k in Ks]); a.set_ylabel("DES (Liu A3, union panel)"); a.grid(axis="x", visible=False)
+    a.set_title("B  MX1: multimer rule vs matched control"); a.legend(fontsize=6.5, loc="lower left")
+    a = ax[2]
+    rows = []
+    for nm, suf in [("main", ""), ("S1 ≥50 cells", "_S1"), ("S2 generic-adjusted", "_S2")]:
+        f = T / f"cx1_concordance{suf}.tsv"
+        if not f.exists(): continue
+        q = pd.read_csv(f, sep="\t"); q = q[(q.status == "ok") & (q.scope == "native")]
+        for (res, rule), g in q.groupby(["resource", "rule"]): rows.append(dict(analysis=nm, resource=res, rule=rule, mean=g.concordance.mean(), n=len(g)))
+    cx = pd.DataFrame(rows); cx.to_csv(D / "fig6c_cx1.tsv", sep="\t", index=False)
+    res = sorted(cx.resource.unique()); an = list(dict.fromkeys(cx.analysis)); x = np.arange(len(res)); w = 0.8 / (2 * len(an))
+    k = 0
+    for ai, nm in enumerate(an):
+        for rule, col in [("OFF", C1), ("ON", C2)]:
+            v = [cx[(cx.analysis == nm) & (cx.resource == r_) & (cx.rule == rule)]["mean"].iloc[0] for r_ in res]
+            a.bar(x - 0.4 + w * (k + 0.5), v, w * 0.9, color=col, alpha=[1, 0.65, 0.35][ai], label=f"{rule}, {nm}"); k += 1
+    a.axhline(0.5, color=INK2, lw=0.8, ls=":"); a.set_ylim(0.35, 0.75)
+    a.set_xticks(x, [r_.replace("LIANA_", "").replace("_v1", "") for r_ in res], fontsize=7); a.set_ylabel("cell-type rank concordance (mean over cytokines)")
+    a.set_title("C  CX1: receptor score vs held-out response"); a.legend(fontsize=5.8, ncol=2, loc="upper left"); a.grid(axis="x", visible=False)
+    save(fig, "fig6_focus_experiments")
+
 if __name__ == "__main__":
-    fig1(); fig2(); fig3(); fig4(); print("ok")
+    fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); print("ok")
