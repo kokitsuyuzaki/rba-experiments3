@@ -15,3 +15,15 @@
 - アブレーション判定: TF ON/OFF は同一手法内の比較だが評価対象の LR 集合が同時に変化 → **P（confounded_ablation）**。D1 ではない。
 - 経路: B（CellCall と同一標本・同系ラベル）、C（未調査を陰性）、D（評価対を全資源へ投入）。A は未解決。
 - 再実行: cellclass/lr_prior2/ppi_omnipath 非公開のため原著再現は不能。再構成（GSE106487 の細胞型注釈、CellCall Table S3 を prior とみなす, OmniPath 現行版）での TF ON/OFF を同一評価集合で行う計画（provenance=reimplemented, 原著値と混ぜない）。
+
+## TX1 再実装の結果（2026-12-27, docs/amendments.md A003 で事前固定）
+- 表: `results/tables/tx1_auc.tsv`（全条件）, `tx1_delta.tsv`（ΔTF）, `tx1_db_feature.tsv`（ΔN/ΔH）。スコア: `results/plot_data/tx1_scores/`。
+- データは CellCall 同梱の 366 細胞（4 型）で原著の全データではない。PKN は OmniPath 現行版。ラベルは CellCall Table S3。**原著値の再現ではない**。
+- lrscore, 13 資源の中央値:
+  - 原著コード経路（評価対を全資源に投入・未調査=陰性・TF 条件は経路のある受容体のみ）: AUC TF なし 0.673 → TFActProfiler 0.638（ΔTF 中央値 −0.033, 13 資源中 12 で < −0.02）、CollecTRI 0.637。
+  - 評価集合を固定（fixed_path: 両 TF 網で経路がある 159 ラベル対, 全条件同一）: ΔTF −0.077（全資源同値）。
+  - 評価対を投入しない（固有資源の被覆のまま）: orig ΔTF +0.006、fixed159 ΔTF +0.077（10/13 で > +0.02）。
+  - 評価対の投入だけで TF なし AUC 中央値 0.359 → 0.673（経路D の効果が TF 項の増分より大きい）。
+- 評価対を全資源へ投入すると、対ごとのスコア（LRscore）は資源に依存しないため、fixed 集合では 13 資源の AUC・ΔTF が同一になる（資源比較は被覆の比較に帰着）。
+- 共通集合 H（13 資源すべてに含まれる LR）は 10 対のみで退化。ΔH は参考値に留める（事前規則どおり除外はしないが解釈しない）。
+- 結論（この再実装の範囲）: TF 項の増分の符号は、評価対の投入と評価集合の定義で反転する。原著 Fig.2H の「一貫した改善」は、TF 有無で評価集合が異なる設計に依存している可能性がある（原著データ・PKN 非公開のため確認不能）。原著判定は P（confounded_ablation）のまま。

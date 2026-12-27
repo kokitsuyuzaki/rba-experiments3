@@ -1,0 +1,8 @@
+# Manuscript build environment (Quarto + bundled typst for PDF; no LaTeX)
+name: rba3-doc
+channels: [conda-forge]
+dependencies:
+  - quarto
+  - pandoc
+  - python=3.12
+  - pyyaml

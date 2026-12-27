@@ -1,0 +1,42 @@
+name: rba3-doc
+channels:
+  - conda-forge
+dependencies:
+  - _openmp_mutex=4.5
+  - bzip2=1.0.8
+  - ca-certificates=2026.11.20
+  - dart-sass=1.101.0
+  - deno=2.9.8
+  - deno-dom=0.1.41
+  - esbuild=0.28.1
+  - ld_impl_linux-64=2.46.1
+  - libexpat=2.11.0
+  - libffi=3.7.0
+  - libgcc=16.2.0
+  - libgomp=16.2.0
+  - liblzma=5.8.5
+  - libnsl=2.0.1
+  - libpython=3.12.16
+  - libsqlite=3.55.0
+  - libuuid=2.42.4
+  - libxcrypt=4.5.2
+  - libzlib=1.3.2
+  - ncurses=6.6
+  - openssl=3.6.5
+  - packaging=26.4
+  - pandoc=3.10
+  - pip=26.3.1
+  - python=3.12.16
+  - python_abi=3.12
+  - pyyaml=6.0.5
+  - quarto=1.11.10
+  - readline=8.3
+  - setuptools=84.2.1
+  - tk=8.6.13
+  - typst=0.15.1
+  - typst-gather=0.2.4
+  - tzdata=2026e
+  - wheel=0.48.0
+  - yaml=0.2.7
+  - zstd=1.5.7
+prefix: /data/conda/envs/rba3-doc
