@@ -1,0 +1,369 @@
+pmid	between	feature	layer	method_name	data_type	component_codes	reason
+15546423	no	no	other		NA		Lectin binding flow cytometry; not computational CCI inference
+19056770	no	no	other		NA		hES cryopreservation protocol; unrelated
+22263607	no	no	other		NA		Microfluidic coculture device; experimental, not LR inference
+24039562	no	no	other		NA		Cyanobacterial phototaxis modelling; not LR-based CCI inference
+26123352	no	no	other		NA		Imaging device for immunological synapse; experimental
+27303033	no	no	other		NA		Microfluidic lymphocyte pairing assay; experimental
+28303903	no	no	other		NA		3D imaging toolbox for tissue organisation; not LR-based CCI
+29415263	no	uncertain	peer_reviewed	scEpath	scRNA		Trajectory inference method; CCC network only an application mention
+29956252	no	no	other		NA		AFM adhesion force protocol; experimental
+30716091	no	no	other		NA		Somitogenesis noise modelling; unrelated
+31118232	no	no	application		scRNA		Kidney scRNA atlas with LR crosstalk analysis; application
+31691693	no	no	other		NA		Nanofluidic single-cell cytokine assay; experimental
+31767471	no	no	application		scRNA		Breast cancer scRNA checkpoint crosstalk analysis; application
+32170111	no	no	other		NA		Morphology-to-expression prediction; not LR CCI inference
+32353146	no	uncertain	peer_reviewed	CiteFuse	multiomics	X	CITE-seq analysis package; includes LR interaction prediction using protein modality
+32441251	no	no	other		NA		Biophysical LR affinity measurement; experimental
+32579974	no	no	application		mixed		cSCC multimodal atlas; application
+32685006	no	no	application		scRNA		Hair follicle scRNA atlas; application
+33024107	no	yes	peer_reviewed	NATMI	scRNA	F,D,U	NATMI tool with connectomeDB2020; specificity-based edges, condition differences; no comparison in abstract
+33168968	no	no	review		NA		Review of CCI inference methods
+33488673	no	uncertain	peer_reviewed		scRNA	N,V	Approach combining CCC with multilayer gene regulation along EMT trajectory; largely application
+33597522	no	yes	peer_reviewed	CellChat	scRNA	C,S,U	CellChat with heteromeric complexes DB, network/pattern analysis; no comparison in abstract
+33777800	no	no	application		scRNA		BCP-ALL LR prognostic model; application
+33915568	no	no	application		scRNA		COVID-19 lung snRNA atlas; application
+34028626	no	no	application		scRNA		Lung fibrosis EC scRNA with CellPhoneDB; application
+34093817	no	no	application		mixed		Laryngeal cancer prognostic signatures; application
+34326696	no	no	application		scRNA		PASC scRNA study; application
+34445351	no	no	other		spatial		Multiplexed protein imaging technique; not LR inference
+34522794	no	no	application		mixed		PDAC prognostic LR pairs; application
+34853151	no	no	application		spatial		AKI spatial transcriptomics atlas; application
+34921143	no	no	application		scRNA		HNSCC scRNA interactions; application
+35032393	no	uncertain	peer_reviewed	CrossTalkeR	scRNA	S,U	Network analysis/visualisation of LR results contrasting phenotypes; downstream of inference
+35087839	no	no	application		mixed		PDAC crosstalk score; application
+35126346	no	no	application		mixed		Glioblastoma ferroptosis model; celltalker application
+35187133	no	no	application		scRNA		AAA scRNA CCC analysis; application
+35273957	no	no	application	FUNseq	spatial		Spatially annotated scRNA technique; CCC as application
+35302849	no	yes	peer_reviewed	REMI	bulk	S,W	Graph-based LR interaction prediction accounting for LR dependencies; claims accuracy gain
+35451888	no	no	application		scRNA		AAA fibroblast scRNA; application
+35515114	no	no	application		scRNA		Osteosarcoma scRNA analysis; application
+35592331	no	no	application		bulk		HF biomarkers; unrelated to CCI method
+35651625	no	uncertain	peer_reviewed		other		Intercellular CRISPR screen analysis of LR interactions; not expression-based CCI inference
+35709795	no	uncertain	peer_reviewed	DURIAN	scRNA		Imputation method improving recovery of signaling networks; primarily imputation
+35734169	no	no	application		mixed		ccRCC LR pairs; application
+35760817	uncertain	yes	peer_reviewed	Tensor-cell2cell	scRNA	R,U	Tensor decomposition of context-dependent CCC; claims improvement over existing tools
+35822343	yes	no	peer_reviewed		scRNA		Benchmark of nine LR-based CCI tools on 15 scRNA-seq datasets
+35863345	no	no	application		scRNA		Breast hormone-regulated programs inferred from composition covariation; application
+35926463	no	no	application		scRNA		Aged skin wound scRNA CCC; application
+35967449	uncertain	yes	peer_reviewed	STRISH	mixed	H,J,X	[spatial] STRISH spatial validation of LR; compares scRNA vs spatial CCI inference with existing methods
+36153630	no	no	application		scRNA		CNS immune scRNA CXCL16/CXCR6; application
+36223499	no	uncertain	peer_reviewed	SpaGene	spatial	J	[spatial] Spatial pattern method; LR colocalization discovery secondary
+36249427	no	no	application		mixed		LUAD macrophage-tumour LR crosstalk; application
+36254161	no	no	database		scRNA		Alzheimer cell atlas resource with CCI analyses
+36321662	no	no	database		scRNA		TISCH2 data resource with LR module
+36355621	no	no	application		scRNA		Decidual stromal cell scRNA; application
+36458905	no	yes	peer_reviewed	NICHES	mixed	Q,K	Single-cell resolution LR signal proxies, spatial microenvironment; no tool comparison
+36515985	no	no	application		scRNA		Sciatic nerve atlas with CellChat; application
+36653085	no	no	other		NA		NK live-cell imaging; experimental
+36747878	no	no	preprint		multiomics		MI immune-fibroblast crosstalk multiomics; application
+36782103	no	no	application		scRNA		Oral mucosa immune scRNA; application
+36824286	no	yes	peer_reviewed	SPRUCE	scRNA	T,Q	Machine learning composite embedding for cell-pair communication patterns
+36864399	no	no	application		mixed		PDAC macrophage-tumour interactions; application
+36950551	no	no	application		mixed		CDK1 LUAD analysis; application
+37034624	no	yes	preprint	exFINDER	scRNA	O,N	External signal identification via prior pathway knowledge to targets
+37080163	no	yes	peer_reviewed	SpaceMarkers	spatial	K,X	[spatial] Latent-space inference of molecular changes from cell-cell interactions; not LR-based
+37086403	no	uncertain	peer_reviewed		mixed	S	Division-of-labor theory; proposes LR network construction method between specialist cells
+37144485	yes	yes	peer_reviewed	BulkSignalR	mixed	N,E,O	[spatial] LR with downstream pathways for bulk/ST; compared with other ST packages
+37162929	no	no	preprint		scRNA		ICI myocarditis macrophages; application
+37179249	no	no	application		mixed		Sepsis pyroptosis diagnostic model; application
+37216267	uncertain	yes	peer_reviewed	CellEnBoost	scRNA	G	Boosting LRI prediction for CCC; best AUC vs LRI predictors; case agreement with iTALK
+37288243	no	no	review		scRNA		Review of scRNA-seq pipelines including CCC
+37357444	no	no	application		scRNA		Actinic keratosis scRNA; application
+37403821	no	uncertain	peer_reviewed	TALKIEN	other	S,N	Web tool for LR network analysis and downstream pathways; largely analysis/visualisation
+37441593	no	no	application		scRNA		GBM hypoxia regulators; not CCI method
+37470778	no	no	application		scRNA		AML niche signaling scRNA; application
+37510272	uncertain	yes	peer_reviewed	BATCOM	spatial	J,W,E	[spatial] Bayesian Tweedie model with distances; compared with existing algorithms (unnamed)
+37547470	yes	no	peer_reviewed	RobustCCC	scRNA		Robustness evaluation framework integrating 14 CCC methods on simulated data
+37603589	no	uncertain	peer_reviewed	STREAK	scRNA	A,X	Receptor abundance estimation for scRNA-seq supporting CCI quantification; outperforms abundance estimators
+37645816	no	no	preprint		scRNA		Retina intercellular communication atlas; application
+37691661	no	no	application		scRNA		Lung cancer macrophage scRNA; application
+37725104	no	no	application		scRNA		COVID-19/SLE immune analysis; application
+37776237	no	no	application		mixed		Ovarian cancer cuproptosis model; application
+37811520	no	no	other		spatial		Spatial co-clustering method; not CCI inference
+37827697	yes	no	peer_reviewed	ESICCC	mixed		Benchmark of 18 LR and 5 LR-target methods on 116 datasets; ensemble CCCbank
+37890181	no	no	application		scRNA		Craniosynostosis genomics with CCC; application
+37936079	uncertain	yes	peer_reviewed	scTensor	scRNA	R	Tensor-based many-to-many CCI hypergraphs; detects what conventional methods miss
+37961378	no	no	preprint		scRNA		Uveal melanoma hybrid cells; application
+38007580	no	yes	peer_reviewed	stLearn	spatial	E,I,X	[spatial] Spatially constrained two-level permutation test for LR with reduced FDR
+38014057	yes	yes	preprint	CGCom	spatial	T,H,Q,O	[spatial] GNN CCC inference; compared with CellChat and CellPhoneDB on seqFISH
+38030622	no	no	application		scRNA		HCC atezo/bev scRNA; application
+38054018	no	uncertain	peer_reviewed		scRNA	Y	Pan-cancer cytokine-receptor communication; mentions developed single-cell method, mostly atlas
+38085180	no	no	other		NA		3D live-cell imaging pipeline; not LR inference
+38114659	no	no	other		NA		Imaging-based interaction features for survival; not LR inference
+38217002	no	yes	peer_reviewed	Niche-DE	spatial	K,O	[spatial] Niche-differential expression and niche-LR linking LR to niche responses
+38259505	no	no	application		mixed		AMD SPP1 microglia; application
+38292662	no	no	application		mixed		HCC TACE refractoriness; application
+38302728	no	no	application		scRNA		Plexiform neurofibroma PTN signalling; application
+38352428	no	no	preprint		NA		Single-cell bioprinting; experimental
+38387441	no	yes	peer_reviewed	DeepCOLOR	spatial	T,Q,M	[spatial] Deep generative colocalization of single cells; superior colocalization accuracy; CCI candidates
+38436764	no	no	other		NA		YAP liver experimental study
+38490027	no	no	other		NA		Single-cell drug screening platform; experimental
+38524543	no	no	application		mixed		DDH ligamentum teres snRNA; application
+38579635	no	no	application		spatial		Gastric cancer spatial multiomics; application
+38594466	no	no	application		mixed		CRC nucleotide metabolism; application
+38617269	no	no	preprint		scRNA		Zebrafish neutrophil burn response; application
+38635836	no	no	peer_reviewed	scRANK	scRNA		Cell-type ranking with prior knowledge; CCC only auxiliary
+38671576	no	no	application		mixed		Myeloma stem-like plasma cells; application
+38702814	no	no	application		mixed		ICC CAF crosstalk; application
+38741048	no	no	application		scRNA		AD snRNA CCC analysis; application
+38770981	no	no	other		NA		Hepatocyte transplantation hydrogel; experimental
+38812530	no	uncertain	peer_reviewed	PearlST	spatial		[spatial] Spatial domain method; LR linking secondary
+38854934	no	no	application		mixed		Pleural metastasis scRNA crosstalk; application
+38885472	no	no	other		NA		Synthetic biology signaling range; experimental
+38915088	no	uncertain	peer_reviewed	scHolography	spatial	M,I	[spatial] Spatial neighbourhood reconstruction enhancing CCC analysis; primarily mapping
+38940134	uncertain	yes	peer_reviewed	Copulacci	spatial	J,A	[spatial] Gaussian copula count model for LR; outperforms correlation-based CCI methods
+38978014	no	uncertain	database	MRCLinkdb	mixed	F,Y	Metabolite-LR database plus web server algorithm; mainly resource
+38979334	no	no	preprint	TimiGP-Response	mixed		Immune landscape vs immunotherapy response; not LR CCI method
+39009587	no	no	application		scRNA		Bullous pemphigoid scRNA; application
+39068182	no	no	application		scRNA		AD microglia CNN model; application
+39102374	no	no	application		mixed		DFU fibroblasts; application
+39147967	no	no	other		NA		Dictyostelium imaging protocol; experimental
+39178946	no	no	application		mixed		Ovarian cancer subtypes; application
+39217340	no	no	application		scRNA		Neuropathic pain glia scRNA; application
+39233691	no	no	peer_reviewed	TransImpute	spatial		[spatial] Imputation method; LR detection only downstream benefit
+39243755	no	no	peer_reviewed	SPIDER	scRNA		Surface protein imputation; CCI only application
+39276178	no	no	application		mixed		MDD astrocytes; application
+39299754	no	no	application		spatial		NSCLC NK/CD8 colocalization; application
+39345494	no	uncertain	preprint	CrossExpression	spatial	J	[spatial] Cross-expression of genes between adjacent cells; not explicitly LR-based
+39385235	no	no	application		spatial		NSCLC STAS spatial; application
+39422621	no	no	application		scRNA		T-ALL stem T cells; application
+39501036	no	no	application		mixed		MS lesion niches; application
+39554094	no	yes	preprint		scRNA	Q,U	Single-cell-resolved interactome analysis handling within-type heterogeneity; application to CD40ag
+39581873	yes	yes	peer_reviewed	VGAE-CCI	spatial	T,X	[spatial] VGAE for 3D multi-layer CCC; outperformed state-of-art methods
+39628476	no	no	application		mixed		Breast cancer LLPS ML model; application
+39641872	no	no	application		scRNA		AML m6A scRNA; application
+39695909	no	uncertain	peer_reviewed	DeepDoublet	scRNA	H	Deep learning decomposition of physically interacting doublets; not LR-based
+39736555	no	no	application		scRNA		OA chondrocyte hemoglobin; application
+39764045	no	no	preprint		scRNA		Neurodegenerative snRNA comparison; application
+39803530	no	uncertain	preprint		scRNA	V,N	Multiscale inference of signaling plus dynamical models of EMT; mainly biological
+39833543	no	no	application		scRNA		Rat artery hindlimb unloading scRNA; application
+39850635	no	no	application		bulk		BulkSignalR applied to cell-free RNA; application
+39910700	no	no	application		scRNA		Oesophageal stricture scRNA; application
+39930365	no	no	application		scRNA		PAH immune scRNA with CellChat/NicheNet; application
+39968356	no	yes	peer_reviewed	TENET	spatial	T,N	[spatial] Protocol for triple-enhanced GNN CCI reconstruction incorporating GRN
+39975319	no	no	preprint	SpaIM	spatial		[spatial] ST imputation; LR detection only downstream
+40001138	no	no	application		mixed		Ligamentum flavum SPP1 macrophages; application
+40040274	no	no	application		scRNA		NSCLC ferroptosis crosstalk; application
+40081545	no	no	application		mixed		Pancreatitis decoction; application
+40102789	no	no	application		scRNA		Cervical cancer CD8 T cells; application
+40112793	no	no	application		scRNA		Kidney fibrosis CellChat; application
+40149878	yes	yes	peer_reviewed	CellGAT	scRNA	T,C,F,N	GAT integrating PPI, complexes, pathways; compared with various methods
+40196598	uncertain	yes	preprint	Lignature	scRNA	O,F	Ligand signature database for active ligand prediction; outperformed NicheNet
+40212397	no	no	application		mixed		RA CD8-EC interaction; application
+40236698	no	no	application		scRNA		Pancreatic cancer purine metabolism; application
+40248078	no	no	other		NA		Propofol multi-omics; unrelated
+40275395	no	uncertain	peer_reviewed	InSituCor	spatial	J,D	[spatial] Spatial correlation conditional on cell-type landscape; evaluates LR co-regulation as special case
+40308576	no	no	application		mixed		LUAD STING signature; application
+40340854	no	uncertain	peer_reviewed	ONTraC	spatial	K	[spatial] Niche trajectory GNN; CCI pattern shifts secondary
+40357367	no	no	application		scRNA		Ovarian cancer fibroblast score; application
+40377484	no	no	application		scRNA		Gallbladder cancer scRNA; application
+40390063	no	no	application		spatial		PitNET spatial transcriptomics; application
+40421418	no	no	peer_reviewed		scRNA		GNN cell type prediction using LIANA LR graph; not CCI inference
+40438929	no	no	other		multiomics		EV multiomics in plaque; experimental
+40479626	no	no	application		mixed		CRC neurodegeneration multiomics; application
+40496867	no	no	application		scRNA		Meningioma EC scRNA; application
+40518441	no	no	database		mixed		Glioportal GBM resource; ligand-mediated transition
+40528600	no	no	application		scRNA		Dapagliflozin DCM virtual screening; application
+40536815	no	no	review		NA		Review of CCC tools and resources; CCC-Catalog
+40557143	no	no	application		mixed		TNBC LR score; application
+40574459	no	no	application		scRNA		Schwann cells intracranial arteries; application
+40593827	no	yes	peer_reviewed	SigXTalk	scRNA	N,O,T,V	Hypergraph learning of receptor-TF-target crosstalk; benchmarked on simulation/real data
+40597645	no	no	application		scRNA		Mouse hippocampus IL15Ra KO; application
+40619422	uncertain	no	peer_reviewed		mixed		[spatial] Systematic assessment: LR CCC predictions vs spatial colocalization; tools compared unclear
+40630945	no	no	application		mixed		Bladder cancer taurine metabolism; application
+40643718	no	no	application		mixed		Melanoma SLC3A2; application
+40661627	no	no	preprint	MPET	multiomics		Intracellular transport analysis of surface proteins; not CCI inference
+40677242	no	yes	peer_reviewed	FlyPhoneDB2	scRNA	F,Y,O,U	Drosophila CCC tool with expanded LR via AlphaFold-multimer, reporter genes, noise filtering
+40723284	no	no	application		spatial		CRC mouse model spatial niches; application
+40764361	no	no	application		mixed		Neuroblastoma metabolic reprogramming; application
+40799444	no	no	application		mixed		NSCLC SPP1 macrophage-FAP fibroblast; application
+40817830	no	no	application		scRNA		PNET scRNA; application
+40841363	yes	yes	peer_reviewed	SPIDER	spatial	I,J,N,O	[spatial] Spatially variable LR interactions with downstream TF support; superior to existing methods
+40849313	no	no	peer_reviewed	SpaIM	spatial		[spatial] ST imputation; LR inference only downstream use
+40874258	no	no	application		scRNA		Inflammatory myopathy scRNA; application
+40891683	no	no	application		scRNA		CRC Treg scRNA; application
+40904507	no	no	application		scRNA		OSCC SPINK1; application
+40933995	no	no	application		mixed		CRC hypoxia signature; application
+40976901	no	no	application		mixed		OSCC CEBPB-TAM crosstalk; application
+41015147	no	no	application		scRNA		Airway stenosis SPP1 crosstalk; application
+41033583	no	no	application		scRNA		Mouse ileum atlas; application
+41040408	no	yes	preprint		scRNA	W,U,S	Individualized causal discovery of CCC networks (nHDP+iGFCI); patient-specific
+41065569	no	no	application		scRNA		IVDD SPP1-CD44; application
+41090768	no	no	application		mixed		GBM prognostic LR pairs; application
+41103423	no	no	application		scRNA		Uveal melanoma cholesterol; application
+41125721	uncertain	yes	peer_reviewed	GraphComm	scRNA	T,N,C	Graph deep learning CCC with intracellular signalling and complexes; claims improved inference
+41147949	no	no	application		scRNA		Corneal fibrosis scRNA; application
+41160086	no	no	application		mixed		NSCLC DC radiogenomics; application
+41171146	no	no	database		NA		connectomeDB2025 LR database; no method comparison
+41189328	no	no	application		scRNA		Maternal-fetal interface scRNA; application
+41201701	no	no	application		mixed		ESCC fibroblast-keratinocyte; application
+41209011	no	no	application		scRNA		ASS-ILD PBMC scRNA; application
+41235252	no	no	application		scRNA		OSCC MNAT1; application
+41249578	no	no	application		scRNA		ccRCC exhausted T cells; application
+41256640	no	yes	preprint	GITIII	spatial	T,K,Q,O	[spatial] Self-supervised graph transformer; CCI via cell state-niche correlation; not LR-limited
+41276730	no	no	application		scRNA		Colon cancer macrophages; application
+41286375	no	no	application		mixed		HCC cell cycle CCC; application
+41307822	no	no	application		scRNA		LUAD Furmonertinib scRNA; application
+41321019	no	no	application		scRNA		Systemic sclerosis fibroblast-T crosstalk; application
+41343465	no	no	application		mixed		Autoimmune hepatitis; application
+41376899	no	no	application		mixed		LUAD brain metastasis spatial; application
+41394628	no	uncertain	preprint	TissueNarrator	spatial	T,K	[spatial] LLM generative spatial model; predicts intercellular interactions, LR recovered
+41402359	no	no	application		scRNA		HNSCC lymph node SPP1 TAMs; application
+41408440	no	no	application		mixed		Gastric cancer stemness; application
+41423050	no	yes	peer_reviewed	BulkSignalR	mixed	F,N	BulkSignalR extension integrating PTMs in LR inference; reduces false positives
+41446065	no	no	preprint	MisTIC	spatial		[spatial] Segmentation correction; not CCI inference
+41467841	no	no	application		scRNA		PRRSV pig lung scRNA; application
+41502509	no	no	application		mixed		CRC STC2 malignant state; application
+41515934	no	no	application		mixed		GBM MS4A6A; application
+41535933	no	no	application		scRNA		CRC senescent fibroblasts; application
+41556263	no	no	peer_reviewed	S3RL	spatial		[spatial] Representation learning enhancement; LR finding secondary
+41565578	no	no	application		scRNA		Cross-organ fibrosis integration; application
+41578226	no	no	application		mixed		Cholangiocarcinoma ac4C genes; application
+41583424	no	yes	peer_reviewed	ULMnet	scRNA	H	Multiplet-based physical interaction inference; compared with multiplet methods, not LR tools
+41597280	no	no	application		scRNA		Goat muscle scRNA atlas; application
+41616848	no	no	application		mixed		[spatial] DC-T LR hotspots in skin spatial data; application framework
+41632825	no	no	peer_reviewed	BiCLUM	multiomics		Multi-omics integration; CCI mapping only downstream
+41645434	no	no	peer_reviewed	transFusion	spatial		[spatial] Integration platform; LR coexpression as one module
+41650242	no	no	application		scRNA		AML fusion TF scRNA; LR risk model; application
+41661401	no	no	application		scRNA		HNSCC CCDC86; application
+41670771	no	no	application		mixed		LUAD OXPHOS model; application
+41680947	no	no	application		mixed		RA multiomics; application
+41686651	no	no	peer_reviewed	Spa3D	spatial		[spatial] 3D reconstruction GCN; CCC landscape only downstream
+41704746	no	no	application		scRNA		NSCLC macrophage communication; application
+41719185	no	yes	peer_reviewed	Tensor-cell2cell v2	scRNA	R,V,Y	Coupled tensor analysis jointly of protein and metabolite communication over time
+41729163	no	no	application		scRNA		Sepsis liver multitherapy atlas; application
+41740344	no	no	application		mixed		ccRCC proliferating T signature; application
+41742219	no	no	application		mixed		Glioma FAM83D; application
+41755812	no	no	other		scRNA		Platform comparison of scRNA-seq technologies; CCC as downstream readout
+41761191	no	no	application		scRNA		Breast ACC scRNA; application
+41768978	no	no	other		NA		Label-free imaging workflow; not LR inference
+41794881	no	no	application		scRNA		IgAN ACSL4; application
+41813882	no	no	other		NA		Genetic signaling recorder; experimental
+41820703	no	no	application		mixed		Osteosarcoma glycosylation; application
+41833636	no	no	application		scRNA		Keloid SEMA3C/PLXND1; application
+41845882	no	no	application		mixed		PD monocyte biomarker CellChat; application
+41861657	no	no	application		mixed		Glioma CEP135 endothelial; application
+41875024	no	no	peer_reviewed	STGNET	spatial		[spatial] Panel extension GAN; CCC only downstream
+41889815	no	no	preprint	scAPEX-seq	other		Subcellular transcriptome assay; experimental
+41918766	no	no	application		mixed		CRC autophagy signature; application
+41951422	no	no	application		mixed		CRC CTHRC1+ CAF; application
+41958473	no	yes	preprint	QuantumXCT	scRNA	T,P,O	Quantum generative model of interaction-induced state transformation; LR-database-free
+41959496	no	uncertain	preprint	GP-GHS	spatial	K,H	[spatial] Bayesian cell-type interaction networks from multiplexed imaging; not LR-based
+41987806	no	no	application		mixed		LUAD glycolysis signature; application
+41999506	no	no	application		mixed		Gastric cancer COL9A1 CAF; application
+42004165	no	no	application		mixed		Childhood obesity biomarker; application
+42010552	no	no	application		mixed		Endometriosis subtypes; application
+42033468	no	no	application		mixed		Chronic hepatitis B CCL19; application
+42039168	no	no	application		scRNA		Intracranial aneurysm THBS1; application
+42040898	no	no	application		scRNA		Endometriosis stromal cells; application
+42051458	no	no	application		scRNA		Knee OA chondrocytes; application
+42062682	no	uncertain	peer_reviewed		multiomics	X,T	Protocol joint graph of scRNA and spatial proteomics revealing CCI
+42079570	no	no	application		spatial		Allergic rhinitis Xenium crosstalk; application
+42086556	no	yes	peer_reviewed	Renoir	spatial	O,K,D	[spatial] Spatial ligand-target activity mapping with niche composition
+42094555	no	uncertain	preprint	TENGU	spatial	I	[spatial] Segmentation pipeline with basic spatially aware CCC; benchmarked segmentation only
+42111497	no	no	application		mixed		TNBC GCSH macrophages; application
+42122221	no	no	peer_reviewed	STEA	spatial		[spatial] Spatial cell-type annotation; CCC only downstream
+42140356	no	no	application		mixed		OSCC integrative analysis; application
+42151650	no	no	application		scRNA		Esophageal carcinoma basal subsets; application
+42163665	no	no	application		scRNA		MDD microglia-GABAergic crosstalk; application
+42172061	no	no	application		mixed		HCC POSTN+ CAFs; application
+42181609	no	no	review		NA		Review of secretome deorphanization strategies
+42199627	no	no	application		mixed		Juvenile xanthogranuloma; application
+42210008	no	no	application		mixed		LUAD SPP1; application
+42215988	no	no	application		scRNA		Sepsis prognosis scRNA; application
+42227003	no	no	application		scRNA		HCC macrophage interactions; application
+42231956	no	yes	peer_reviewed	GLACIER	spatial	W,J,N	[spatial] Spatial Granger causality for LR and TF-target along isodepth axis
+42242209	uncertain	yes	peer_reviewed	STACCato	scRNA	R,U,E	Supervised tensor regression for condition-related CCC events; improved vs alternative methods
+42245670	no	no	application		scRNA		IPF NAMPT fibroblasts; application
+42271087	yes	yes	peer_reviewed	CytoSignal	spatial	Q,H,L,V,U	[spatial] Cellular-resolution spatial LR scores, contact vs diffusible; more accurate than previous approaches
+42279338	no	no	application		mixed		CRC metabolic crosstalk; application
+42304065	no	no	other		NA		Bacterial signaling microdroplet assay; experimental
+42314058	no	uncertain	peer_reviewed	SPADE	spatial	M,J	[spatial] Mapping scRNA to ST using CCC-distance concordance; benchmarked vs deconvolution methods
+42324221	no	no	review		NA		Review of CCI in cardiovascular disease
+42337596	no	no	application		mixed		Melanoma spatial immune niche; application
+42351237	no	no	other		NA		Ketamine epigenetics; unrelated
+42360660	no	no	application		mixed		Gastric cancer disulfidptosis; application
+42381032	no	no	application		scRNA		Menstrual fluid snRNA endometriosis; application
+42393387	no	no	application		scRNA		FOP macrophage-FAP crosstalk; application
+42402362	no	no	application		mixed		LUAD pyroptosis subtypes; application
+42433191	no	no	review		NA		Review of HPA axis stem cells
+42444609	uncertain	yes	peer_reviewed	SingleCellSignalR	mixed	A,X	Expanded framework with alternative scoring strategies; LRI comparison across proteomics/transcriptomics
+42450168	no	no	review		NA		Review of immunothrombotic CCC in CAD
+42457640	no	no	application		mixed		Ovarian cancer ITGA1; application
+42462709	no	no	other	Sprox-seq	spatial		Spatial proximity sequencing assay; experimental technology
+42465778	no	no	application		mixed		Periodontitis vs peri-implantitis; application
+42487020	no	no	application		mixed		GDM ANGPTL4; application
+42511503	no	no	application		mixed		TNBC FA-EMT subset; application
+42516298	no	no	application		scRNA		Bladder cancer epithelial program; application
+42523385	no	no	preprint	REGA	mixed		GRN inference framework; LR linkage only secondary
+42533054	no	no	peer_reviewed	SpatialFormer	spatial		[spatial] Spatial representation learning; CCC gene pairs only via perturbation
+42546082	no	no	application		mixed		Carotid plaque IGHG1; application
+42556131	no	no	application		mixed		Thyroid cancer citrullination; application
+42576559	no	no	application		mixed		Knee OA HIF-1a; application
+42589301	no	no	application	SpaPred	spatial		[spatial] HCC leading-edge analysis; SpaPred spatial structure model, not CCI method
+42595656	no	no	application		mixed		Lupus nephritis macrophage-fibroblast; application
+42603865	no	no	other		NA		Chondrocyte hydrogel; experimental
+42609920	no	no	application		scRNA		cSCC macrophage state; application
+42624250	no	no	application		mixed		CRC COMP+ CAFs; application
+42636583	no	no	application		scRNA		Microplastic lung scRNA; application
+42642681	no	no	application		mixed		Sarcopenia senescence hub genes; application
+42653235	no	no	application		mixed		CRC neuro-immune score; application
+42671265	no	no	application		scRNA		ACLF hepatic NPC scRNA; application
+42683062	no	no	application		scRNA		ALI ferroptosis PRKCB; application
+42698543	no	no	application		scRNA		Spinal TB vs brucellar spondylitis; application
+42707798	no	no	application		mixed		PSC TWAS macrophage program; application
+42717115	no	no	application		mixed		CRC glycolytic heterogeneity; application
+42723032	no	no	application		mixed		CTC clusters NNMT; application
+42729669	no	no	application		scRNA		Axl inhibition TME scRNA; application
+42744868	no	no	application		scRNA		Neuroblastoma bone marrow niche; application
+42759406	no	no	application		mixed		RCC LMX1B; application
+42777444	no	no	application		mixed		CKD necroptosis decoction; application
+42792709	no	no	application		scRNA		Osteosarcoma post-NACT crosstalk; application
+42799699	no	uncertain	peer_reviewed	CTN	mixed	N,O	Cell-type-specific GRN inference integrating intercellular communication; GRN-focused
+42811797	no	no	review		NA		Review of muscle aging multicellular crosstalk
+42818244	yes	yes	preprint	SpiderNet	spatial	S,O,P,W,T	[spatial] Meta-interaction representation learning with sender regulators, LR, receiver targets; beats alternatives
+42828838	no	no	application		scRNA		Arsenic hippocampal neurotoxicity; application
+42835183	yes	no	peer_reviewed		scRNA		Lung atlas framework; evaluated eight LIANA CCC algorithms and 18 resources
+42840054	no	no	other	MOGAT	multiomics		Multi-omics GAT for CM syndrome; not CCI inference
+42846353	uncertain	yes	peer_reviewed	CauSTI	spatial	W,T,I	[spatial] Causal-prior VGAE for directional CCC; outperforms baseline methods
+42856553	no	no	preprint		scRNA		Skin regeneration fibroblast competence; application
+42860543	no	no	peer_reviewed	scGEN	scRNA		Clustering method; CCC only downstream
+42870830	no	no	application		scRNA		TNBC MIF-mediated apCAF differentiation; application
+42873690	no	no	application		scRNA		IgG4-RD vs pSS gland scRNA; application
+42881179	no	no	application		spatial		Fatal COVID-19 lung Visium; application
+42894247	no	no	application		scRNA		PMOS follicular microenvironment; application
+42913072	no	no	application		scRNA		SCI neutrophil states; application
+42920190	no	no	application		mixed		LUAD SPP1 macrophage WNT5A; application
+42926374	no	yes	preprint	HyperCom	scRNA	Q,S,U	Hypergraph diffusion for cell-resolved LR sender/receiver scoring; condition-aware
+42933716	no	no	application		scRNA		Glioma myeloid cells; application
+42950622	no	no	other		NA		DTSSP crosslinking flow cytometry; experimental
+42964246	no	no	application		scRNA		Biliary atresia liver atlas; application
+42982324	no	no	application		spatial		OA synovium spatial phenotypes; application
+42986757	no	no	peer_reviewed	CoexpressDeconvolve	spatial		[spatial] Deconvolution protocol; CCC only downstream
+42995746	uncertain	yes	preprint	CellWHISPER	spatial	H,E,D,Y	[spatial] Contact-mediated LR/gap junction inference controlling spatial confounding; existing approaches fail
+43001027	no	no	application		spatial		Gastric cancer LN metastatic niche; application
+43016319	no	no	peer_reviewed	CroSP	spatial		[spatial] ST context parsing; CCC via established downstream methods
+43021765	no	no	application		scRNA		TNBC TLS communication; application
+43031997	no	no	application		scRNA		MDS immune ecosystem; application
+43040303	no	no	application		mixed		LUAD VDAC1; application
+43053323	no	no	database		mixed		scCVD atlas with CCC module
+43060292	no	no	preprint	MosaicoidX	scRNA		MECP2 mosaic organoids; LR analysis application
+43065558	no	no	application		scRNA		COPD smoke neutrophil-macrophage; application
+43079522	no	no	application		mixed		DLBCL Hedgehog model; application
+43087924	no	no	application		mixed		Childhood asthma LR candidate genes; application
+43106953	no	no	application		scRNA		Th17 communication architectures; application
+43113943	no	no	application		scRNA		Periodontitis-AD neuroimmune crosstalk; application
+43120510	no	no	other		NA		GBM organoid-immune co-culture; experimental
+43126126	no	uncertain	peer_reviewed	PAST	mixed	X	Histology foundation model; infers CCC from H&E as one capability
+43134598	no	no	preprint		spatial		[spatial] Post-pneumonectomy lung atlas using NICHES; application
+43135095	no	no	application		scRNA		H. pylori gastric disease scRNA; application
+43150140	no	no	application		mixed		PAD gut microbiota genes; application
+43158462	no	no	application		spatial		PEDV intestinal regeneration; application
+43168957	no	no	application		mixed		Gastric cancer PLAUR ecosystem; application
+43179521	no	uncertain	peer_reviewed		scRNA	Q,U	Single-cell-resolved CCC inference with differential abundance; mainly biological application
+43196458	no	no	application		mixed		Osteosarcoma senescence signature; application
+43206333	no	no	other		NA		EV proteomics for ovarian cancer; not CCI method
+43218570	no	no	application		mixed		HCC TFH and TLS; application
+43229183	no	no	application		scRNA		HGSOC relapse niche snRNA; application
+9649417	no	no	other		NA		Cell adhesion film trapping biophysics; experimental
