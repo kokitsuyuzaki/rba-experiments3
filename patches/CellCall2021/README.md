@@ -1,0 +1,1 @@
+- env: NAMESPACE importFrom(enrichplot,plot_grid) -> importFrom(cowplot,plot_grid) (enrichplot no longer exports plot_grid; plotting only). Source commit c40f1e6 (2021-07-07, last before publication).
