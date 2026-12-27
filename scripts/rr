@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Run Rscript inside rba3-r with the env's toolchain on PATH.
+export PATH=/data/conda/envs/rba3-r/bin:$PATH TMPDIR=${TMPDIR:-/data/rba3/tmp}
+exec /data/conda/envs/rba3-r/bin/Rscript "$@"

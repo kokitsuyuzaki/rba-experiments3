@@ -1,0 +1,7 @@
+db_id	n_rows	n_unique_keys	n_monomer_keys	keys_sha16
+cellchat_v1.0.0	1939.0	1938.0	1010.0	b90e6537d9d7cc9e
+cellchat_v1.0.0_mono	1011.0	1010.0	1010.0	f7029d11f9e2bdfb
+scsr_LRdb_v1.0.0	3251.0	3239.0	3239.0	0aad794a0c6b900e
+common_mono_cc_scsr	569.0	569.0	569.0	14e20d3041bb822a
+jaccard_distance(a_mono,b)		0.8454		
+reverse_direction_only(a_mono,b)		35.0		
