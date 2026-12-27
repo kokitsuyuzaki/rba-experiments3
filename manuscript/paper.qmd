@@ -30,6 +30,8 @@ The audit used a frozen plan, two separately managed literature denominators and
 
 **Liu et al. 2022 spatial benchmark (one sample).** Harmonising two methods to a common resource reversed the sign of their difference on full evaluation panels, but not on a panel restricted to the common pairs.
 
+**Component claims.** Across 1,234 determinable component claims in 281 method papers, 26% were tested by a direct ablation (bounds 25–30% including undeterminable claims). Only 11% were tested by a direct ablation with evidence independent of the inputs, and none used a factorial design. In focus experiments, neither the multimer rule's gain nor a distance term's contribution exceeded what matched controls or LR expression alone already provided. Receptor expression ranked PBMC cell types by their held-out cytokine response at near chance (concordance 0.50–0.54).
+
 Reported gains in CCC inference are therefore frequently not attributable to the algorithmic component they are credited to. We recommend reporting native and harmonised results, fixed evaluation sets, and the provenance of labels.
 
 ## Introduction

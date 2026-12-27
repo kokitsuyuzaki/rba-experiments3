@@ -23,9 +23,15 @@
 ### 実行中
 - feature 母集団 341 件の全文監査（12 バッチ中 01–09 実行中, results/tables/ledger/ft_feature/）。
 
+## 2026-12-27 後半の完了
+- feature 全文監査 12 バッチ完了・統合（`ledger/ft_feature_{papers,claims}.tsv`, `ablation_rates.tsv`, `ablation_paper_level.tsv`）。適格 281 / 不確定 38 / 除外 22。K=1,234、(D1+D2)/K=0.26 [0.25, 0.30]、(P+N)/K=0.74、N/K=0.27、独立評価付き直接比較 0.11、D2=0。Fig.5。
+- 照合 9 対象（`collation_panels.tsv` 36 行, `docs/audits/collation_notes.md`）。scTensor 2023 評価コードの正解依存の出力選択を主担当がコードで確認。
+- MX1 + 同数間引き対照（`docs/experiments/MX1.md`）、SP1（A006, `docs/experiments/SP1.md`）、CX1（A005 + 事後 A007, `docs/experiments/CX1.md`）。Fig.6。
+- 原稿: Q3 節、重点実験節、要旨更新。`manuscript/build/paper.pdf` ビルド可。
+
 ## 次の作業
-1. feature バッチ 10–12 を起動（BRIEF: /data/rba3/processed/lit/ft/BRIEF_feature.md）。全バッチ完了後に統合し (D1+D2)/K と識別範囲、分類別集計、Fig.1 に feature 側を追加。
-2. 並行照合: Giotto Fig5c–d, SpaHCC S11, scSeqCommDiff Fig2, CellChat 補図 10/17, scTensor Fig3。
-3. scSDNE（B003）: 注釈再構成方針の決定後に再実行。
-4. 重点実験 I（空間近傍）、III（多量体; §7.4 の共通実装）を CellChat/Liu A3 と同じ基盤で実装。
-5. 原稿の Q3 節と Fig.5–6、補足表。
+1. 必須散布図（漏洩×性能、介入、DB距離×|change|、ΔN×ΔH の全事例版）と主監査表・補足表。
+2. 照合対象の再実行（ESICCC Fig11 の共通評価リストでの再計算、DcjComm 表 S10/S11 の N/H 比較の再集計）。
+3. scSDNE（B003）、ICELLNET（§8.2A）、合成実験（§8.2D）、scTensor 原著シミュレーションの再実行（§8.2C, oracle 選択を外した評価）。
+4. SP1 の置換対照、MX1 の細胞内共検出規則、CX1 のドナー×細胞数を揃えた対照。
+5. README・`docs/progress_table.md`・最終報告。
