@@ -62,3 +62,9 @@
   - (b) 一対一対応: scTensor の CaH と真パターンを Hungarian 法（AUCPR の和を最大化）で一対一に対応させる（CaH が足りない真パターンは全零スコア）。比較手法は真パターン j の採点から他パターンの真の CCI を除外する（負例にしない）。scTensor にも同じ除外を適用する。
   - (c) 正解を使わない単一出力: scTensor は全 CaH の再構成の和（core 値で重み付けしたモデル全体の再構成）を 1 本のスコアとし、全真パターンの和集合を正解として、比較手法と同じ 1 本対 1 本で AUCPR を比べる。MCC は scTensor の全 CaH の二値化の論理和 vs 和集合。
 - 主要な読み: 各条件・各手法の AUCPR と MCC、および「scTensor − 比較手法の最良」の差の符号が (a)→(b)→(c) で保たれるか。one-to-one と many-to-many で層別。独立単位 = 条件 30（同一生成器なので一般化は生成仮定の範囲内）。δ = 0.02。
+
+### A008 改訂（2026-12-27, 結果未見）: 計算量による範囲縮小
+- 試走で p 値型比較手法（labelpermutation, labelpermutation2, halpern, cabelloaguilar; num.perm=1000）は最小条件（3 細胞型）でも 1 ジョブ約 5.5 時間と見積もられた（35 置換/約 12 分）。原著はクラスタで実行。
+- 主解析: scTensor（5 回, RSS 最小）とスコア型比較手法 4 つ（各 _tensor）で全 30 条件、AUCPR を (a)(b)(c) で評価。
+- MCC: 原著で二値化を持つのは scTensor と p 値型のみ。p 値型を実行しない条件では、scTensor の MCC を (a)(b)(c) で示すだけにして、比較手法との差は算出不能（NA）とする。
+- 実行環境: Functions.R が scTensor 2.4.0 を要求するため、Bioconductor の 2.4.0 コミット（1217e12, 2021-10-26）を別ライブラリ（/data/rba3/rlib/r44_sctensor240）に導入した。dbscan 1.3.1・mclust 6.1.4 は /data/rba3/rlib/r44_extra。R 4.4.3・nnTensor 1.4.0 は実験期と異なる。
