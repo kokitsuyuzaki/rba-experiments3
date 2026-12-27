@@ -205,6 +205,16 @@ The multimer increment (ON − OFF) per fold lay between −0.019 and +0.020, wi
 
 ![Focus experiments. (A) SP1: baseline, LR, proximity, LR+proximity and local distance-weighted product on three tasks (one section, spatial-consistency truth). (B) MX1: multimer rule versus a matched random-thinning control (Liu A3 DES; dots: mean, bars: range over 20 seeds). (C) CX1: cell-type rank concordance of receptor scores with held-out cytokine responses; main analysis and post-hoc sensitivities S1/S2.](../results/figures/fig6_focus_experiments.pdf)
 
+### Coverage of evaluated pairs predicts benchmark performance (Fig. 7)
+
+In TX1, the share of the 159 labelled pairs present in each of the 13 resources tracked the resource's AUROC (Spearman ρ = 0.89). Positive-minus-negative coverage did not (ρ = 0.12). The benchmark therefore rewards a resource for containing the evaluated pairs, whatever their labels.
+
+The distance between a resource and CellCall's resource was associated with the size of the AUROC change from using CellCall's resource (ρ = 0.62, 12 resources). Across all cases with both increments, ΔN and ΔH frequently differed in sign or magnitude (Fig. 7C).
+
+The main audit table of lead cases is `results/tables/main_audit_table.tsv`.
+
+![Required scatter plots. (A) Labelled-pair coverage versus AUROC per resource, as distributed and after adding the evaluated pairs (TX1). (B) Resource Jaccard distance versus absolute change in result (TX1 resources relative to CellCall's resource; pilot gap change). (C) ΔN versus ΔH for all cases. (D) Per-cytokine concordance with the multimer rule OFF and ON (CX1, CellChatDB).](../results/figures/fig7_required_scatters.pdf)
+
 ## Discussion
 
 **Comparisons usually do not isolate the resource.** Across the audited literature, comparisons rarely separate the resource from the algorithm. Even when resources are harmonised, the common set is often the proposer's own, and post-hoc restriction and pre-harmonisation are mixed within a single figure.

@@ -206,5 +206,53 @@ def fig6():
     a.set_title("C  CX1: receptor score vs held-out response"); a.legend(fontsize=6, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.1)); a.grid(axis="x", visible=False)
     save(fig, "fig6_focus_experiments")
 
+# ---------------- Fig 7: required scatter plots ----------------
+def fig7():
+    cov = pd.read_csv(T / "tx1_resource_coverage.tsv", sep="\t").set_index("resource")
+    t = pd.read_csv(T / "tx1_auc.tsv", sep="\t"); t = t[(t.score_col == "lrscore") & (t.eval_set == "orig") & (t.resource != "common_H")]
+    nat = t[(t.tf_term == "none") & (~t.supplemented)].set_index("resource").auc
+    sup = t[(t.tf_term == "none") & (t.supplemented)].set_index("resource").auc
+    a_df = cov.join(nat.rename("auc_native")).join(sup.rename("auc_supplemented")).reset_index()
+    a_df["abs_change_vs_cellcall"] = (a_df.auc_native - a_df.set_index("resource").loc["cellcall", "auc_native"]).abs()
+    a_df.to_csv(D / "fig7ab_tx1_coverage_distance.tsv", sep="\t", index=False)
+    pf = pd.read_csv(T / "pilot_db_feature.tsv", sep="\t")
+    tf = pd.read_csv(T / "tx1_db_feature.tsv", sep="\t"); tf = tf[(tf.score_col == "lrscore") & (tf.tf_net == "TFActProfiler")]
+    cx = pd.read_csv(T / "cx1_concordance.tsv", sep="\t"); cx = cx[cx.status == "ok"]
+    w = cx.pivot_table(index=["scope", "resource"], columns="rule", values="concordance", aggfunc="mean"); w["d"] = w.ON - w.OFF
+    dH_cx = w.loc["common", "d"].mean()
+    c_rows = [dict(case="CellChat trimean (Liu A3 DES), " + r.panel, dN=r.dN, dH=r.dH) for r in pf.itertuples()]
+    c_rows += [dict(case=f"TF term (TX1), {'added' if s_ else 'native'} / {e}", dN=r.dN_median, dH=r.dH) for r, s_, e in zip(tf.itertuples(), tf.supplemented, tf.eval_set)]
+    c_rows += [dict(case=f"multimer ON (CX1), {res}", dN=w.loc[("native", res), "d"], dH=dH_cx) for res in w.loc["native"].index]
+    c_df = pd.DataFrame(c_rows); c_df.to_csv(D / "fig7c_dN_dH_all.tsv", sep="\t", index=False)
+    pc = pd.read_csv(T / "cx1_concordance.tsv", sep="\t"); pc = pc[(pc.status == "ok") & (pc.scope == "native") & (pc.resource == "CellChatDB_v1")]
+    d_df = pc.groupby(["cytokine", "rule", "multi_subunit"]).concordance.mean().unstack("rule").reset_index(); d_df.to_csv(D / "fig7d_cx1_per_cytokine.tsv", sep="\t", index=False)
+    fig, ax = plt.subplots(1, 4, figsize=(14, 3.7))
+    a = ax[0]
+    for _, r in a_df.iterrows():
+        a.plot([r.labelled_coverage, 1.0], [r.auc_native, r.auc_supplemented], color=GRID, lw=0.8, zorder=1)
+    a.scatter(a_df.labelled_coverage, a_df.auc_native, color=C1, s=26, edgecolor="white", zorder=3, label="resource as distributed")
+    a.scatter([1.0] * len(a_df), a_df.auc_supplemented, color=C2, s=26, edgecolor="white", zorder=3, label="evaluated pairs added")
+    a.set_xlabel("labelled pairs present in resource (route D coverage)"); a.set_ylabel("AUROC (TX1, lrscore, no TF)")
+    a.set_title("A  Leakage × performance"); a.legend(fontsize=6.5, loc="lower right")
+    a = ax[1]; a.scatter(a_df.jaccard_distance_to_cellcall, a_df.abs_change_vs_cellcall, color=C1, s=26, edgecolor="white", zorder=3)
+    for _, r in a_df.iterrows():
+        if r.resource in ("cellcall", "icellnet", "hpmr", "celltalkdb", "cellchatdb"): a.annotate(r.resource, (r.jaccard_distance_to_cellcall, r.abs_change_vs_cellcall), xytext=(3, 3), textcoords="offset points", fontsize=6, color=INK)
+    pg = pd.read_csv(T / "pilot_db_cross.tsv", sep="\t").set_index("panel")
+    for pn, mk in [("liu999", "s"), ("union", "D")]:
+        a.scatter([0.85], [abs(pg.loc[pn, "change"])], color=C2, marker=mk, s=26, edgecolor="white", zorder=3, label=f"pilot gap change, {pn}")
+    a.set_xlabel("Jaccard distance between resources"); a.set_ylabel("|change in result|"); a.set_title("B  DB distance × |change|"); a.legend(fontsize=6.5, loc="upper left")
+    a = ax[2]; grp = c_df.case.str.split(" \\(").str[0]
+    for g_, col, mk in [("CellChat trimean", C1, "o"), ("TF term", C2, "s"), ("multimer ON", C3, "D")]:
+        m_ = grp == g_; a.scatter(c_df.dN[m_], c_df.dH[m_], color=col, marker=mk, s=28, edgecolor="white", zorder=3, label=g_)
+    lim = (-0.15, 0.22); a.plot(lim, lim, ls="--", color=INK2, lw=0.8); a.axhline(0, color=GRID); a.axvline(0, color=GRID); a.set_xlim(lim); a.set_ylim(lim)
+    a.set_xlabel("ΔN (native resources)"); a.set_ylabel("ΔH (common resource)"); a.set_title("C  ΔN × ΔH, all cases"); a.legend(fontsize=6.5, loc="upper left")
+    a = ax[3]
+    for ms, col, lab in [(False, C1, "single-subunit receptors only"), (True, C2, "≥1 multi-subunit receptor")]:
+        m_ = d_df.multi_subunit == ms; a.scatter(d_df.OFF[m_], d_df.ON[m_], color=col, s=18, edgecolor="white", zorder=3, label=lab)
+    a.plot([0.3, 0.75], [0.3, 0.75], ls="--", color=INK2, lw=0.8); a.set_xlim(0.3, 0.75); a.set_ylim(0.3, 0.75)
+    a.set_xlabel("concordance, multimer rule OFF"); a.set_ylabel("concordance, multimer rule ON"); a.set_title("D  Intervention (cytokine stimulation)")
+    a.legend(fontsize=6.5, loc="upper left"); a.text(0.98, 0.02, "CX1, CellChatDB, per cytokine", transform=a.transAxes, ha="right", va="bottom", fontsize=6.5, color=INK2)
+    save(fig, "fig7_required_scatters")
+
 if __name__ == "__main__":
-    fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); print("ok")
+    fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); fig7(); print("ok")
