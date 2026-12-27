@@ -1,0 +1,9 @@
+# Period environment (Bioconductor 3.9, 2019) for SCSR2020 Table S2 / scTensor 2019 reconstruction
+name: rba3-r36
+channels: [conda-forge, bioconda]
+dependencies:
+  - r-base=3.6
+  - bioconductor-sctensor=1.0.12
+  - bioconductor-lrbase.hsa.eg.db=1.1.0
+  - bioconductor-singlecellexperiment
+  - r-optparse

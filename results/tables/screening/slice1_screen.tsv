@@ -1,0 +1,369 @@
+pmid	between	feature	layer	method_name	data_type	component_codes	reason
+12770871	no	no	other		NA		Biophysical model of autocrine signalling; no CCI inference from omics data
+16718407	no	no	other		scRNA		Not computational CCI inference (experimental/other topic)
+21455188	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+22733254	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+24588338	no	no	other		scRNA		Not computational CCI inference (experimental/other topic)
+26792522	no	no	other		NA		Experimental/modeling study of collective gradient sensing
+28045495	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+28823147	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+29789661	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+30429548	no	yes	peer_reviewed	CellPhoneDB	scRNA	C,D,E	Atlas paper introducing LR complex repository and statistical tool for cell-type-specific CCC
+30923815	no	yes	peer_reviewed	SoptSC	scRNA	V,S	Unified similarity-matrix framework; predicts CCC networks with lineage/pseudotime
+31609349	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+31719860	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+32038965	no	no	other		scRNA		Not computational CCI inference (experimental/other topic)
+32320321	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+32433953	no	no	other		scRNA		Not computational CCI inference (experimental/other topic)
+32541867	no	yes	peer_reviewed	CSOmap	scRNA	M	Infers cellular interaction and pseudo-space organization from LR-mediated self-assembly
+32605365	no	no	other		scRNA		Not computational CCI inference (experimental/other topic)
+32925021	no	no	other		scRNA		Not computational CCI inference (experimental/other topic)
+33147626	no	no	database	CellTalkDB	NA		LR database; compared resource size only, no method comparison
+33288908	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+33536217	no	uncertain	peer_reviewed		scRNA	S,U	Method predicting modulators from functional CCC networks across conditions
+33625677	no	uncertain	peer_reviewed		scRNA	D,F	Protocol chapter for repository + cell-type-specific LR inference framework
+33854958	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+33969247	no	no	review		NA		Review of CCC inference methods
+34045434	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+34185421	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+34426439	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+34497635	no	yes	peer_reviewed	LR hunting	scRNA	R	Random-forest method testing all LR pair combinations simultaneously
+34737845	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+34871816	no	no	other	PlaqView	scRNA		Workflow/web app incl. LR evaluation; no CCI method contribution
+34993204	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+35043939	uncertain	yes	peer_reviewed	scSeqComm	scRNA	A,N	Inter+intracellular signalling scoring; compared with state-of-the-art intercellular scoring schemes
+35106553	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+35139155	no	no	other		scRNA		Not computational CCI inference (experimental/other topic)
+35255944	uncertain	yes	peer_reviewed	TraSig	scRNA	V	Pseudotime-trajectory LR scoring; claims improvement upon prior methods
+35283752	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+35347679	no	no	other		NA		Not computational CCI inference (experimental/other topic)
+35501678	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+35540074	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+35620271	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+35664061	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+35719923	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+35756524	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+35788263	yes	yes	peer_reviewed	LRLoop	mixed	P	Feedback-loop LR method; lower false positives than existing methods on bulk and scRNA
+35842742	no	uncertain	database	PlantPhoneDB	scRNA	F,Y	Plant LR database with R package offering four scoring approaches
+35899330	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+35938159	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+36034981	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+36163311	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+36239989	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+36252184	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+36278486	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+36333772	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+36382188	no	yes	peer_reviewed	CommPath	scRNA	N,O,P	Pathway-mediated CCC chain inference with downstream receiver pathways
+36474268	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+36545790	yes	yes	peer_reviewed	spaCI	spatial	I,T,N	Spatial adaptive graph model; benchmarked vs available methods (layer=spatial)
+36712056	uncertain	yes	preprint	NeuronChat	scRNA	Y,C	Neural-specific CCC with curated neurotransmitter DB; benchmark vs connectivity, tools unclear
+36755572	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+36787742	yes	yes	peer_reviewed	scTenifoldXct	scRNA	T,U	Manifold-alignment CCI; compared with other methods, finds interactions they miss
+36854676	uncertain	yes	peer_reviewed	NeuronChat	scRNA	Y,C	Neural-specific CCC with curated neurotransmitter DB; benchmark vs connectivity, tools unclear
+36869394	uncertain	no	peer_reviewed	SRTsim	spatial		SRT simulator used to benchmark CCC identification methods (layer=spatial)
+37010266	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+37063853	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+37082621	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+37131616	no	no	preprint	COVET/ENVI	spatial		Niche representation and imputation; not CCI inference
+37158921	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+37169965	uncertain	yes	peer_reviewed	Scriabin	scRNA	Q,U,V	Single-cell-resolution CCC; contrasted with agglomerative methods
+37188183	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+37247066	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+37348460	no	no	other		NA		Preview of experimental SPEAC-seq screen
+37387180	uncertain	yes	peer_reviewed	CLARIFY	spatial	T,I,N	Joint GRN/CCI graph autoencoder; outperforms CCI-only baselines (layer=spatial)
+37424952	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+37460808	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+37502873	no	no	preprint		scRNA		Biological application of existing CCI tools; no method development or comparison
+37529341	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+37577541	no	no	preprint		scRNA		Biological application of existing CCI tools; no method development or comparison
+37627276	yes	no	peer_reviewed		scRNA		Benchmark of CCInx, CellChat, CellPhoneDB, iTALK, NATMI, scMLnet, SCSR vs IPF gold standard
+37664243	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+37712212	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+37733241	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+37790454	no	no	preprint		scRNA		Biological application of existing CCI tools; no method development or comparison
+37818360	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+37870847	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+37919434	no	yes	peer_reviewed	scDiffCom	scRNA	U	Differential CCC analysis between conditions; aging atlas
+37949890	no	uncertain	peer_reviewed		scRNA	U	Sample-level clustering using CCI scores for COVID-19 subtyping
+37976192	yes	yes	peer_reviewed	CellDialog	scRNA	G,A	LRI prediction + three-point CCC strength; compared with other tools
+38012149	no	no	peer_reviewed	fragment-seq	spatial		Experimental microenvironment sequencing method; LR as application
+38022693	no	no	other	SCALA	mixed		General analysis shell incl. LR module
+38044943	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+38057668	no	uncertain	peer_reviewed	Immune Dictionary/IREA	scRNA	O,Y	Cytokine response dictionary with software to infer cytokine activity/networks
+38106025	no	yes	preprint	QuadST	spatial	J,E,O	Distance-quantile interaction-changed genes; not LR-based comparison
+38169544	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+38242738	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+38274364	no	no	peer_reviewed	TIGON	scRNA		Trajectory/growth OT method; CCC only downstream application
+38295179	no	uncertain	peer_reviewed		bulk	U	ML on patient-specific CCC networks from bulk to predict ICI response
+38327830	no	yes	peer_reviewed	RECCIPE	spatial	D,K,E	Regression with composition for CCI-attributed expression changes in spot ST
+38362682	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+38411696	uncertain	no	application		scRNA		Application running CellChat and NATMI on same data; no explicit comparison
+38463784	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+38508302	uncertain	yes	peer_reviewed	TENET	spatial	T	GNN CCI network reconstruction; beats SOTA method (layer=spatial)
+38539041	no	no	other	ICARUS v3	scRNA		Web server pipeline incl. CCC module
+38587042	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+38605638	no	yes	peer_reviewed	SEGCECO	scRNA	T	GCN link prediction for CCC; compared to link-prediction methods, not LR tools
+38631346	no	uncertain	peer_reviewed	LIANA+Tensor-cell2cell	scRNA	R,Z,U	Protocol combining multi-method LIANA with tensor decomposition across samples
+38663326	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+38678944	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+38712255	no	no	preprint	ONTraC	spatial		Niche trajectory method; CCI only downstream
+38747737	no	yes	peer_reviewed	SEnSCA	multiomics	G,A	Novel LRI prediction + CCC strength; compared LRI predictors not CCI tools
+38781871	no	no	other		scRNA		Not computational CCI inference (experimental/other topic)
+38824202	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+38868777	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+38909272	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+38922186	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+38951550	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+38979218	no	no	preprint		mixed		EV multiomics application with LR prediction
+38987604	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+39050783	no	no	application		scRNA		Application pipeline for differential LR interactions in bone marrow aging
+39079345	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+39131290	no	no	preprint	SPIDER	scRNA		Surface protein imputation; CCI analysis only downstream
+39169931	no	no	review		scRNA		Review; no own CCI method experiments
+39206896	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+39227721	uncertain	yes	peer_reviewed	Spacia	spatial	K,Q,W	Multiple-instance learning CCC; claims to overcome popular tools (layer=spatial)
+39233824	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+39255657	no	uncertain	peer_reviewed	Proximogram	mixed	X,T	Graph representation integrating LR signalling with spatial imaging for classification
+39278093	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+39323622	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+39355251	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+39397246	no	no	other		NA		Not computational CCI inference (experimental/other topic)
+39471066	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+39523319	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+39578684	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+39605580	no	uncertain	preprint		scRNA	P,S	Framework for intra/inter-cellular circuit motifs from scRNA
+39639035	no	yes	peer_reviewed	NiCo	spatial	K,M	Niche covariation analysis linking niche to cell state
+39694816	no	yes	peer_reviewed	scDCA	scRNA	O,Q,T	Multi-view GCN for dominant CCC assembly affecting receiver functions
+39712016	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+39744500	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+39776914	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+39820531	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+39844970	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+39896809	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+39920376	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+39946051	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+39970279	no	no	peer_reviewed	STged	spatial		Deconvolution method; CCC downstream only
+39990419	no	no	preprint		spatial		Biological application of existing CCI tools; no method development or comparison
+40021759	no	no	application		bulk		Application of BulkSignalR for prognostic model
+40062614	no	yes	peer_reviewed	LRnetST	spatial	S,W	DAG model of LR networks between adjacent cells in ST
+40084126	no	yes	peer_reviewed	3D-spaGNN-E	spatial	T,H	3D subcellular gene proximity graph learning for CCC motifs
+40106166	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+40121996	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+40170080	no	yes	peer_reviewed	STopover	spatial	J,E	Topological colocalization of LR features with permutation test
+40208395	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+40236103	no	no	preprint		mixed		Biological application of existing CCI tools; no method development or comparison
+40245302	no	no	peer_reviewed	CeiTEA	scRNA		Clustering method
+40258553	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+40298933	no	no	other		scRNA		Not computational CCI inference (experimental/other topic)
+40327499	no	yes	peer_reviewed	scACCorDiON	scRNA	U,S	Optimal transport clustering of patient-level directed CCC graphs
+40344498	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+40366019	no	yes	peer_reviewed	CausalCCC	mixed	N,O,W	Web server reconstructing causal intracellular pathways around LR pairs
+40379657	no	no	other		scRNA		Not computational CCI inference (experimental/other topic)
+40412102	no	no	other		scRNA		Not computational CCI inference (experimental/other topic)
+40425827	yes	yes	peer_reviewed	STCase	spatial	T,K,Q	Niche-specific CCC via multi-view GNN; outperforms state-of-the-art (layer=spatial)
+40450916	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+40483657	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+40508102	no	no	other	scDown	scRNA		Downstream pipeline wrapper incl. CCC
+40522146	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+40534096	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+40550690	no	yes	peer_reviewed	QuadST	spatial	J,E,O	Distance-quantile interaction-changed genes; power vs existing methods
+40564022	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+40585304	yes	yes	peer_reviewed	scSeqCommDiff	scRNA	U,E,N	Differential CCC framework; comparison with other tools
+40596367	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+40608219	no	no	other		scRNA		Not computational CCI inference (experimental/other topic)
+40625751	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+40634523	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+40654902	no	yes	preprint	dominoSignal	scRNA	U,N,E	Differential signalling test extending Domino TF-based CCC
+40670711	no	uncertain	peer_reviewed	TopoVelo	spatial	V,K	Spatial velocity model; learned dependencies correlate with LR genes
+40685388	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+40755114	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+40790237	no	no	peer_reviewed	spVelo	spatial		RNA velocity; CCC only downstream
+40806243	no	yes	peer_reviewed	PriorCCI	scRNA	T	CNN + Grad-CAM++ to prioritize LR interactions between cell types
+40827204	no	no	peer_reviewed	PSF	spatial		Pathway activity analysis; not CCI inference
+40843971	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+40855324	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+40883817	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+40897868	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+40912393	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+40964272	no	uncertain	preprint	S3R	spatial	J,M	Spatially smooth regression; co-variation tensors quantify CCI strength
+40993792	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41025297	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41035636	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41062448	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41071814	no	no	peer_reviewed		scRNA		ODE population model of muscle regeneration crosstalk
+41094512	no	no	peer_reviewed	sCCIgen	spatial		SRT simulator for CCI studies; no comparison in abstract
+41124083	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41132964	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41159025	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41168897	no	no	other		scRNA		Not computational CCI inference (experimental/other topic)
+41175863	uncertain	yes	peer_reviewed	MetaLigand	scRNA	Y,F	Non-peptide ligand availability inference; comparisons with existing tools
+41200203	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41204114	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41217618	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41240232	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41254485	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41261427	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41281198	no	no	preprint	qSimCells	scRNA		Quantum simulator of scRNA data
+41293966	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41313518	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41334181	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41346635	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41390348	uncertain	yes	peer_reviewed	FastCCC	scRNA	E,F	Permutation-free analytic p-values and reference-based CCC; advantages over existing methods
+41397026	uncertain	yes	peer_reviewed	MAGNET	spatial	T,N	Multi-view graph autoencoder; outperforms TENET (layer=spatial)
+41407905	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41419798	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41430698	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41459534	no	no	application		scRNA		Cross-species application study
+41491113	no	yes	peer_reviewed	CCCvelo	spatial	N,V,J	Kinetic model linking LR signalling gradients to TF cascades and state transitions
+41510385	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41521668	no	no	peer_reviewed	STAN	spatial		Spatial TF activity inference; not CCI method
+41542426	no	no	preprint		mixed		Biological application of existing CCI tools; no method development or comparison
+41557097	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41566509	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41580564	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41584843	no	no	other		NA		Not computational CCI inference (experimental/other topic)
+41601676	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41622291	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41635010	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41647237	no	no	preprint	SAGE-FM	spatial		ST foundation model; LR effects only via perturbation
+41660012	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41663780	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41677098	no	no	application		spatial		Biological application of existing CCI tools; no method development or comparison
+41683916	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41694360	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41709311	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41722860	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41737220	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41741523	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41751270	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41760664	no	uncertain	peer_reviewed	CellRefiner	spatial	M	Single-cell placement using LR interactions; improves contact-based CCC
+41765181	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41786518	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41798911	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41818613	no	no	peer_reviewed	CellFreeGMF	mixed		cfRNA analysis tool; CCC downstream
+41824204	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41839892	uncertain	yes	peer_reviewed	FineST	spatial	X,Q	Histology-ST fusion for nuclei-resolved LR; outperforms existing methods (layer=spatial)
+41856805	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41864161	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41877186	yes	yes	peer_reviewed	scComm	scRNA	Q,T	Single-cell-level CCC via contrastive learning; outperforms other methods in simulation
+41898567	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41929495	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+41952215	yes	no	peer_reviewed		spatial		Benchmark of nine spatial CCI inference methods (layer=spatial)
+41959167	no	uncertain	preprint	EdgeMap	spatial	J	Spatial LR context scores for heritability enrichment
+41975518	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+41993933	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42001468	no	yes	peer_reviewed	scIVCCC	scRNA	W,U	Instrumental-variable causal CCC inference using treatment
+42005861	no	yes	preprint		spatial	W,K,E	Counterfactual LR-agnostic directional influence with null models
+42025748	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42035877	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42039614	uncertain	yes	preprint	SpaTRACE	spatial	V,O,G,T	Joint LR/GRN inference; outperforms existing CCC methods on synthetic data
+42045486	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42057139	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42063773	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42083363	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42093726	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42094869	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42119054	no	yes	peer_reviewed	PlantCellChat	mixed	Y,F	Plant LR resource + CCC prediction toolkit with GCN hormone receptor classifier
+42135662	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42147490	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42156722	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42170279	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42178628	no	no	review		spatial		Narrative review of ST and LR analysis
+42185831	uncertain	yes	peer_reviewed	CellAL	scRNA	G,A	LSTM LR prediction + CCC scoring; results consistent with three other CCC tools
+42206269	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42215484	no	yes	peer_reviewed	GraphTME	spatial	J,T,U	Distance-weighted LR graph for ICI response prediction
+42221844	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42229428	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42239259	no	no	preprint		mixed		Biological application of existing CCI tools; no method development or comparison
+42244527	no	no	preprint		mixed		Biological application of existing CCI tools; no method development or comparison
+42254365	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42278180	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42289053	no	no	peer_reviewed	MMP3C v2	mixed		Metabolic plasticity framework; CCC downstream
+42306303	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42323351	no	uncertain	peer_reviewed	scVizComm	mixed	N	Visualization portal with pathway-centric prioritization
+42327750	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42346148	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42353116	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42374432	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42389507	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42399658	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42415742	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42436983	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42447338	uncertain	yes	peer_reviewed	VISGP	spatial	J,E	Sparse GP for spatial LR interactions; finds pairs missed by alternatives (layer=spatial)
+42454351	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42458559	no	no	application		scRNA		Stimulation atlas with LR mapping application
+42465270	no	yes	preprint	SOAAR	spatial	E,J	Autocorrelation-aware resampling null for spatial LR co-expression
+42472255	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42500684	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42511823	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42517863	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42529556	no	yes	peer_reviewed	GITIII	spatial	T,K,Q	Graph transformer niche-state correlation CCI
+42533238	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42548877	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42571539	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42578513	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42591440	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42603286	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42607674	yes	yes	peer_reviewed	scRICH	mixed	Q,V,N,O	Within-cell-type CCC heterogeneity; predictions compared against existing methods
+42614523	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42626114	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42639041	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42652122	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42668562	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42680995	no	no	review		spatial		Methods chapter overview of spatial CCC methods
+42694321	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42704267	no	no	review		spatial		Review of spatial CCC inference
+42708972	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42721175	no	uncertain	peer_reviewed	scGraphTrans	scRNA	T	GNN for annotation and LR-free communication inference
+42724726	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42734304	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42757896	no	no	application		spatial		Biological application of existing CCI tools; no method development or comparison
+42769034	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42779810	no	no	preprint		mixed		Biological application of existing CCI tools; no method development or comparison
+42792898	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42804717	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42815472	no	uncertain	peer_reviewed	stFormer	spatial	T,O	ST foundation model with ligand cross-attention; LR responses via perturbation
+42827249	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42834226	no	uncertain	peer_reviewed	CCI-seq	scRNA	H	Experimental clump-indexing method mapping physical CCI networks
+42839012	no	no	application		spatial		Biological application of existing CCI tools; no method development or comparison
+42845380	no	no	preprint		scRNA		Biological application of existing CCI tools; no method development or comparison
+42854890	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42859340	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42865850	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42871086	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42876837	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42885991	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42902379	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42919952	no	no	peer_reviewed		spatial		Segmentation benchmark; LR inference only downstream
+42923340	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42928163	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42942149	no	no	database	CCCView	spatial		Knowledge platform of precomputed COMMOT/CellNEST/SpatialDM results
+42958425	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+42978738	no	no	other		NA		Editorial without abstract
+42983927	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42988163	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+42998577	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+43008689	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+43021601	no	uncertain	peer_reviewed	scGSL	scRNA	T	GNN for annotation and LR-free interaction analysis
+43026764	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+43035577	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+43049968	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+43054370	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+43060373	no	no	preprint		scRNA		Biological application of existing CCI tools; no method development or comparison
+43076194	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+43086479	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+43100647	no	uncertain	preprint	SCOUBI	spatial	H,Y	Axon-dendrite interface detection via LR colocalization
+43113792	no	yes	peer_reviewed	MultiChat	multiomics	X,N,O,P,T	Multiomics graph model of spatial CCC with regulatory targets and relays
+43115770	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+43124946	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+43129323	no	no	application		spatial		Biological application of existing CCI tools; no method development or comparison
+43134685	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+43141191	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+43151251	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+43163073	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+43177386	no	no	peer_reviewed	scMAGZ	multiomics		Multi-omics integration; LR only downstream
+43181438	no	no	application		mixed		Biological application of existing CCI tools; no method development or comparison
+43200201	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+43209796	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+43227624	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison
+43229349	no	no	application		scRNA		Biological application of existing CCI tools; no method development or comparison

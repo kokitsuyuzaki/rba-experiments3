@@ -1,0 +1,5 @@
+paper_id	doi	pmid	pmcid	version	year	layer	between_pop	feature_pop	seed_record_ids	seed_method_ids	audit_status	audit_file
+SCSR2020	10.1093/nar/gkaa183	32196115	PMC7261168	NAR 2020 (rec 2019-12-12)	2020	peer_reviewed	eligible	eligible	R185;R187	CCI158	in_progress	docs/audits/SCSR2020.md
+CellCall2021	10.1093/nar/gkab638	34331449	PMC8421219	NAR 2021	2021	peer_reviewed	eligible	eligible		CCI016	in_progress	docs/audits/CellCall2021.md
+Liu2022	10.1186/s13059-022-02783-y	36253792	PMC9575221	Genome Biol 2022; Zenodo v1.0	2022	peer_reviewed	eligible	not_method	R118		in_progress	docs/audits/Liu2022.md
+scSDNE2025	10.1371/journal.pcbi.1013027	40333631	PMC12072665	PLoS Comput Biol 2025	2025	peer_reviewed	eligible	eligible	R171	CCI148	materials_collected	docs/audits/scSDNE2025.md

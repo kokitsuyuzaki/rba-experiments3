@@ -47,7 +47,7 @@ def main():
                          "abstract": g(".//Abstract/AbstractText"), "journal": g(".//Journal/Title"),
                          "year": g(".//JournalIssue/PubDate/Year") or g(".//JournalIssue/PubDate/MedlineDate")[:4],
                          "pubtypes": ";".join(e.text for e in a.findall(".//PublicationType")),
-                         "doi": " ".join(e.text or "" for e in a.findall(".//ArticleId[@IdType='doi']"))})
+                         "doi": " ".join(e.text or "" for e in a.findall("./PubmedData/ArticleIdList/ArticleId[@IdType='doi']"))})
         time.sleep(0.4)
     ab = pd.concat([have, pd.DataFrame(rows)], ignore_index=True).drop_duplicates("pmid")
     ab.to_csv(cache, sep="\t", index=False)
