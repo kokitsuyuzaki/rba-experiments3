@@ -10,6 +10,7 @@
 | 2026-12-27 | 独立評価 CX1（下記 A005）を事前固定 | Cytokine Dictionary の pseudobulk が公開 S3 で入手可能と判明 | データ未閲覧（ファイル一覧とサイズのみ） |
 | 2026-12-27 | 重点実験Ⅰ SP1（下記 A006）を事前固定 | 同一切片で近接・LR を分離する最小構成 | 結果未算出 |
 | 2026-12-27 | CX1 感度解析 S1/S2（下記 A007, 事後） | 主解析で刺激非特異成分が支配的 | 主解析の結果を見た後 |
+| 2026-12-27 | SX1 scTensor 合成実験の評価設計感度（下記 A008） | 著者（ユーザー）との議論: scTensor は多パターン出力の教師なしツールで対応付けが必要 | 原著 Fig. 3 の定性的記述とコードのみ。再実行結果は未見 |
 
 ## A003 2026-12-27 追加実験 TX1（結果を見る前に固定）: ST→SSC 文献ラベルでの TF 項 ON/OFF × 資源 × 評価集合
 - 目的: TFActProfiler Fig.2G–H（主張: TF 活性の付加で AUC 改善）と CellCall/DeepCCI 系の評価設計について、(a) 評価集合の固定、(b) 評価対の資源への投入（経路D）、(c) 未調査対の陰性扱い（経路C）を個別に操作し、TF 項の増分がどう変わるかを測る。原著の再現ではなく再実装（provenance=reimplemented）。
@@ -51,3 +52,13 @@
 - S1: 評価ドナーの刺激・PBS とも擬似バルクの細胞数 ≥ 50 のときだけ v を使う（満たすドナー 2 未満なら応答量 NA）。
 - S2: 評価ドナー d・細胞型 c ごとに全サイトカインの差ベクトル平均を引いた v'（刺激特異成分）で応答量を計算。S1 の細胞数規則も適用。
 - 予測側（受容体スコア）・評価遺伝子・分割は主解析と同一。
+
+## A008 2026-12-27 SX1: scTensor 2023 合成実験の評価設計の感度（§8.2C）（実行前に固定）
+- 目的: scTensor 2023 Fig. 3（E10, AUCPR・MCC, one-to-one vs many-to-many）の結論が評価の対応付けに依存するかを調べる。scTensor は多パターンを出す教師なし分解であり、単一出力の手法と比べるには対応付けが要る（本文に「指標が最大の組合せを使った」と開示）。この設計自体を誤りとは扱わず、正解に依存しない対応付けで結論が保たれるかを見る。
+- 実行: rikenbit/scTensor-experiments be6b57c の synthetic_datasets のスクリプトを runs/ にコピーして、無改変で実行する。環境は rba3-r（scTensor 2.16.0, nnTensor 1.4.0, R 4.4.3）。scTensor の cellCellDecomp-internal.R と cellCellSimulate は実験期の 2.3.1（2021-08-25）から 2.16.0 まで無変更（git diff で確認）。nnTensor・R は実験期と異なる（環境差として記録）。原著の docker イメージは使えない。
+- 範囲: E10 の 30 条件（3/5/10/20/30 細胞型 × 1/3/5 パターン × OnetoOne/ManytoMany）、各 1 シミュレーション（set.seed = 条件番号）。scTensor は原著どおり 5 回実行して RSS 最小を採用。比較手法は原著の 8 つ（labelpermutation, labelpermutation2, halpern, cabelloaguilar と各 _tensor）。previous_sctensor は対象外。
+- 評価（全手法に同じ規則）:
+  - (a) 原著どおり（`ROC_AUC_BIN_F*`、scTensor は真パターンごとに AUCPR 最大の CaH）。
+  - (b) 一対一対応: scTensor の CaH と真パターンを Hungarian 法（AUCPR の和を最大化）で一対一に対応させる（CaH が足りない真パターンは全零スコア）。比較手法は真パターン j の採点から他パターンの真の CCI を除外する（負例にしない）。scTensor にも同じ除外を適用する。
+  - (c) 正解を使わない単一出力: scTensor は全 CaH の再構成の和（core 値で重み付けしたモデル全体の再構成）を 1 本のスコアとし、全真パターンの和集合を正解として、比較手法と同じ 1 本対 1 本で AUCPR を比べる。MCC は scTensor の全 CaH の二値化の論理和 vs 和集合。
+- 主要な読み: 各条件・各手法の AUCPR と MCC、および「scTensor − 比較手法の最良」の差の符号が (a)→(b)→(c) で保たれるか。one-to-one と many-to-many で層別。独立単位 = 条件 30（同一生成器なので一般化は生成仮定の範囲内）。δ = 0.02。
