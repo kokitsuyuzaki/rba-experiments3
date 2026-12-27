@@ -1,0 +1,30 @@
+pmid	doi	pmcid	seed_id	eligible_feature	exclusion_reason	method_name	layer	fulltext_source	code_url	n_claims	notes
+28783155	10.1038/nmeth.4391	PMC5617107	CCI201	yes	NA	histoCAT	peer_reviewed	PMC_XML+supp(EPMC)	https://github.com/BodenmillerGroup/miCAT	4	Supplementary text and Figs checked; README not retrievable
+32541867	10.1038/s41422-020-0353-2	PMC7608415	CCI061	yes	NA	CSOmap	peer_reviewed	PMC_XML+supp(EPMC)	not stated in full text	7	Code URL not given in text
+34331449	10.1093/nar/gkab638	PMC8421219	CCI016	yes	NA	CellCall	peer_reviewed	PMC_XML+supp(EPMC)	https://github.com/ShellyCoder/cellcall	5	Supp: Figs S1-S4, Tables S1-S3; no ablation
+35652265	10.1002/advs.202200045	PMC9353444	CCI091	yes	NA	InterCellDB	peer_reviewed	PMC_XML+supp(EPMC)	https://github.com/ZJUDBlab/InterCellDB	3	Database/tool; batch hint uncertain; resource component of CCC inference
+36302986	10.1038/s41587-022-01467-z	PMC10017508	CCI115	yes	NA	NCEM	peer_reviewed	PMC_XML+supp(EPMC)	https://github.com/theislab/ncem	8	NA
+37364528	10.1016/j.compbiomed.2023.107137	NA	CCI024	yes	NA	CellComNet	peer_reviewed	abstract_only	not available	3	Not OA; no preprint found; publisher HTML blocked
+37919434	10.1038/s43587-023-00514-x	PMC10645595	CCI139	yes	NA	scDiffCom	peer_reviewed	PMC_XML+supp(EPMC)	https://github.com/CyrilLagger/scDiffCom	7	NA
+38370122	10.1016/j.patter.2023.100911	PMC10873161	CCI102	yes	NA	MDIC3	peer_reviewed	PMC_XML+supp(EPMC)	https://github.com/LYxiaotai/MDIC3	5	NA
+39227743	10.1038/s41588-024-01890-9	PMC11816915	CCI145	yes	NA	SCOTIA	peer_reviewed	PMC_XML(PMC OAI)	https://doi.org/10.5281/zenodo.7963531 (data/code deposit; not inspected)	7	EPMC fullTextXML HTTP 500 repeatedly; obtained via PMC OAI-PMH; supplementary PDF not retrievable
+39846423	10.1049/syb2.70000	PMC11771809	CCI211	yes	NA	SpaGraphCCI	peer_reviewed	PMC_XML+supp(EPMC)	https://github.com/zhanghan0307/SpaGraphCCI	5	README empty
+40316422	10.1101/gr.279771.124	PMC12212354	CCI014	yes	NA	CellAgentChat	peer_reviewed	PMC_XML+supp(EPMC)	https://github.com/mcgilldinglab/CellAgentChat	7	NA
+40841363	10.1038/s41467-025-62988-0	PMC12371056	CCI173	yes	NA	SPIDER	peer_reviewed	PMC_XML+supp(publisher MOESM1)	https://github.com/deepomicslab/SPIDER	7	Supp Notes 1-10 read
+41501529	10.1038/s42003-025-09413-w	PMC12855878	CCI141	yes	NA	SCILD	peer_reviewed	PMC_XML+supp(EPMC)	https://github.com/jiatingyu-amss/SCILD	6	Peer review file read
+42086556	10.1038/s41467-026-72388-7	PMC13144314	CCI129	yes	NA	Renoir	peer_reviewed	PMC_XML+supp(EPMC)	https://github.com/Zafar-Lab/Renoir	6	Supp and peer review file read; no ablation
+42699773	10.1016/j.isci.2026.117314	PMC13544351	CCI049	yes	NA	community	peer_reviewed	PMC_XML (supp not retrievable)	https://github.com/SoloveyMaria/community	6	Supplement mmc1 download failed (invalid zip / HTTP 500)
+43134888	10.21203/rs.3.rs-11434726/v1	NA	CCI176	yes	NA	STARComm	preprint	preprint_PDF(Research Square)	https://github.com/huynhkl953/STARComm	6	Supplementary figure PDFs (3) downloaded; README not retrievable; an earlier bioRxiv version (10.1101/2025.08.07.669133) exists, not audited
+30923815	10.1093/nar/gkz204	PMC6582411	NA	yes	NA	SoptSC	peer_reviewed	PMC_XML+supp	https://github.com/WangShuxiong/SoptSC	5	README not retrievable
+38014338	10.1101/2023.11.14.566956	NA	NA	yes	NA	DIISCO	preprint	preprint_HTML(bioRxiv .full)	https://github.com/azizilab/DIISCO_public	4	Published version Genome Res PMID 39237300 (PMC11529839) exists; not audited
+39639035	10.1038/s41467-024-54973-w	PMC11621405	NA	yes	NA	NiCo	peer_reviewed	PMC_XML (supp not retrievable)	https://github.com/ankitbioinfo/nico_tutorial	4	Supplementary PDF download failed (HTTP 500 x3)
+40402695	10.1109/JBHI.2025.3572383	NA	NA	yes	NA	GCNLA	peer_reviewed	abstract_only	not available	2	Not OA; no preprint found
+41397026	10.1371/journal.pcbi.1013810	PMC12716704	NA	yes	NA	MAGNET	peer_reviewed	PMC_XML+supp(PLOS S1 Table)	https://github.com/FrankBNBU/MAGNET	9	NA
+42215484	10.1038/s41540-026-00735-x	PMC13503875	NA	uncertain	primary task is ICI response prediction; CCI graph is an input component	GraphTME	peer_reviewed	PMC_XML (supp not retrievable)	https://github.com/recognizability/graphtme	3	Claims coded; supplement download failed (HTTP 500 x3)
+43113827	10.1038/s44320-026-00259-w	NA	NA	yes	NA	MetaChat	peer_reviewed	abstract_only	not available	4	Not OA in Europe PMC; publisher HTML HTTP 503; no preprint found
+35651625	10.3389/fimmu.2022.884561	PMC9149307	NA	no	intercellular CRISPR screen hit analysis; not a CCI inference method from expression data	intercellular CRISPR screen analysis	peer_reviewed	PMC_XML+supp	not stated	0	No claims coded
+38057668	10.1038/s41586-023-06816-9	PMC10781646	NA	yes	NA	Immune Dictionary/IREA	peer_reviewed	PMC_XML	not stated (IREA web portal)	2	Resource paper; IREA component builds cytokine-mediated CCC networks from response signatures
+39494219	10.34133/research.0522	PMC11528068	NA	yes	NA	eMCI	peer_reviewed	PMC_XML+supp(EPMC zip docx)	https://github.com/Hongrenhao/eMCI	4	CCI via attribution-map similarity (ICC); main tasks deconvolution/classification
+40522999	10.1371/journal.pcbi.1013188	PMC12193052	NA	yes	NA	RIDDEN	peer_reviewed	PMC_XML	https://github.com/basvaat/RIDDEN_tool	2	Receiver-side receptor activity component; S1-S5 Fig legends checked
+41959496	10.64898/2026.04.01.715977	NA	NA	yes	NA	GP-GHS	preprint	preprint_HTML(bioRxiv .full)	not available (placeholder URL in text)	4	Cell-type interaction networks from multiplexed imaging
+43021601	10.1093/bib/bbag587	PMC13760016	NA	no	primary task cell-type annotation; cell-cell graph used interpretively, ablations on annotation accuracy only	scGSL	peer_reviewed	PMC_XML+supp	https://github.com/LiYuechao1998/scGSL	0	No claims coded

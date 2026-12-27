@@ -1,0 +1,30 @@
+pmid	doi	pmcid	seed_id	eligible_feature	exclusion_reason	method_name	layer	fulltext_source	code_url	n_claims	notes
+30759402	10.1016/j.celrep.2019.01.063	PMC6394844	CCI125	yes		PyMINEr	peer_reviewed	europepmc_xml (author manuscript); supp zip empty	https://www.sciencescott.com/pyminer	5	CCC is one module of a general scRNA-seq pipeline; no LR-level benchmark
+33155039	10.1093/gigascience/giaa109	PMC7645027	CCI153	yes		scTHI	peer_reviewed	europepmc_xml; supp zip download failed (not a zip)	https://bioconductor.org/packages/scTHI	4	application-heavy (glioma); no tool benchmark
+35032393	10.1093/bioinformatics/btab370	PMC9502146	CCI059	yes		CrossTalkeR	peer_reviewed	europepmc_xml + supp PDF	https://github.com/CostaLab/CrossTalkeR	2	application note; downstream of CCC inference (component of pipeline); seed scope=related
+35680885	10.1038/s41467-022-30755-0	PMC9184522	CCI096	yes		LIANA	peer_reviewed	europepmc_xml + supp PDFs	https://github.com/saezlab/liana	3	primarily a method/resource comparison study; LIANA framework + consensus are the proposed components
+36545790	10.1093/bib/bbac563	PMC9851335	CCI165	yes		spaCI	peer_reviewed	europepmc_xml; supp figures not retrieved	https://github.com/QSong-github/spaCI	6	real-data evaluation via overlap/Jaccard with other methods only
+37414760	10.1038/s41467-023-39608-w	PMC10325966	CCI172	yes		SpatialDM	peer_reviewed	europepmc_xml; supp not retrieved	https://github.com/StatBiomed/SpatialDM	6	
+37976192	10.1109/JBHI.2023.3333828		CCI025	yes		CellDialog	peer_reviewed	abstract_only	https://github.com/plhhnu/CellDialog	2	IEEE JBHI; no open full text
+38605638	10.1093/bib/bbae160	PMC11009470	CCI154	yes		SEGCECO	peer_reviewed	europepmc_xml + supp DOCX	https://github.com/sheenahora/SEGCECO	3	CCC defined as SoptSC cell-cell similarity edges; no LR
+39252099	10.1186/s13059-024-03385-6	PMC11382422	CCI064	yes		DcjComm	peer_reviewed	europepmc_xml; supp not retrieved	https://github.com/Ginnay/DcjComm	6	
+39954673	10.1016/j.crmeth.2025.100985	PMC11955271	CCI126	yes		RaCInG	peer_reviewed	europepmc_xml + supp (mmc1, mmc7)	https://github.com/SysBioOncology/RaCInG	6	bulk RNA-seq CCI
+40366019	10.1093/nar/gkaf404	PMC12230657	CCI005	yes		CausalCCC	peer_reviewed	europepmc_xml + supp PDF	https://miic.curie.fr/causalCCC.php	5	web server; LR input from LIANA+ or user
+41159728	10.1093/bib/bbaf568	PMC12570032	CCI084	yes		Hi-C3	peer_reviewed	europepmc_xml + supp DOCX	https://github.com/YuyanTong/Hi-C3	5	
+41719185	10.1093/bioinformatics/btaf667	PMC12937581	CCI186	yes		Tensor-cell2cell v2	peer_reviewed	europepmc_xml + supp PDF	https://github.com/earmingol/cell2cell	6	application note
+42119054	10.1111/tpj.70905		CCI124	yes		PlantCellChat	peer_reviewed	abstract_only	https://github.com/mrliuw/PlantCellChat	2	
+42804522	10.1371/journal.pcbi.1014835	PMC13674867	CCI168	yes		SpaHCC	peer_reviewed	europepmc_xml + PLOS supp DOCX	https://github.com/dongwu2/paper-code	10	
+PPR1213585	10.64898/2026.04.20.719753		CCI218	yes		SPAGNN	preprint	biorxiv_jats		7	main AUROC 0.871 vs COMMOT 0.831 (other_methods)
+34497635	10.3389/fgene.2021.708835	PMC8420858		yes		LR hunting	peer_reviewed	europepmc_xml + supp PDF	https://github.com/TransBioInfoLab/LRinteractions	3	
+38113422	10.1093/bioinformatics/btad765	PMC10752580		yes		ENTRAIN	peer_reviewed	europepmc_xml; supp not retrieved	https://github.com/theimagelab/entrain	4	
+41092369	10.1093/bioadv/vbaf230	PMC12527234		yes		Sparse BAE (boosting autoencoder)	peer_reviewed	europepmc_xml (definitive record PMC13014469)	https://github.com/NiklasBrunn/Sparse-dimension-reduction	2	original record withdrawn as duplicate; definitive PMID 41890810, doi 10.1093/bioadv/vbag047
+40510773	10.1007/978-3-031-82435-7_32	PMC12160023		yes		ST network centrality (signalling characterisation)	peer_reviewed	ncbi_efetch_pmc		3	conference proceedings chapter
+41583424	10.3389/fimmu.2025.1722504	PMC12827579		yes		ULMnet	peer_reviewed	europepmc_xml + supp xlsx	https://github.com/Sidex71/ULMnet	3	physical-contact CCC from multiplets
+42244777	10.64898/2026.05.21.726986			yes		ALARMIST	preprint	biorxiv_jats + supp PDF	https://github.com/tansey-lab/alarmist	6	
+43200067	10.1186/s12964-026-03241-z	PMC13879034		yes		Decipher	peer_reviewed	europepmc_xml + supp DOCX	https://github.com/INSiGENe/Decipher-manuscript	8	
+35842742	10.1111/pbi.13893	PMC9616517		yes		PlantPhoneDB	peer_reviewed	europepmc_xml; supp not retrieved		4	database + R package; cell annotation classifier benchmark is outside CCC components
+38602871	10.1016/j.xpro.2024.103006	PMC11017344		no	protocol (STAR Protocols) for previously published MDIC3 method; step-by-step usage, no new component or evaluation	MDIC3	other	europepmc_xml	https://github.com/LYxiaotai/MDIC3	0	sections checked: Before you begin, Step-by-step, Expected outcomes, Limitations, Troubleshooting
+39695909	10.1186/s44342-024-00031-2	PMC11654366		uncertain	doublet decomposition; CCC limited to contact-dependent expression, no LR inference	DeepDoublet	peer_reviewed	europepmc_xml; supp not retrieved	https://github.com/linbuliao/DeepDoublet	2	
+40964272	10.1101/2025.09.06.674629			uncertain	general spatial regression method; CCI is a secondary application	S3R	preprint	biorxiv_jats	https://github.com/ZhouXY199502/S3R	3	
+42062682	10.1007/978-1-0716-5027-1_8			uncertain	protocol chapter; unclear whether a new CCI method is proposed		other	abstract_only		2	Methods Mol Biol
+43126126	10.1016/j.cels.2026.101786			uncertain	histology foundation model; CCC one downstream capability	PAST	peer_reviewed	abstract_only		1	

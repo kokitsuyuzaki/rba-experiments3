@@ -1,0 +1,29 @@
+pmid	doi	pmcid	seed_id	eligible_feature	exclusion_reason	method_name	layer	fulltext_source	code_url	n_claims	notes
+PPR66576	10.1101/507871		CCI092	yes		iTALK	preprint	biorxiv_jats	github.com/Coolgenome/iTALK	4	
+PPR111239	10.1101/2020.02.01.930602		CCI184	yes		talklr	preprint	biorxiv_jats	github.com/yuliangwang/talklr	3	
+35043939	10.1093/bioinformatics/btac036		CCI149	yes		scSeqComm	peer_reviewed	abstract_only	gitlab.com/sysbiobig/scseqcomm	3	no PMC and no preprint
+35788263	10.1093/bioinformatics/btac447	PMC9438954	CCI099	yes		LRLoop	peer_reviewed	pmc_html	github.com/Pinlyu3/LRLoop	4	
+36732531	10.1038/s41467-023-36062-6	PMC9895078	CCI164	yes		SpaCET	peer_reviewed	pmc_xml+supp	github.com/data2intelligence/SpaCET	3	mainly deconvolution; CCI module coded
+37524711	10.1038/s41467-023-40155-7	PMC10390492	CCI178	yes		STcomm	peer_reviewed	pmc_xml	github.com/gpenglab/STcomm	3	
+38014057	10.1101/2023.11.10.566642		CCI042	yes		CGCom	preprint	biorxiv_jats	github.uconn.edu/how17003/CGCom (stated as future)	5	
+38706319	10.1093/bib/bbae202	PMC11070651	CCI089	yes		IGAN	peer_reviewed	pmc_xml+supp	github.com/Zhu-JC/IGAN	5	
+39283594	10.1093/database/baae098	PMC11403813	CCI046	yes		collectNET	peer_reviewed	pmc_xml	web server (no source repository recorded)	2	
+40102688	10.1038/s41588-025-02120-6	PMC11985353	CCI120	yes		NicheCompass	peer_reviewed	pmc_xml (supplement not retrievable)	github.com/Lotfollahi-lab/nichecompass	5	ablations in SuppFig10-13/Note8 not inspected
+40444832	10.1021/acs.jcim.5c00726		CCI018	yes		CellCDmT	peer_reviewed	abstract_only	github.com/plhhnu/CellCDmT	3	no PMC and no preprint
+41394607	10.1101/2025.11.26.690796		CCI094	yes		LARIS	preprint	biorxiv_jats	github.com/genecell/LARIS	10	
+41839892	10.1038/s41467-026-70528-7	PMC13201544	CCI078	yes		FineST	peer_reviewed	pmc_xml (supplement not retrieved)	github.com/StatBiomed/FineST	7	
+42185831	10.1186/s12967-026-08033-0	PMC13390398	CCI015	yes		CellAL	peer_reviewed	pmc_xml	github.com/gaopfnice/CellAL	5	
+42846353	10.3389/fcell.2026.1943696	PMC13642683	CCI006	yes		CauSTI	peer_reviewed	pmc_xml		5	no code or supplement
+PPR1215859	10.64898/2026.04.06.716708		CCI222	yes		Yepes geometry-aware LR	preprint	biorxiv_jats	bioRxiv supplementary notebooks (not opened)	4	
+35100387	10.1093/genetics/iyab235	PMC9176295		yes		FlyPhoneDB	peer_reviewed	pmc_html	github.com/liuyifang/FlyPhoneDB	2	
+37264218	10.1038/s41587-023-01834-4			no	research highlight (2 pp., no authors); primary Scriabin paper 37169965 / preprint 35169794 in other batches	Scriabin	other	metadata_only		0	
+39968356	10.21769/BioProtoc.5205	PMC11833462		yes		TENET	peer_reviewed	pmc_xml		4	
+40654902	10.1101/2025.05.02.651747		CCI073	yes		dominoSignal	peer_reviewed	pmc_xml of published version PMC12998610 (btag089)	bioconductor.org/packages/dominoSignal	6	batch seed_id blank; matched CCI073 by published DOI; supplement not retrieved
+41491113	10.1038/s43588-025-00934-2			yes		CCCvelo	peer_reviewed	abstract_only		3	no PMC and no preprint
+42447338	10.1093/bib/bbag371	PMC13367446		yes		VISGP	peer_reviewed	pmc_xml	github.com/jhu99/scbean	2	
+30404002	10.1016/j.celrep.2018.10.047	PMC7009724		yes		Kumar 2018	peer_reviewed	pmc_efetch_xml	github.mit.edu/mkumar/scRNAseq_communication	4	
+36787106	10.1158/0008-5472.CAN-22-1821	PMC10159916		uncertain	application study with a spatial analysis approach	ovarian ST	peer_reviewed	pmc_efetch_xml		1	
+38812530	10.34133/research.0390	PMC11134684		no	spatial-domain method; CCC reuses stMLnet	PearlST	peer_reviewed	pmc_efetch_xml		0	
+39345494	10.1101/2024.09.17.613579			yes		CrossExpression	preprint	biorxiv_jats	github.com/gillislab/CrossExpression	4	gene-centric spatial cross-expression
+41322007	10.1016/j.csbj.2025.11.015	PMC12661431		yes		HeartMAP	peer_reviewed	pmc_efetch_xml	github.com/Tumo505/HeartMap	3	
+42323351	10.1038/s41540-026-00768-2	PMC13283212		no	visualisation portal of precomputed CCC	scVizComm	peer_reviewed	pmc_efetch_xml		0	
