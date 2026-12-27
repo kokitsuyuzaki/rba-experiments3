@@ -17,5 +17,6 @@
 | search_hits.tsv / screening_prescreen.tsv / screening_ta.tsv | record | query, flags, TA screening calls |
 | ledger/papers.tsv, ledger/panels.tsv | paper / panel | hand-curated audit ledger |
 | ledger/ft_between/*, ledger/ft_feature/* | paper / panel / claim | full-text audit outputs (AI-assisted, verified by sampling) |
+| collation_panels.tsv | paper × panel × comparison condition | paper_id, panel, db_setting (native_db/pre_harmonized/post_restricted/mixed_H_and_P/partial_some_native/N_and_H_side_by_side/unknown), denominator, claim_type, truth_independence; notes in docs/audits/collation_notes.md |
 
 Conventions: `db_condition` ∈ {R,N,P,H,X,T,L}; `ablation_evidence` ∈ {D1,D2,P,N,U,X}; `provenance` ∈ {reported,digitized,reaggregated,rerun,reimplemented}; `implementation` ∈ {native,patched,common}. NA never replaced by 0.
