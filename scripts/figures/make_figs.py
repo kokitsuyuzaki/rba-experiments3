@@ -122,9 +122,8 @@ def fig4():
     d = d.sort_values(["supplemented", "eval_set"]); y = np.arange(len(d))
     a.hlines(y, d.dN_min, d.dN_max, color=C1, lw=2, alpha=0.5); a.scatter(d.dN_median, y, color=C1, s=28, zorder=3, edgecolor="white")
     a.axvline(0, color=INK2, lw=0.8); a.axvspan(-0.02, 0.02, color=GRID, alpha=0.6, lw=0)
-    a.set_yticks(y, d.lab); a.set_xlabel("ΔTF = AUROC(TFActProfiler term) − AUROC(none)"); a.grid(axis="y", visible=False)
+    a.set_yticks(y, d.lab); a.set_xlabel("ΔTF = AUROC(TFActProfiler term) − AUROC(none)\ndot: median of 13 resources; bar: range"); a.grid(axis="y", visible=False)
     a.set_title("B  TF-term increment by evaluation design")
-    a.text(0.98, 1.0, "dot: median of 13 resources; bar: range", transform=a.transAxes, ha="right", va="bottom", fontsize=6.5, color=INK2)
     save(fig, "fig4_db_dependence")
 
 if __name__ == "__main__":
