@@ -168,7 +168,7 @@ def fig6():
     mx = pd.read_csv(T / "mx1_multimer.tsv", sep="\t"); mx = mx[mx.variant.isin(["OFF", "ON_min"]) & (mx.thr == 0.10)]
     ctl = pd.read_csv(T / "mx1_matched_control.tsv", sep="\t"); ctl = ctl[ctl.thr == 0.10]
     mx.to_csv(D / "fig6b_mx1.tsv", sep="\t", index=False); ctl.to_csv(D / "fig6b_mx1_control.tsv", sep="\t", index=False)
-    fig, ax = plt.subplots(1, 3, figsize=(12, 3.6))
+    fig, ax = plt.subplots(1, 3, figsize=(12, 4.3))
     a = ax[0]; tasks = ["celltype_pair", "pair_x_LR", "within_pair_LR_rank"]; conds = ["base", "LR", "prox", "LR_prox", "local"]
     cols = {"base": "#9c9c9c", "LR": C1, "prox": C2, "LR_prox": C3, "local": C4}
     x = np.arange(len(tasks)); w = 0.16
@@ -177,7 +177,7 @@ def fig6():
         a.bar(x + (i - 2) * w, v, w * 0.92, color=cols[cnd], label=cnd.replace("_", "+"))
     a.axhline(0, color=INK2, lw=0.8); a.axhline(0.5, color=INK2, lw=0.6, ls=":")
     a.set_xticks(x, ["cell-type pair\n(Spearman)", "pair × LR\n(AUROC)", "LR rank within pair\n(mean AUROC)"]); a.grid(axis="x", visible=False)
-    a.set_title("A  SP1: proximity vs LR (one ST section)"); a.legend(fontsize=6.5, ncol=3, loc="lower left")
+    a.set_title("A  SP1: proximity vs LR (one ST section)"); a.legend(fontsize=6.5, ncol=5, loc="upper center", bbox_to_anchor=(0.5, -0.2))
     a.text(0.98, 0.98, "truth = spatial consistency", transform=a.transAxes, ha="right", va="top", fontsize=6.5, color=INK2)
     a = ax[1]; Ks = [50, 100, 250]; x = np.arange(3)
     off = [mx[(mx.K == k) & (mx.variant == "OFF")].des.iloc[0] for k in Ks]; on = [mx[(mx.K == k) & (mx.variant == "ON_min")].des.iloc[0] for k in Ks]
@@ -186,7 +186,7 @@ def fig6():
         g = ctl[ctl.K == k].des; a.vlines(x[i] + 0.22, g.min(), g.max(), color=INK2, lw=1.5); a.scatter([x[i] + 0.22], [g.mean()], color=INK2, s=18, zorder=3)
     a.scatter([], [], color=INK2, s=18, label="matched random thinning (20 seeds)")
     a.axhline(0, color=INK2, lw=0.8); a.set_xticks(x, [f"K={k}" for k in Ks]); a.set_ylabel("DES (Liu A3, union panel)"); a.grid(axis="x", visible=False)
-    a.set_title("B  MX1: multimer rule vs matched control"); a.legend(fontsize=6.5, loc="lower left")
+    a.set_title("B  MX1: multimer rule vs matched control"); a.legend(fontsize=6.5, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.1))
     a = ax[2]
     rows = []
     for nm, suf in [("main", ""), ("S1 ≥50 cells", "_S1"), ("S2 generic-adjusted", "_S2")]:
@@ -201,9 +201,9 @@ def fig6():
         for rule, col in [("OFF", C1), ("ON", C2)]:
             v = [cx[(cx.analysis == nm) & (cx.resource == r_) & (cx.rule == rule)]["mean"].iloc[0] for r_ in res]
             a.bar(x - 0.4 + w * (k + 0.5), v, w * 0.9, color=col, alpha=[1, 0.65, 0.35][ai], label=f"{rule}, {nm}"); k += 1
-    a.axhline(0.5, color=INK2, lw=0.8, ls=":"); a.set_ylim(0.35, 0.75)
-    a.set_xticks(x, [r_.replace("LIANA_", "").replace("_v1", "") for r_ in res], fontsize=7); a.set_ylabel("cell-type rank concordance (mean over cytokines)")
-    a.set_title("C  CX1: receptor score vs held-out response"); a.legend(fontsize=5.8, ncol=2, loc="upper left"); a.grid(axis="x", visible=False)
+    a.axhline(0.5, color=INK2, lw=0.8, ls=":"); a.set_ylim(0.45, 0.58)
+    a.set_xticks(x, [r_.replace("LIANA_", "").replace("_v1", "") for r_ in res], fontsize=7); a.set_ylabel("rank concordance (mean over cytokines)")
+    a.set_title("C  CX1: receptor score vs held-out response"); a.legend(fontsize=6, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.1)); a.grid(axis="x", visible=False)
     save(fig, "fig6_focus_experiments")
 
 if __name__ == "__main__":

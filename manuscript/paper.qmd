@@ -11,7 +11,7 @@ execute:
   echo: false
 ---
 
-> **Draft status.** Generated from `results/tables/` and `results/figures/` in this repository. Sections marked *[pending]* depend on audits still in progress (see `docs/progress.md`). Numbers are point estimates unless an interval is shown; analyses with fewer than five independent units report no interval (pre-specified, `docs/analysis_plan.md`).
+> **Draft status.** Generated from `results/tables/` and `results/figures/` in this repository. Numbers are point estimates unless an interval is shown; analyses with fewer than five independent units report no interval (pre-specified, `docs/analysis_plan.md`).
 
 ## Abstract
 
@@ -69,7 +69,7 @@ Routes were coded per evaluation unit as confirmed, ruled out or unresolved, and
 
 Provenance is labelled reported, digitised, reaggregated, rerun or reimplemented.
 
-**Metrics.** Gap decomposition (N_gap, gap_a, gap_b, M_gap, D_gap, I, H_gap, change) and the DB × component quantities (ΔN, ΔH, ΔH−ΔN) were implemented as specified and tested against hand calculations (`tests/test_metrics.py`, 14 tests).
+**Metrics.** Gap decomposition (N_gap, gap_a, gap_b, M_gap, D_gap, I, H_gap, change) and the DB × component quantities (ΔN, ΔH, ΔH−ΔN) were implemented as specified and tested against hand calculations (`tests/test_metrics.py`, 15 tests).
 
 ## Results
 
@@ -182,6 +182,27 @@ When all evaluated pairs are present, per-pair scores no longer depend on the re
 
 ![DB and design dependence of component increments. (A) ΔN versus ΔH for CellChat's group representative on four evaluation panels. (B) TF-term increment (TFActProfiler network) by supplementation and evaluation set, median and range over 13 resources (TX1).](../results/figures/fig4_db_dependence.pdf)
 
+### Focus experiments: proximity, multimers and receiver response (Fig. 6)
+
+Three experiments were specified before their results were computed (`docs/amendments.md` A004–A006). The CX1 sensitivity analyses were added after the main result had been seen (A007).
+
+**Proximity versus LR on one section (SP1).** This used one spatial section (Liu A3, 434 spots). Predictions were made on one half of the section and evaluated on the other. The truth label is spatial consistency, not function: a pair counts as positive when neighbouring spots co-express the ligand and receptor more than the cell-type pair does overall.
+
+- Pair × LR events: LR expression without coordinates reached AUROC 0.62. Adding a distance weight changed this by −0.001, and proximity alone gave 0.45.
+- Ranking LRs within a cell-type pair: proximity alone is uninformative by construction (0.5 for every pair), and LR+proximity equals LR alone.
+- Cell-type pairs: proximity was negatively correlated with this truth (Spearman −0.44). The truth rewards local enrichment within a pair, not closeness between pairs. Metrics that reward closeness, such as the distance enrichment score (DES), would therefore reverse the sign of the proximity term.
+
+**Multimer rule (MX1).** On Liu A3, requiring all subunits (ON) rather than any subunit (OFF) left monomer scores unchanged. It removed 78% of positive receptor-multimer events and raised DES at K = 50 from −0.006 to 0.082. However, randomly thinning the multimer candidates to the same number gave a mean DES of 0.042, ranging from −0.10 to 0.18 over 20 seeds. At K = 100 and K = 250, ON was below the mean of this matched control. The apparent gain cannot be separated from simply having fewer multimer candidates, and 70% of the selections gained under ON were monomers.
+
+**Receptor expression versus held-out cytokine response (CX1).** In the Human Cytokine Dictionary (12 donors, 78 cytokines, 20 PBMC cell types; fixed 3-fold donor split), receptor scores built from training-donor PBS samples ranked cell types by their held-out response at near chance:
+
+- concordance 0.50–0.52 in the main analysis for all four resources;
+- 0.52–0.54 after requiring ≥50 cells per pseudobulk (S1) or removing each cell type's generic response (S2).
+
+The multimer increment (ON − OFF) per fold lay between −0.019 and +0.020, within the pre-specified δ = 0.02. When restricted to receptor definitions shared by all resources, the rule had no effect, because the shared definitions were monomeric.
+
+![Focus experiments. (A) SP1: baseline, LR, proximity, LR+proximity and local distance-weighted product on three tasks (one section, spatial-consistency truth). (B) MX1: multimer rule versus a matched random-thinning control (Liu A3 DES; dots: mean, bars: range over 20 seeds). (C) CX1: cell-type rank concordance of receptor scores with held-out cytokine responses; main analysis and post-hoc sensitivities S1/S2.](../results/figures/fig6_focus_experiments.pdf)
+
 ## Discussion
 
 **Comparisons usually do not isolate the resource.** Across the audited literature, comparisons rarely separate the resource from the algorithm. Even when resources are harmonised, the common set is often the proposer's own, and post-hoc restriction and pre-harmonisation are mixed within a single figure.
@@ -209,6 +230,7 @@ These findings concern the specific claims audited. They do not show that any me
 - Screening and coding were AI-assisted without independent human double review.
 - The pilots use single samples, so no intervals are given.
 - TX1 is a reimplementation on a data subset with substitute inputs, not a reproduction.
+- SP1 and MX1 use one section; CX1's sensitivity analyses were added after the main result was seen.
 - Several original inputs were unavailable: Git LFS objects, cell annotations and label files (`docs/blockers.md`).
 
 ## Data and code availability

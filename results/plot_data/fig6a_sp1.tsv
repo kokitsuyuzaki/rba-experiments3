@@ -1,0 +1,16 @@
+task	condition	value
+celltype_pair	LR	0.37941176470588234
+celltype_pair	LR_prox	0.14558823529411766
+celltype_pair	base	-0.10677661813975152
+celltype_pair	local	0.43970588235294117
+celltype_pair	prox	-0.440539950444482
+pair_x_LR	LR	0.6212860204735091
+pair_x_LR	LR_prox	0.6198631020298312
+pair_x_LR	base	0.46444165673364646
+pair_x_LR	local	0.6164804838634417
+pair_x_LR	prox	0.4528306230548529
+within_pair_LR_rank	LR	0.6302473494204501
+within_pair_LR_rank	LR_prox	0.6302523045017483
+within_pair_LR_rank	base	0.5
+within_pair_LR_rank	local	0.604176623835345
+within_pair_LR_rank	prox	0.5
