@@ -4,6 +4,8 @@
 Panels:
   liu999   : the released d_rat list (CellChatDB-derived, 999 pairs) = Liu's original evaluation panel
   common_h : d_rat rows whose (monomeric) pair lies in h = CellChatDB_mono ∩ SCSR LRdb (same for all cells)
+  union    : d_rat recomputed (authors' Sinkhorn functions, seed 1) for CellChatDB ∪ SCSR LRdb pairs measurable in ST
+  union_h  : union rows in h
 Run: /data/conda/envs/rba3-py/bin/python -I scripts/pilot/pilot_eval.py
 Out: results/tables/pilot_runs.tsv, results/tables/pilot_db_cross.tsv, results/tables/pilot_db_feature.tsv
 """
@@ -81,7 +83,12 @@ def main():
     ct_keys = list(released["cc"].keys())
     h = pd.read_csv(DB / "common_mono_cc_scsr.tsv", sep="\t")
     h_ips = set(h.lig_sub + " - " + h.rec_sub)
+    U = Path("/data/rba3/processed/liuA3_drat/union_seed1.tsv")
     panels = {"liu999": d_rat, "common_h": d_rat[d_rat.index.isin(h_ips)]}
+    if U.exists():  # d_rat recomputed with the authors' functions over CellChatDB(multi_split) U SCSR LRdb (scripts/pilot/drat_union.py)
+        du = pd.read_csv(U, sep="\t", index_col=0); du = du[~du.index.duplicated()]
+        panels["union"] = du.rename(columns={"pathway_name": "pathway", "annotation": "ip_type"})[["d_ori", "d_shu", "d_rat", "p_val", "pathway", "ip_type"]]
+        panels["union_h"] = panels["union"][panels["union"].index.isin(h_ips)]
     rows, sels = [], {}
     for rid, (meth, cond, dbid, feat) in RUNSPEC.items():
         if not (RUNS / rid / "DONE").exists():
