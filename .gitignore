@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.snakemake/
+*.pdf
+!results/figures/*.pdf
+manuscript/*.pdf
+manuscript/_freeze/
+data/
+*.h5ad
+*.rds
+*.RData
+*.loom
+*.mtx
+*.mtx.gz
+literature/
+.ipynb_checkpoints/

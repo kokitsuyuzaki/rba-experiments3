@@ -1,0 +1,22 @@
+record_id	study_id	study	panel	screening_hint	source	check_first	prior_screening_hint	current_verdict
+R185	W158	SingleCellSignalR 対 scTensor	Fig. 1C、Table 1、Table S2	別途確認	https://doi.org/10.1093/nar/gkaa183	まず旧SingleCellSignalRのLRdbを、当時のLRBaseDbi形式に変換してscTensorへ渡す。遺伝子記号からNCBI Gene IDへの変換で落ちた組を記録。逆方向は旧版のLRdb参照を隔離して試す。実行時候補は未回収で、19研究の確定根拠は別のTable S5。	別途確認	unverified
+R187	W158	SingleCellSignalR 対 CellPhoneDB	Table S5	固有	https://doi.org/10.1093/nar/gkaa183	旧SingleCellSignalR側を固定し、LRdbをCellPhoneDB 2.1系のローカルDBに変換。まず単鎖で実施し、元のウェブ版の再現と分ける。ペアIDの違いを吸収してから検出数を比較する。	固有	unverified
+R022	W019	CellChat・複合体	Supplementary Fig. 10、Method comparisons	固有	https://doi.org/10.1038/s41467-021-21246-9	単鎖の候補範囲は統一可能。複合体を単鎖に展開した比較と、元の複合体を保持する比較を分け、CellChatDBによる部分検出の定義を固定する。	固有	unverified
+R023	W019	CellChat・出力の重なり	Supplementary Fig. 11a、Table S1、Fig. 4関連比較、Discussion	固有	https://doi.org/10.1038/s41467-021-21246-9	旧SingleCellSignalRのLRdbを固定し、残り3法へ書式変換して渡す方向なら、旧版のコード変更を減らせる。逆方向では旧版のLRdbの参照先を変更。上位10%の選択も別途固定。	固有	unverified
+R229	W192	Wangら（9法の系統評価）	Figs. 1–2、Compare predicted LR pairs、Discussion	固有	https://doi.org/10.1093/bfgp/elac019	PyMINErはPPIとGOから候補を作るため、まず残る8法を対象に候補を整える。C-LRIの3,779組をそのまま入力と評価の双方に使うと、収載率の評価が循環する。	固有	unverified
+R118	W098	Liuら（scRNA-seqと空間情報の統合評価）	Fig. 2、Fig. S2、Methods、Discussion	事後制限	https://doi.org/10.1186/s13059-022-02783-y	主対象は事後制限の4法。Connectomeはcustom.list、scMLnetはLigRecLib、NicheNetはlr_network。CellCallにはLR–TF対応を再構築。LR積のベースラインも同じ候補で計算。旧版の実装を確認し、下流資源を固定した条件と再構築条件を分ける。	事後制限	unverified
+R204	W171	SpaTalk	Fig. 2d–e、補図3a–d、Methods	固有	https://doi.org/10.1038/s41467-022-32111-8	補図3eの5資源別の結果を先に再現。CellCallのLR–TF変換と、SpaTalkが下流経路のために落とす受容体を追う。	固有	unverified
+R005	W003	BulkSignalR	Fig. 4D–M、Comparison with other ST software tools	事後制限	https://doi.org/10.1093/nar/gkad352	第一対象はCellPhoneDB v3。著者は置換できず出力を制限した。公式CLIでLRdbだけの新規DBを構築し、同一LRdbに絞った原著の出力と比較。旧環境での生成失敗も記録。	事後制限	unverified
+R090	W075	ESICCC / CCCbank（Luoら）	Fig. 3、Fig. 11Bの基準設定、Methods	固有	https://doi.org/10.1101/gr.278001.123	18実装中、CellCallとPyMINErを外した16実装にCCCbankが対応。CellPhoneDB v2とv3は別に数える。Fig.11CではCytoTalkも対象外。複合体処理と各変換後の候補を記録。	固有	unverified
+R153	W131	RobustCCC（Zhangら）	Figs. 2–3、§2.4.6、公開Rコード	固有	https://doi.org/10.3389/fgene.2023.1236956	Kumar・Skelly・Zhouは共通のTSVを読む。残る手法は個々の入力を変更し、旧結果の再利用を防止する。元の評価指標は頑健性。	固有	unverified
+R216	W180	stLearn（SCTP）	Fig. 5b–d 関連、乳癌シミュレーション、公開コード X6	固有	https://doi.org/10.1038/s41467-023-43120-6	まずX6のCellChatとNATMIを共通にする。X1は既存表への追加を避ける。X2の固有DB条件と混ぜない。NCEMの基本モデルには対応するLR表がない。	固有	unverified
+R232	W195	Xieら（IPFベンチマーク）	Table 1、§2.1、§2.4.1–3、Fig. 3	固有	https://doi.org/10.3390/biom13081211	CCInxの組込み選択と独自表の置換を区別。独自表が必要ならgeneInfoとinxDBを再作成。LIANAの合意は別実装として扱い、評価ラベルへの出力混入も点検。	固有	unverified
+R075	W064	DcjComm	Fig. 3、Tables S10–S11の既定条件	固有	https://doi.org/10.1186/s13059-024-03385-6	補図S14・S17で統一した4法を再現する。4法に共通DBを渡した変換過程を記録してから、残り6法にも広げる。	固有	unverified
+R199	W166	Spacia（プレプリント）	Fig. 2c–d、Benchmarking with existing CCC software	固有	https://doi.org/10.1101/2023.09.18.558298	競合のLR法だけをまず揃える。Spaciaは一般の送受信遺伝子を扱うのでLRだけに絞る場合は追加実験とする。プレプリントと出版版の差分も要照合。	固有	unverified
+R037	W032	CellNEST	Fig. 2h–i、補図2a–i、Note 4	混在	https://doi.org/10.1038/s41592-025-02721-3	TWCOMだけ1組の条件を全法に揃える検査と、多数の共通LRを全法に与える検査を区別。CellNESTはグラフを再作成、NicheCompassはプログラムを作り直す。単一候補が成立しないモデルは除外理由を記録。	混在	unverified
+R144	W123	OrgaCCC	Fig. 2d、Fig. S1d、Methods各実装設定	混在	https://doi.org/10.1371/journal.pcbi.1013212	OrgaCCCで固定CSVと分泌型フィルタを確認。まず全法を分泌型に揃えて再学習し、その後に対象範囲を拡大する。	混在	unverified
+R171	W148	scSDNE	Fig. 5B、Fig. S4	固有	https://doi.org/10.1371/journal.pcbi.1013027	scSDNEとscTenifoldXctの同梱LR.csvを分離環境で交換。Fig. 5Cが実際にどこで候補を揃えたか確認してからFig. 5Bと比較。	固有	unverified
+R087	W073	dominoSignal（DCST）	Supplemental Tables S7–S8、膵癌の差分解析	混在	https://doi.org/10.1093/bioinformatics/btag089	元論文の片側の和集合と区別して、両方に同じ表を渡す。scDiffComのcustom対応は1.1.0以降。検出と多重検定後の有意性を分離する。	混在	unverified
+R111	W093	Kuら（空間CCI比較）	実データ Fig. 3、Figs. S33–S36、Parameter settings	固有	https://doi.org/10.1186/s13059-026-04063-5	既報の共通条件での投入時点を確認。SpatialDMの内部表、SpaCCIの版、NicheDEのリガンド標的行列を確認し、単鎖の比較から再現する。	固有	unverified
+R190	W159	SingleCellSignalR v2	Fig. 2、Other software packages and reference databases	混在	https://doi.org/10.1093/nar/gkag690	LRdb 2024を共通入力にする。CytoTalkは配布元とキャッシュを確認し、scSeqComm・scMLnetではTF情報、CellChatでは複合体等を照合。旧LRdbを全法に与える逆方向も実施。	混在	unverified
+R231	W194	XenoComm	Fig. S14、Comparison with other methods	固有	https://doi.org/10.1186/s13059-026-04381-8	異種間の遺伝子対応とLR行列を揃える。XenoCommは受容体–標的行列も点検し再学習。原著のCellPhoneDBスコアはLIANA経由のため本家ソフトと区別。	固有	unverified

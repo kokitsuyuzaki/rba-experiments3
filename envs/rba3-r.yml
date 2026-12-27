@@ -1,0 +1,34 @@
+# Current-release R/Bioconductor environment (rerun / harmonize conditions)
+name: rba3-r
+channels: [conda-forge, bioconda]
+dependencies:
+  - r-base=4.4
+  - bioconductor-sctensor
+  - bioconductor-singlecellsignalr
+  - bioconductor-lrbasedbi
+  - bioconductor-annotationdbi
+  - bioconductor-org.hs.eg.db
+  - bioconductor-org.mm.eg.db
+  - bioconductor-singlecellexperiment
+  - bioconductor-biocparallel
+  - bioconductor-complexheatmap
+  - r-seurat
+  - r-nmf
+  - r-tidyverse
+  - r-data.table
+  - r-proc
+  - r-prroc
+  - r-optparse
+  - r-remotes
+  - r-devtools
+  - r-irkernel
+  - r-jsonlite
+  - r-yaml
+  - r-reticulate
+  - r-future
+  - r-igraph
+  - r-ggalluvial
+  - r-svglite
+  - r-network
+  - r-sna
+  - r-expm

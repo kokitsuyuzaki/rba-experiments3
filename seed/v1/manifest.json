@@ -1,0 +1,21 @@
+{
+ "source": "seed/rba-experiments3_CCI_Integrated_ClaudeCode.md",
+ "source_sha256": "5f3a28bfd1f882b5837ce471c592493837b4eed044bb73b942677ead4d08c88f",
+ "cases_block_sha256": "e89bfce000436b389d882c12abcbeb6988b4ac71dc2e1d689c6e3d7166131569",
+ "methods_block_sha256": "072403047b7f587c62be9a7fad21719d01a3191456d91be70d644641e0428339",
+ "normalised_blocks": [
+  "RBA3_CASES",
+  "RBA4_SEED"
+ ],
+ "normalisation": "4-space runs -> TAB (paste converted TABs to spaces)",
+ "exports_sha256": {
+  "cases.tsv": "e55c49f7a6d93f897ebd83f0a781aa8fd74b647e542d25a4fd5dabb72edbb3d0",
+  "methods.tsv": "9a700de37f8b941d3b2c11274fcf7e9b47933e3447bd0be4cd74bd92a9fe7320",
+  "features.tsv": "5cc6c601a519afe0b87e6caf994d640ed157c9892b665e21ee583e1a992cfd58"
+ },
+ "counts": [
+  21,
+  194,
+  433
+ ]
+}

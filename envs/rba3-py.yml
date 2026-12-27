@@ -1,0 +1,27 @@
+# Python environment: pipeline, tables, statistics, figures, LIANA
+name: rba3-py
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.12
+  - snakemake-minimal>=8
+  - pandas
+  - numpy
+  - scipy
+  - statsmodels
+  - pyarrow
+  - matplotlib
+  - seaborn
+  - scanpy
+  - anndata
+  - h5py
+  - openpyxl
+  - xlrd
+  - pdfplumber
+  - pypdf
+  - requests
+  - pyyaml
+  - pytest
+  - ipykernel
+  - pip
+  - pip:
+    - liana

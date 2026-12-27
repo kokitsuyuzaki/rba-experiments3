@@ -1,0 +1,39 @@
+# Primary analysis configuration (frozen 2026-12-27, before results). Changes -> docs/amendments.md
+data_root: /data/rba3
+search:
+  end_date: 2026-12-27
+  sources: [pubmed, europepmc, crossref, openalex, biorxiv, github, zenodo]
+db:
+  id_space: ncbi_gene_id
+  primary_common: exact_monomer_intersection
+  complex_analysis: preserve_required_subunits
+  third_party: [omnipath_consensus, liana_consensus]
+  stages: [raw, id_mapped, measurable, injected, post_filter, scored, selected]
+metrics:
+  binary_primary: average_precision
+  binary_secondary: [auroc, precision_at_k, recall_at_k]
+  auroc_tol_reproduce: 0.005
+  continuous_primary: pairwise_rank_concordance
+practical_difference:
+  rank_concordance: {primary: 0.02, sensitivity: [0.01, 0.05]}
+  auroc: {primary: 0.02, sensitivity: [0.01, 0.05]}
+  ap_scale_by_one_minus_prevalence: {primary: 0.02, sensitivity_multipliers: [0.5, 2.5]}
+verdict_rules:
+  maintained: [0.8, 1.25]
+  equivalent_abs: delta
+  reversed: "gap' < -delta"
+bootstrap: {n: 2000, level: 0.95, block: [sample, donor, study], min_independent_units: 5}
+multiplicity: {confirmatory: holm, exploratory: bh}
+thresholds:
+  detection_rate: {primary: 0.10, sensitivity: [0.05, 0.20]}
+  top_k: {primary: original, sensitivity: [100, 250, 500]}
+multimer_common:
+  off: max_over_expanded_pairs
+  on: all_subunits_detected_then_min_mean_product
+cytokine_dict:
+  donor_folds: [[1,2,3,4],[5,6,7,8],[9,10,11,12]]
+resources:
+  max_cores: 16
+  max_ram_gb: 64
+  gpu_lock: /data/rba/locks/gpu.lock
+seeds: [1, 2, 3, 4, 5]
