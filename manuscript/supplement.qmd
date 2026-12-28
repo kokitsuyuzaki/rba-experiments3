@@ -1,0 +1,75 @@
+---
+title: "Supplementary Information: A retrospective audit of resource handling, evaluation independence and component evidence in cell–cell interaction benchmarks"
+---
+
+## Supplementary Note 1. Plan, amendments and provenance
+
+The analysis plan and primary configuration were fixed on 2026-12-27 before any result was seen (`docs/analysis_plan.md`, `config/primary.yaml`). This is an internal, dated plan, not an external pre-registration. Every later change is recorded in `docs/amendments.md` with the results that had been seen when it was made.
+
+| ID | Date | Change | Status when fixed |
+|---|---|---|---|
+| A003 | 2026-12-27 | TX1: TF term ON/OFF × 13 resources × evaluation set (TFActProfiler Fig. 2G–H) | before results |
+| A004 | 2026-12-27 | MX1: common multimer rule on the Liu A3 base | before results |
+| A005 | 2026-12-27 | CX1: independent evaluation on the Human Cytokine Dictionary | before data were opened |
+| A006 | 2026-12-27 | SP1: proximity versus LR on one spatial section | before results |
+| A007 | 2026-12-27 | CX1 sensitivity analyses S1 (cell-count floor) and S2 (generic response removed) | **post hoc**, after the main result |
+| A008 | 2026-12-27 | SX1: rerun of the scTensor 2023 simulation (scope reduced for compute before results) | before results |
+| A009 | 2026-12-28 | SX1 truth-free selection rules | **post hoc**; withdrawn by A010 |
+| A010 | 2026-12-28 | SX1 limited to a reproducibility check of the original evaluation | after partial results |
+
+A009 and A010 followed a discussion with the author who developed scTensor. scTensor returns several patterns, whereas the comparators return one score. Outputs of these two kinds cannot be compared under identical conditions. The alternative evaluations computed under A008/A009 remain in `results/tables/sx1_sctensor_eval.tsv` as a record and are not interpreted.
+
+Values are labelled *reported*, *digitised*, *reaggregated*, *rerun* or *reimplemented*. Implementations are labelled *native*, *patched* or *common*. Values that cannot be computed are NA and are never replaced by zero.
+
+## Supplementary Note 2. Search, screening and AI-assisted coding
+
+PubMed and Europe PMC searches gave 6,580 hits and 3,806 unique records (`results/tables/search_hits.tsv`, `screening_prescreen.tsv`). A rule-based prioritisation selected 1,471 records for title/abstract screening (`screening_ta.tsv`). The remaining 2,335 records were not read.
+
+Title/abstract screening, full-text coding of the between-methods population (105 papers, 426 panels) and of the feature population (341 papers, 1,485 claims) were done by AI agents with verbatim quotes required for every code. Collations of nine comparison panels were also done by AI agents. The authors spot-checked these outputs against their own manual audits. This is **not** independent double review by human reviewers, and agreement statistics between human coders are not reported.
+
+## Supplementary Note 3. Software environments
+
+Conda environments are specified in `envs/*.yml`, with lock files (`*.lock.yml`, `rba3-py.pip-freeze.txt`):
+
+- `rba3-py`: Python analyses, LIANA and decoupler resources;
+- `rba3-r`: R 4.4.3, CellChat, Seurat, scTensor 2.16.0, nnTensor 1.4.0;
+- `rba3-r36`: period environment for the scTensor 1.0.12 and SingleCellSignalR reruns;
+- `rba3-doc`: pandoc and typst for the manuscript.
+
+For SX1, the released simulation code requires scTensor 2.4.0. Bioconductor commit 1217e12 (2021-10-26) was installed in a separate library. R and nnTensor differ from the original experiment. Patches to original code are kept in `patches/<paper_id>/` and classified as environment, compute or intervention.
+
+## Supplementary Tables
+
+All tables are tab-separated files in `results/tables/`. Column definitions are in `docs/data_dictionary.md`.
+
+| Table | File | Rows | Content |
+|---|---|---|---|
+| S1 | `main_audit_table.tsv` | 11 | Lead cases: claim, comparison code, DB condition, exposure route, provenance, finding |
+| S2 | `ledger/ft_between_papers.tsv` | 105 | Between-methods papers: eligibility and DB handling |
+| S3 | `ledger/ft_between_panels.tsv` | 426 | Between-methods panels: DB setting with quote, denominator, truth |
+| S4 | `collation_panels.tsv` | 36 | Collated comparison panels (notes in `docs/audits/collation_notes.md`) |
+| S5 | `leakage_ledger.tsv` | 11 | Exposure routes A–D per evaluation unit |
+| S6 | `ledger/ft_feature_papers.tsv` | 341 | Feature papers: eligibility |
+| S7 | `ledger/ft_feature_claims.tsv` | 1,485 | Component claims: evidence code D1/D2/P/N/U/X, category A–Z, quotes |
+| S8 | `ablation_rates.tsv`, `ablation_paper_level.tsv` | 28; 256 | Direct-ablation rates with bounds including U; paper-level summary |
+| S9 | `r185_*.tsv` | — | SingleCellSignalR Table S2 row collation and reruns |
+| S10 | `cellcall_tableS3_reagg.tsv` | 5 | CellCall Table S3 reaggregation |
+| S11 | `liu2022_*.tsv`, `pilot_*.tsv` | — | Liu 2022 DES reaggregation, released-DB conformity, DB × method pilot and gap decomposition |
+| S12 | `tx1_*.tsv` | — | TX1: TF term × resource × evaluation set |
+| S13 | `mx1_multimer.tsv`, `mx1_matched_control.tsv` | 90; 180 | MX1 and its random-thinning control |
+| S14 | `sp1_spatial.tsv` | 30 | SP1 spatial proximity versus LR |
+| S15 | `cx1_concordance{,_S1,_S2}.tsv` | 4,176 each | CX1 receiver-response concordance (S1/S2 post hoc) |
+| S16 | `sx1_sctensor_eval.tsv` | — | SX1 rerun of the scTensor 2023 simulation; only scheme `a_original` is interpreted |
+
+## Supplementary Note 4. Per-case audits
+
+Each lead case has an audit record in Japanese under `docs/audits/`:
+
+- `SCSR2020.md`;
+- `CellCall2021.md`;
+- `Liu2022.md`;
+- `TFActProfiler2026.md`;
+- `scSDNE2025.md`;
+- `collation_notes.md`, covering CellChat, ESICCC, DcjComm, the spatial benchmark, SpaHCC, scSeqCommDiff and scTensor 2023.
+
+Unresolved items are listed in `docs/blockers.md`.
