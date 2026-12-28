@@ -22,3 +22,8 @@
 1. `docs/progress.md` の「次の作業」。完了run は `/data/rba3/runs/<run_id>/DONE` と `results/tables/runs.tsv`。
 2. テスト: `/data/conda/envs/rba3-py/bin/python -m pytest -q tests/`
 3. 台帳検算: `python3 scripts/seed_check.py seed/rba-experiments3_CCI_Integrated_ClaudeCode.md`（→ `21 194 433`）
+
+## 論文執筆
+- 執筆・改稿・点検は `docs/writing/writing_guidelines_ja.md`（ユーザー提供; 末尾の摂動予測の適用例は本研究に持ち込まない）に従う。
+- 形式は ../rba-experiments の Genome Biology 原稿をそのまま踏襲（`docs/writing/manuscript_format.md`）: manuscript.md を原本に docx と PDF を生成、図は本文に埋め込み、補足は Additional file 1–3（Supplementary Methods PDF / Figures PDF / Tables XLSX）。
+- 本文・図表に内部コード名（TX1, SX1, CX1, MX1, SP1, R185 等）、ファイル名、パス、関数名を書かない。
