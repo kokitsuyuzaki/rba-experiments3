@@ -1,0 +1,67 @@
+thr	K	variant	des	n_ctp	n_events	n_monomer	n_ligand_multimer	n_receptor_multimer	n_both_multimer	kind	seed
+0.1	50	OFF	-0.0057976234155568	15.0	1050.0					rule	
+0.1	50	ON_min	0.08229643360814022	15.0	1043.0					rule	
+0.1	100	OFF	-0.13051331455225493	15.0	2100.0					rule	
+0.1	100	ON_min	-0.09235266730191756	15.0	1786.0					rule	
+0.1	250	OFF	-0.11485559562038829	15.0	4355.0					rule	
+0.1	250	ON_min	-0.05728404956301105	15.0	2182.0					rule	
+0.1	50		0.010379938001541297							random_thinning_control	1.0
+0.1	50		0.0417747932558509							random_thinning_control	2.0
+0.1	50		0.10686874283566769							random_thinning_control	3.0
+0.1	50		0.041583301270255967							random_thinning_control	4.0
+0.1	50		0.04871113697139632							random_thinning_control	5.0
+0.1	50		0.04302563052341324							random_thinning_control	6.0
+0.1	50		0.00949016664080818							random_thinning_control	7.0
+0.1	50		0.16353980342985308							random_thinning_control	8.0
+0.1	50		-0.03942717340854241							random_thinning_control	9.0
+0.1	50		-0.057622267673252056							random_thinning_control	10.0
+0.1	50		0.0868129849806328							random_thinning_control	11.0
+0.1	50		0.03811397686889098							random_thinning_control	12.0
+0.1	50		0.030531932067885657							random_thinning_control	13.0
+0.1	50		0.07648254850040334							random_thinning_control	14.0
+0.1	50		-0.03779951804027462							random_thinning_control	15.0
+0.1	50		0.17723008717189082							random_thinning_control	16.0
+0.1	50		0.1169377850251912							random_thinning_control	17.0
+0.1	50		-0.010574667490628409							random_thinning_control	18.0
+0.1	50		-0.10158949442495269							random_thinning_control	19.0
+0.1	50		0.08581818968820944							random_thinning_control	20.0
+0.1	100		-0.0563792202694725							random_thinning_control	1.0
+0.1	100		-0.05865074006304642							random_thinning_control	2.0
+0.1	100		0.05720005280586633							random_thinning_control	3.0
+0.1	100		0.015760090922158198							random_thinning_control	4.0
+0.1	100		0.03146478145181121							random_thinning_control	5.0
+0.1	100		-0.05237164024265843							random_thinning_control	6.0
+0.1	100		0.056279906665045835							random_thinning_control	7.0
+0.1	100		0.03417371246213585							random_thinning_control	8.0
+0.1	100		-0.07695980590337942							random_thinning_control	9.0
+0.1	100		-0.09232671528656516							random_thinning_control	10.0
+0.1	100		0.016851547617767162							random_thinning_control	11.0
+0.1	100		-0.0414814676196672							random_thinning_control	12.0
+0.1	100		-0.0435666803174051							random_thinning_control	13.0
+0.1	100		-0.004971575500885509							random_thinning_control	14.0
+0.1	100		0.004356656540239993							random_thinning_control	15.0
+0.1	100		0.07519326165676811							random_thinning_control	16.0
+0.1	100		-0.0344294749704792							random_thinning_control	17.0
+0.1	100		-0.02288209126984179							random_thinning_control	18.0
+0.1	100		-0.023696956246508343							random_thinning_control	19.0
+0.1	100		-0.06484664088097417							random_thinning_control	20.0
+0.1	250		-0.049085949657604905							random_thinning_control	1.0
+0.1	250		-0.011762523410773685							random_thinning_control	2.0
+0.1	250		0.048909243346999656							random_thinning_control	3.0
+0.1	250		0.032824885474739135							random_thinning_control	4.0
+0.1	250		0.020482549386538523							random_thinning_control	5.0
+0.1	250		0.003616312270361603							random_thinning_control	6.0
+0.1	250		0.08817959353815596							random_thinning_control	7.0
+0.1	250		0.038104846331960894							random_thinning_control	8.0
+0.1	250		-0.08862420745588767							random_thinning_control	9.0
+0.1	250		-0.10704773520905739							random_thinning_control	10.0
+0.1	250		0.0755729871663166							random_thinning_control	11.0
+0.1	250		0.01476588900998285							random_thinning_control	12.0
+0.1	250		-0.0011706645252241557							random_thinning_control	13.0
+0.1	250		-0.01245023830712184							random_thinning_control	14.0
+0.1	250		0.019485114159322487							random_thinning_control	15.0
+0.1	250		0.03836575075576714							random_thinning_control	16.0
+0.1	250		-0.002372838459992055							random_thinning_control	17.0
+0.1	250		-0.013140579264836449							random_thinning_control	18.0
+0.1	250		-0.030266387318748908							random_thinning_control	19.0
+0.1	250		-0.04071488991280601							random_thinning_control	20.0

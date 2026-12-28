@@ -1,0 +1,31 @@
+pred_half	task	condition	metric	value	n
+1	celltype_pair	base	spearman	-0.28297784701171064	16
+1	pair_x_LR	base	AUROC	0.4455790882658927	5143
+1	within_pair_LR_rank	base	mean AUROC	0.5	16
+1	celltype_pair	LR	spearman	0.3970588235294118	16
+1	pair_x_LR	LR	AUROC	0.6043570127433402	5143
+1	within_pair_LR_rank	LR	mean AUROC	0.6244230609359488	16
+1	celltype_pair	prox	spearman	-0.24538391974816282	16
+1	pair_x_LR	prox	AUROC	0.48974556287751836	5143
+1	within_pair_LR_rank	prox	mean AUROC	0.5	16
+1	celltype_pair	LR_prox	spearman	0.07058823529411765	16
+1	pair_x_LR	LR_prox	AUROC	0.603529955378127	5143
+1	within_pair_LR_rank	LR_prox	mean AUROC	0.6244263809497984	16
+1	celltype_pair	local	spearman	0.4764705882352941	16
+1	pair_x_LR	local	AUROC	0.6021589590746983	5143
+1	within_pair_LR_rank	local	mean AUROC	0.6018990836396109	16
+2	celltype_pair	base	spearman	0.0694246107322076	16
+2	pair_x_LR	base	AUROC	0.48330422520140026	4802
+2	within_pair_LR_rank	base	mean AUROC	0.5	16
+2	celltype_pair	LR	spearman	0.36176470588235293	16
+2	pair_x_LR	LR	AUROC	0.6382150282036779	4802
+2	within_pair_LR_rank	LR	mean AUROC	0.6360716379049516	16
+2	celltype_pair	prox	spearman	-0.6356959811408013	16
+2	pair_x_LR	prox	AUROC	0.41591568323218736	4802
+2	within_pair_LR_rank	prox	mean AUROC	0.5	16
+2	celltype_pair	LR_prox	spearman	0.22058823529411767	16
+2	pair_x_LR	LR_prox	AUROC	0.6361962486815353	4802
+2	within_pair_LR_rank	LR_prox	mean AUROC	0.6360782280536981	16
+2	celltype_pair	local	spearman	0.40294117647058825	16
+2	pair_x_LR	local	AUROC	0.6308020086521852	4802
+2	within_pair_LR_rank	local	mean AUROC	0.6064541640310792	16

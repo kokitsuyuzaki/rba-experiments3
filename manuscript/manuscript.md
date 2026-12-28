@@ -1,0 +1,461 @@
+# A Retrospective Benchmark Audit of Cell–Cell Interaction Inference from Single-Cell Transcriptomics
+
+Koki Tsuyuzaki^1,2^ (ORCID: 0000-0003-3797-2148)
+
+^1^ Data Science Core, Chiba University, 1-8-1 Inohana, Chuo, Chiba, Chiba 260-8670, Japan.
+
+^2^ Omics AI Research Team, Advanced General Intelligence in Science Program (AGIS), TRIP Headquarters, RIKEN, 2-1 Hirosawa, Wako, Saitama 351-0198, Japan.
+
+**Corresponding author:** Koki Tsuyuzaki (koki.tsuyuzaki@gmail.com)
+
+---
+
+## Abstract
+
+**Background.** Methods that infer cell–cell interactions from single-cell transcriptomes look for a
+ligand expressed in one cell type and its receptor in another, using a curated list of
+ligand–receptor pairs. New methods are shown to outperform earlier ones in benchmarks that usually change
+three things at once: the list of pairs, the scoring algorithm and
+the evidence used to judge accuracy. We asked how much of the reported gains belongs to the algorithm.
+
+**Results.** Keeping each paper's own data and evaluation, we audited published comparisons. Of 78 papers comparing methods, 29 never stated which list the methods
+used; only 3 showed results with both each method's own list and a shared one. In reruns, the list explained a reported absence of overlap between two tools, and a shared list
+reversed the sign of a difference between two others. A literature benchmark passed through three papers: its labels covered only pairs the first
+paper's methods had predicted, and the third paper's code added every evaluated pair to every list, which alone raised the median area under the ROC curve from 0.36 to 0.67. Of 1,234 claims that a
+component improves a method, 26% were tested by switching it off with everything else held
+fixed. In our tests, two such components added no more than matched controls.
+
+**Conclusions.** Reported gains in cell–cell interaction inference often cannot be credited to the
+algorithmic component they are attributed to. Comparisons should report results with each method's own and a shared list,
+and keep the evaluated pairs fixed.
+
+## Keywords
+
+Cell–cell communication; Ligand–receptor resource; Benchmarking; Single-cell transcriptomics; Spatial
+transcriptomics; Data leakage; Ablation; Reproducibility; Research on research
+
+---
+
+## Background
+
+A tissue works through signals passed between its cells: a ligand secreted or displayed by one cell binds
+a receptor on another. Single-cell RNA sequencing measures which genes each cell expresses but not which
+cells signal to which. Dozens of computational methods therefore infer likely interactions indirectly
+[@li2026review; @cesaro2025review]. They take a curated list of known ligand–receptor pairs, ask whether
+the ligand is expressed in one cell type and the receptor in another, and score each pair of cell types for
+each ligand–receptor pair. Methods differ in the list they use, in how they score expression, and in
+added components such as requiring every subunit of a multi-protein receptor, weighting by spatial
+distance, or checking for a transcriptional response in the receiving cell.
+
+Each new method is published with a benchmark showing that it outperforms earlier ones. Three things
+usually change between the methods in such a comparison: the list of ligand–receptor pairs, the scoring
+algorithm, and the evidence used to judge which predictions are correct. Because no experiment measures
+interactions directly at scale, that evidence is indirect, for example interactions reported in the
+literature, agreement with other methods, or spatial proximity. Such evidence can itself depend on the
+lists or outputs being evaluated.
+
+The size of the first problem is known. A systematic comparison that ran several methods with several
+lists found that changing the list alters the predictions about as much as changing the method
+[@liana2022]. A benchmark of spatial methods reported results both with each method's own list and with a
+shared one, and found that rankings shift [@ku2026spatial]. These studies answer the question "how much do
+lists and methods matter on common data?". They do not tell us whether the conclusion a particular paper
+drew, under that paper's own data, evaluation and wording, survives once the list and the evaluation
+evidence are separated from the algorithm.
+
+We therefore audited published comparisons one by one, keeping each paper's own claim, data and
+evaluation. The design follows a reanalysis of recommender-system benchmarks that kept each study's
+evaluation and added what the comparison had left out [@dacrema2019progress]. We asked four questions. How
+much of a reported difference between methods is due to the ligand–receptor list? Is the evaluation
+evidence independent of what the methods were given? When a paper credits a gain to a specific component,
+did it switch that component off with everything else held fixed? And does the gain from a component depend
+on which list is used?
+
+## Results
+
+### 1. Most comparisons neither state nor separate the ligand–receptor list
+
+We first asked how published comparisons handle the list of ligand–receptor pairs. A comparison can run
+every method with its own list (native lists), give every method the same list before running
+(a shared list), or run each method with its own list and afterwards discard pairs outside a common set.
+Only the second and third isolate the algorithm, and only reporting native and shared results side by side
+shows how much the list contributes.
+
+Of 105 papers that compared at least two ligand–receptor-based methods on the same task and were read in
+full, 78 were eligible (20 were uncertain and 7 were excluded; Methods). We coded each of their 401
+comparison panels from the paper's own words, with a verbatim quote, and never inferred the list from a
+package default (Fig. 1). The handling of the list was not stated in 143 panels (36%). A shared list was
+given before running in 120 panels and native lists were used in 73. Only 7 panels showed native and shared
+results side by side. At the paper level, 29 of the 78 papers stated the handling in none of their panels,
+28 used shared lists only, and 3 reported native and shared results for the same comparison.
+
+<!-- FIGURE 1 -->
+
+A shared list is not neutral either. In several comparisons the shared list was the proposing method's
+own, for example CellCall's 1,141 pairs [@cellcall2021]. Reading the figures, legends and code of nine
+frequently cited comparison panels showed how this works in practice. CellChat counted a competing tool's
+prediction as a false positive when it detected only some subunits of a complex as recorded in CellChat's
+own database [@cellchat2021]. The denominator of these rates was not stated, and the averaged datasets were
+not independent: one was a subset of another. In a framework that ranked 13 lists with three methods, the
+accuracy labels were attached only to the pairs each method predicted, so changing the list also changed
+the set of pairs being scored [@esiccc2023]. In another comparison, the text states that a shared list
+increased the number of detected pairs for all methods, whereas its supplementary tables show decreases or
+no change for two of them [@dcjcomm2024].
+
+We applied the same rules to our own earlier work. scTensor decomposes a dataset into several
+communication patterns, whereas the methods it was compared with return a single score per interaction, so
+the two kinds of output cannot be compared under identical conditions [@sctensor2023]. The 2023 paper
+therefore matched each simulated true pattern to its closest scTensor pattern, and says so. Its comparison
+measures whether a pattern resembling the truth can be produced, not superiority on a common scale. Rerunning
+the released simulation code [result pending].
+
+### 2. Rerunning two comparisons: the list explains the result
+
+Where the original code and data were available, we reran comparisons at the software versions current at
+publication (Fig. 2). Reaggregating published tables from released data reproduced them exactly in every
+case we could check. The distance enrichment scores of all 16 tools in a spatial benchmark [@liu2022]
+matched once the distance between cell types was made symmetric. The literature-support counts of five
+tools in CellCall's benchmark [@cellcall2021] matched, although two Fisher-test p-values in the text appear
+to be swapped between tools (0.586 recomputed against 0.396 reported for CellPhoneDB, and the reverse for
+CellChat).
+
+**An absence of overlap that comes from the input data.** SingleCellSignalR reported that its predictions
+and scTensor's shared no ligand–receptor pair on an example dataset [@scsr2020]. Rerunning
+SingleCellSignalR at the version of the time reproduced its two published pairs exactly. The example
+dataset, however, contained only 242 genes. Only three pairs from SingleCellSignalR's list could be
+measured in it, against 84 for scTensor, and two pairs could be measured by both. None of the 14 pairs
+reported for scTensor is in SingleCellSignalR's list. If each tool had picked its pairs at random from what
+it could measure, at least one shared pair would have appeared with probability 0.22, so the observed
+absence of overlap says nothing about the algorithms. The original paper itself notes that a full
+comparison was not possible.
+
+**A difference between two methods that reverses with a shared list.** Liu et al. compared methods by a
+distance enrichment score: higher values mean that a method's predicted interactions fall more often between
+cell types that lie close together in a matched spatial section [@liu2022]. Their Methods state that
+CellChat's database replaced each method's own list, but the released SingleCellSignalR output was identical
+to a run with SingleCellSignalR's own list. We ran CellChat and SingleCellSignalR with each method's own
+list and with a shared set of 569 single-protein pairs present in both lists, on one intestinal sample.
+With native lists, CellChat scored 0.199 higher than SingleCellSignalR on the full evaluation panel (all 2,099 pairs from
+either list that could be measured in the spatial data). With the
+shared list, CellChat scored 0.277 lower. The difference reversed sign. When the evaluation panel itself was
+restricted to the shared pairs, CellChat was ahead under both conditions (by 0.131 and 0.124).
+SingleCellSignalR's score on that restricted panel did not change at all with the list, because its score
+for a pair does not depend on which other pairs are in the list. This is one sample, so we report point
+estimates only.
+
+<!-- FIGURE 2 -->
+
+### 3. One literature benchmark passed between three papers
+
+Literature evidence is often treated as the most independent check available. We traced one such
+benchmark, built for signalling from Sertoli cells to spermatogonial stem cells in the human testis, through
+the three papers that used it (Fig. 3). We asked in each paper whether the evidence could depend on the
+methods' inputs, in four ways: labels reused to train or tune a method; labels and inputs taken from the
+same source; a truth defined from the methods' own outputs; and evaluated pairs added to the methods'
+lists.
+
+CellCall built the benchmark by searching the literature only for the pairs that at least one of five tools
+had predicted: 159 pairs, 79 of them judged supported [@cellcall2021]. Pairs that no tool predicted were
+never examined, so the truth was defined from the methods' outputs. All comparators were run with CellCall's
+own list. DeepCCI reported the same 159 pairs with identical labels and an identical CellCall column, and
+scored its own predictions and two new comparators only within this set [@deepcci2023]. TFActProfiler
+stated that lists lacking the curated interactions were supplemented [@tfactprofiler2026]. Its released
+code instead adds all evaluated pairs, supported or not, to all 13 lists, and scores list pairs absent from
+the label file as unsupported. Whether labels were reused for training could not be resolved for any of the
+three papers.
+
+To see how much the addition matters, we reimplemented the third paper's evaluation on the testis data
+packaged with CellCall, with the CellCall labels, 13 lists and a current signalling network. This was
+specified before any result was computed. Without the transcription-factor term, adding the evaluated
+pairs raised the median area under the ROC curve (AUROC; 0.5 is chance) over the 13 lists from 0.36 to
+0.67. The rise was largest for lists that lacked the curated pairs.
+
+<!-- FIGURE 3 -->
+
+### 4. Few component claims are tested by switching the component off
+
+Section 1 concerned comparisons between methods. A paper can also credit its gain to a specific component,
+such as a scoring rule, a multimer rule or a spatial term. The direct test of such a claim switches the
+component off and keeps everything else, including the list and the evaluated pairs, the same. We read 341
+method papers for such claims; 281 were eligible, 38 uncertain and 22 excluded (Methods). The eligible papers
+made 1,398 claims. Ninety-seven did not concern a component that could be switched off, and 67 could not be
+judged, mostly because the full text was unavailable. That leaves 1,234 claims (Fig. 4).
+
+Of these 1,234 claims, 321 (26%) were tested directly: the component was switched off with everything else
+fixed. Counting the 67 undeterminable claims as either all direct or all not direct gives bounds of 25% and
+30%. None was tested in a design that also varied the list or the data. Another 576 claims (47%) were
+supported only by comparison with other methods, by a case study, or by an ablation that changed something
+else at the same time, and for 337 (27%) we found no comparison at all. Only 15% were direct tests whose
+outcome measured the benefit claimed, and 11% were direct tests whose evidence was independent of the
+methods' inputs. Of the 256 papers with at least one judgeable claim, 57% tested at least one claim directly
+and 0.4% tested all of them.
+
+Direct tests were commoner for some kinds of component than others. About half of the claims about
+competition between ligands and receptors, multimodal inputs, and graph or deep-learning models were tested
+directly. Multimer and cofactor handling (0 of 25 claims), scoring by proximity alone (4%), prediction of new
+ligand–receptor pairs (7%) and constraints on signalling direction (10%) were rarely tested directly.
+
+<!-- FIGURE 4 -->
+
+### 5. The gain from a component depends on the list and on the evaluated pairs
+
+If the gain from a component depends on the list, a direct test under one list does not carry over to
+another. We measured each component's gain twice: with each method's own list and with a shared list,
+keeping the evaluated pairs the same (Fig. 5).
+
+CellChat summarises each cell type's expression with Tukey's trimean, a robust average of the quartiles, rather than the mean
+[@cellchat2021]. On the intestinal sample of Section 2, this choice raised CellChat's distance enrichment
+score with its own list (by 0.075 on one full panel and 0.035 on another) and lowered it with the shared
+list (by 0.060 and 0.097). The sign of the gain therefore depended on the list. On the panel restricted to the
+shared pairs, both gains were small (−0.011 and −0.024).
+
+The transcription-factor term in the testis reimplementation of Section 3 behaved in the same way. Its median
+gain in AUROC over 13 lists was negative when the evaluated pairs were added to the lists (−0.033 as in the
+original code, −0.077 on a fixed set of pairs with a path to a transcription factor) and positive when they
+were not (+0.006 as in the original code, +0.077 on the 159 labelled pairs). With all evaluated pairs added,
+every list contains them, and the 13 lists give identical results on a fixed set. The pairs common to all 13
+lists numbered only 10, too few to interpret a shared-list result.
+
+<!-- FIGURE 5 -->
+
+### 6. Three components tested against matched controls
+
+The previous sections audited what papers did. We then tested three components ourselves, each against a
+control that changes nothing else, and specified each experiment before its result was computed (Fig. 6).
+
+**Spatial proximity.** Several methods weight an interaction by the distance between cell types. On one
+spatial section (434 spots), we made predictions on one half and evaluated them on the other. A pair of cell
+types was counted as interacting through a given ligand–receptor pair when neighbouring spots co-expressed
+the ligand and the receptor more than the two cell types did on average; this label measures spatial
+consistency, not function. Ligand and receptor expression alone, without coordinates, reached an AUROC of
+0.62. Adding a distance weight changed this by −0.001, and distance alone gave 0.45. Distance between cell
+types was negatively correlated with this label at the level of cell-type pairs (Spearman −0.44), because
+the label rewards co-expression within a pair rather than closeness between pairs. An evaluation that rewards
+closeness, such as the distance enrichment score of Section 2, would reverse the sign of the distance term.
+
+**Multimer rule.** Many receptors are complexes of several proteins. Requiring every subunit to be expressed,
+instead of any subunit, left single-protein pairs unchanged and removed 78% of the positive calls involving
+receptor complexes. On the intestinal sample, it raised the distance enrichment score of the top 50
+predictions from −0.006 to 0.082. Randomly removing the same number of complex calls, with 20 random seeds,
+gave a mean of 0.042 (range −0.10 to 0.18). For the top 100 and top 250 predictions the rule scored below this
+control's mean. The apparent gain cannot be separated from simply having fewer complex calls, and 70% of the
+predictions that entered the top 50 under the rule were single-protein pairs.
+
+**Receptor expression and cytokine response.** If receptor expression identifies the receiving cells, cell
+types that express a cytokine's receptor should respond more when stimulated with that cytokine. A recent
+atlas measured the transcriptomes of peripheral blood cells from 12 donors stimulated with 90 cytokines
+[@oesinghaus2025cytokine]. With donors split into three folds, receptor scores from unstimulated cells of the
+training donors ranked 20 cell types by their response in the held-out donors almost at chance: the fraction
+of cell-type pairs ordered correctly was 0.50–0.52 for all four lists, where 0.5 is chance. Two sensitivity
+analyses added after this result was seen, one requiring at least 50 cells per sample and one removing each
+cell type's response common to all cytokines, gave 0.52–0.54. The multimer rule changed this fraction by
+−0.019 to +0.020 per fold, within the margin of ±0.02 fixed in advance as no meaningful difference.
+
+<!-- FIGURE 6 -->
+
+### 7. What the benchmarks reward
+
+The cases above suggest that some benchmarks reward a list for containing the evaluated pairs rather than for
+scoring them well. Across the 13 lists of the testis reimplementation, the fraction of the 159 labelled pairs
+present in a list tracked its AUROC closely (Spearman 0.89), whether or not those pairs were labelled as
+supported: the difference between the coverage of supported and unsupported pairs did not (Spearman 0.12)
+(Fig. 7). The farther a list was from CellCall's own list, measured as the fraction of pairs not shared, the
+larger the change in AUROC when CellCall's list was used instead (Spearman 0.62, 12 lists). Across all cases
+in which we could measure a component's gain with both native and shared lists, the two gains often differed
+in sign or size.
+
+<!-- FIGURE 7 -->
+
+## Discussion
+
+Published comparisons of cell–cell interaction methods rarely separate the ligand–receptor list and the
+evaluation evidence from the algorithm. Where we could separate them, the conclusion changed or could no
+longer be interpreted: an absence of overlap between two tools came from the input data, the sign of a
+difference between two methods depended on the list, and a literature benchmark rewarded lists for
+containing the evaluated pairs. Claims that a specific component improves a method were tested by switching
+that component off in about a quarter of cases, and in our own tests two such components added no more than
+a matched control.
+
+### Relation to earlier comparisons
+
+Earlier systematic comparisons showed on common data that lists matter as much as methods [@liana2022],
+and that rankings of spatial methods shift with a shared list [@ku2026spatial]. Our audit adds three
+things. First, it follows individual published claims and shows that the list can account for the specific
+conclusion a paper drew, not only for variation in general. Second, it shows that evaluation evidence can
+travel between papers and acquire new dependence on the methods' inputs along the way: the testis benchmark
+was defined from one paper's predictions, reused without change, and finally combined with code that adds
+the evaluated pairs to every list. Third, it shows that the gain from a component can change sign with the
+list, so a component tested under one list has not been tested in general.
+
+These findings concern the specific claims audited. They do not show that any method is inferior or that
+any component is ineffective, and we make no inference about authors' intentions. Several of the papers
+disclosed the choices we examine; disclosure makes a comparison checkable, but does not by itself make
+its outcome attributable to the algorithm.
+
+### Recommendations
+
+1. Report results with each method's own list and with a shared list for the same comparison, and name the
+   shared list.
+2. Keep the set of evaluated pairs fixed across all conditions of an ablation and across methods.
+3. Do not score pairs that were never examined as negatives, and do not search the literature only for
+   predicted pairs.
+4. Release evaluation labels with their source, the rows used and the date.
+5. Report a component's gain under at least two lists.
+
+### Limitations
+
+- Of 3,806 search records, 2,335 were not screened, so the paper counts describe the screened literature only.
+- Screening and full-text coding were done by AI agents with verbatim quotes and were spot-checked against
+  our manual audits. They were not independently double-coded by human reviewers.
+- The rerun comparisons and the proximity and multimer experiments each use a single sample or section, so
+  no confidence intervals are given.
+- The testis reimplementation used a packaged 366-cell subset and a current signalling network in place of
+  inputs that were not released, so it is a reimplementation, not a reproduction.
+- Two sensitivity analyses of the cytokine experiment were added after the main result was seen.
+- Several original inputs could not be obtained, including large files missing from code repositories, cell
+  annotations and label files, and one framework's comparison of 13 lists could not be recomputed because its
+  evaluation data were unavailable.
+
+## Conclusions
+
+Gains reported for new cell–cell interaction methods often reflect the list of ligand–receptor pairs and the
+way the evaluation was built, rather than the component credited with them. Reporting each comparison with
+native and shared lists, and keeping the evaluated pairs fixed, would let readers see which part of a gain
+belongs to the algorithm.
+
+## Methods
+
+See Additional file 1 for full detail; this section states what is necessary to interpret the results.
+
+**Pre-specified analysis plan.** The populations, coding rules, quantities and decision margins were fixed
+in a versioned plan before any result was computed. Each later addition was dated in the plan's revision
+history together with the results that had been seen when it was made; the two post hoc sensitivity analyses
+are labelled as such in the text. The plan was not deposited with an external pre-registration service; we
+therefore describe it as pre-specified, not as a pre-registration.
+
+**Populations and search.** We managed two populations separately: papers that compare at least two
+ligand–receptor-based methods on the same task, and papers that propose a method component. PubMed and
+Europe PMC searches of titles and abstracts returned 3,806 unique records. A rule-based prioritisation selected
+1,471 for title and abstract screening. Full texts, Methods, supplements and code of the selected papers and of
+a seed list of known methods were then read.
+
+**Coding.** For each comparison panel we coded the handling of the ligand–receptor list as native lists, a
+shared list given before running, native lists restricted afterwards to a common set, a mixture within one
+panel, partial harmonisation, native and shared results side by side, or not stated. Every code required a
+verbatim quote; nothing was inferred from package defaults. For each component claim we coded the evidence as
+a direct ablation (the component switched off, everything else fixed), a factorial design (the component
+crossed with the list or the data), a confounded comparison (other methods only, a case study, or an
+ablation that also changed something else), no comparison found, undeterminable, or not applicable. The
+direct rate is the share of direct and factorial claims among determinable claims; its bounds count the
+undeterminable claims as all direct or all not direct. For each evaluation we coded four ways in which the
+evidence could depend on the methods' inputs (labels reused for training or tuning; labels and inputs from
+the same source; truth defined from the methods' outputs; evaluated pairs added to the lists) as confirmed,
+ruled out or unresolved, and never read an unresolved route as absent.
+
+**Reruns and reaggregation.** Original code was run from unmodified copies at the version current at
+publication, in isolated software environments, with every change needed to run it documented: CellChat
+v1.0.0; scTensor 1.0.12 with LRBase.Hsa.eg.db 1.1.0 and nnTensor 1.0.1; CellCall at commit c40f1e6; and
+SingleCellSignalR with the scoring function of the time. Each value is labelled as reported, read from a
+figure, reaggregated from released data, rerun, or reimplemented.
+
+**Separating the list from the algorithm.** For two methods A and B and their lists a and b, let S(A, a)
+denote the score of method A run with list a. The native difference is S(A, a) − S(B, b). The shared-list
+difference is S(A, h) − S(B, h), where h is the set of single-protein pairs present in both lists. When all
+four combinations of methods and native lists can be run, the average of the two within-list differences,
+[S(A, a) − S(B, a) + S(A, b) − S(B, b)]/2, is the method part of the native difference, and the remainder is
+the list part. For a component, the gain is the score with the component minus the score without it, measured
+with native lists (ΔN) and with the shared list (ΔH) on the same evaluated pairs.
+
+**Testis reimplementation.** We reimplemented the evaluation of TFActProfiler's comparison of 13 lists on
+the 366-cell testis subset packaged with CellCall, using the CellCall labels for 159 pairs, the lists
+distributed with LIANA, and a current OmniPath signalling network. The design crossed adding the evaluated
+pairs to each list (yes or no) with the evaluation set (as in the original code, a fixed set with a path to a
+transcription factor, or the 159 labelled pairs).
+
+**Targeted experiments.** The proximity and multimer experiments used the human intestinal sample A3 of Liu
+et al. [@liu2022]: its single-cell data, its matched spatial section and the authors' scoring functions. In
+the proximity experiment, predictions from one half of the section, split at the median x coordinate, were
+evaluated on the other half in both directions. In the multimer experiment, the random-thinning control
+removed, within each pair of cell types, as many receptor-complex calls as the rule removed, over 20 random
+seeds. The cytokine experiment used the publicly released pseudobulk profiles of the cytokine atlas
+[@oesinghaus2025cytokine], 20 cell types, the 78 cytokines whose receptor genes appear in the lists, and a fixed three-fold split of the
+12 donors. A cell type's response to a cytokine was the mean pairwise similarity, across held-out donors, of
+its expression change from the unstimulated sample, computed on genes outside all ligand–receptor lists. The
+concordance is the fraction of cell-type pairs whose order by receptor score matches their order by response,
+with ties counted as one half.
+
+**scTensor simulation rerun.** The released simulation and evaluation code of the scTensor 2023 paper
+[@sctensor2023] was run unchanged on its 30 simulation settings (3–30 cell types, 1–5 patterns, one-to-one
+or many-to-many structure), one simulation each, with scTensor run five times and the run with the lowest
+reconstruction error kept, as in the original. The four comparators that require 1,000 permutations were not
+run because of their computing time; the four score-based comparators were.
+
+**Statistics.** Analyses with fewer than five independent units report point estimates only. A difference
+within ±0.02 was fixed in advance as no meaningful difference. Areas under the ROC curve count ties as one half
+and are undefined when all labels are equal. All quantities were implemented once and tested against hand
+calculations.
+
+**Use of AI agents in the audit.** Title and abstract screening, full-text coding of both populations, and
+the collation of comparison panels were carried out by AI agents instructed to quote the source for every
+code. The author spot-checked these outputs against manual audits of the lead cases. This is not double coding
+by independent human reviewers, and no agreement statistics between human coders are reported.
+
+## Supplementary information
+
+The submission carries two additional files. Each is cited in the text at the point where it is used.
+
+**Additional file 1.** `supplementary_methods.pdf` (PDF).
+*Supplementary Methods.* Search and screening, coding definitions with examples, reruns and their software
+environments, the analysis plan and its dated additions, details of the targeted experiments, and per-case
+audit notes.
+
+**Additional file 2.** `supplementary_tables.xlsx` (XLSX).
+*Supplementary Tables.* The audit table of lead cases, the coded comparison panels and papers, the coded
+component claims and their rates, the evaluation-evidence ledger, and the numerical results of the reruns
+and experiments.
+
+## Abbreviations
+
+AUROC: area under the receiver operating characteristic curve; CCI: cell–cell interaction; LR:
+ligand–receptor; PBMC: peripheral blood mononuclear cell; ROC: receiver operating characteristic; scRNA-seq:
+single-cell RNA sequencing.
+
+## Declarations
+
+**Ethics approval and consent to participate.** Not applicable. This study reanalyses publicly available
+data and involves no new experiments on humans or animals, and no human participants, human material or
+human data were collected by the author.
+
+**Consent for publication.** Not applicable. This manuscript contains no data from any individual
+person.
+
+**Availability of data and materials.** All analysis code, the pre-specified analysis plan, per-case audit
+reports and numerical outputs generated in this study are available in the rba-experiments3 repository,
+`https://github.com/kokitsuyuzaki/rba-experiments3`. The data analysed are publicly available: the human
+intestinal sample A3 of Liu et al. (spatial section GEO GSM4797918; processed data Zenodo,
+`https://doi.org/10.5281/zenodo.7125650`), the testis data packaged with CellCall (originally GEO GSE106487),
+the cytokine atlas pseudobulk profiles released with Oesinghaus et al. [@oesinghaus2025cytokine], and the
+scTensor simulation code (`https://github.com/rikenbit/scTensor-experiments`). No new data were generated.
+
+**Competing interests.** The author developed scTensor, one of the methods whose published comparison is
+audited here. The author declares no other competing interests.
+
+**Funding.** This work was supported by JSPS KAKENHI (grant numbers 23K11312, 24K02011 and 24K21269) and
+JST A-STEP (grant number JPMJTR25UJ). Neither funder had any role in the design of the study, in the
+collection, analysis or interpretation of the data, or in writing the manuscript.
+
+**Authors' contributions.** K.T. is the sole author. K.T. conceived and designed the study, performed
+the audit and all analyses, prepared the figures and tables, and wrote the manuscript. K.T. read and
+approved the final manuscript.
+
+**Acknowledgements.** The author thanks the Data Science Core, and in particular Tomoyuki Nezu, for
+providing the AWS computing environment used for this study.
+
+**Use of generative AI and AI-assisted technologies.** ChatGPT (model 6.2 Sol) was used to draft the
+analysis plan, review intermediate outputs and generate work instructions. Claude Code (several Claude
+models, including Claude Opus 5) was used as a coding agent to implement environments, data handling,
+reruns, metrics, statistics, figures and reports, and as the agents that screened and coded the literature
+described in Methods. No AI system is an author. The author read the full manuscript, approved the research
+direction, the populations and the principal decisions, cross-checked the reported numbers and figures
+against the output files, read and verified the code, and is fully responsible for the content, including its
+accuracy and integrity.
+<!-- Add the sentence on the independent language-model review of the manuscript only after that review has been carried out. -->

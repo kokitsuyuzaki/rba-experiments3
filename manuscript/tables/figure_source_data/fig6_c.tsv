@@ -1,0 +1,25 @@
+analysis	resource	rule	mean	n
+main	CellChatDB	OFF	0.5092435129063568	213
+main	CellChatDB	ON	0.5189610314103403	213
+main	CellPhoneDB	OFF	0.5113850169010855	213
+main	CellPhoneDB	ON	0.5117265916332764	213
+main	LIANA consensus	OFF	0.498611940929034	228
+main	LIANA consensus	ON	0.5075272029402712	228
+main	SingleCellSignalR	OFF	0.5051897718151589	225
+main	SingleCellSignalR	ON	0.5051897718151589	225
+≥50 cells (post hoc)	CellChatDB	OFF	0.5228249840925898	213
+≥50 cells (post hoc)	CellChatDB	ON	0.5356626941133983	213
+≥50 cells (post hoc)	CellPhoneDB	OFF	0.5241241544058446	213
+≥50 cells (post hoc)	CellPhoneDB	ON	0.5230708258877272	213
+≥50 cells (post hoc)	LIANA consensus	OFF	0.517678593336488	228
+≥50 cells (post hoc)	LIANA consensus	ON	0.5185366534050744	228
+≥50 cells (post hoc)	SingleCellSignalR	OFF	0.5213749213749215	225
+≥50 cells (post hoc)	SingleCellSignalR	ON	0.5213749213749215	225
+generic response removed (post hoc)	CellChatDB	OFF	0.5428026589998421	213
+generic response removed (post hoc)	CellChatDB	ON	0.5431348776419199	213
+generic response removed (post hoc)	CellPhoneDB	OFF	0.5436898781969204	213
+generic response removed (post hoc)	CellPhoneDB	ON	0.525409645127955	213
+generic response removed (post hoc)	LIANA consensus	OFF	0.5398625497309707	228
+generic response removed (post hoc)	LIANA consensus	ON	0.5306020733652312	228
+generic response removed (post hoc)	SingleCellSignalR	OFF	0.5411788211788212	225
+generic response removed (post hoc)	SingleCellSignalR	ON	0.5411788211788212	225

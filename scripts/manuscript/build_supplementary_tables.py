@@ -1,0 +1,51 @@
+"""Copy the analysis outputs used as Supplementary Tables to manuscript/tables/table_S*.tsv and write
+manuscript/supplementary_tables.xlsx (Index sheet + one sheet per table). The TSVs are byte-for-byte copies.
+
+    /data/conda/envs/rba3-py/bin/python -I scripts/manuscript/build_supplementary_tables.py
+"""
+import shutil
+from pathlib import Path
+import pandas as pd
+from openpyxl.styles import Alignment, Font
+from openpyxl.utils import get_column_letter
+R = Path(__file__).resolve().parents[2]; T = R / "results/tables"; M = R / "manuscript/tables"; M.mkdir(parents=True, exist_ok=True)
+TABLES = [
+    ("S1", "main_audit_table.tsv", "Lead cases: claim, comparison, handling of the list, dependence of evidence, provenance, finding"),
+    ("S2", "ledger/ft_between_papers.tsv", "Papers comparing methods: eligibility and handling of the list"),
+    ("S3", "ledger/ft_between_panels.tsv", "Comparison panels: handling of the list with verbatim quote, denominator, evaluation evidence"),
+    ("S4", "collation_panels.tsv", "Collated comparison panels of nine papers"),
+    ("S5", "leakage_ledger.tsv", "Dependence of evaluation evidence on the inputs, per evaluation"),
+    ("S6", "ledger/ft_feature_papers.tsv", "Papers proposing components: eligibility"),
+    ("S7", "ledger/ft_feature_claims.tsv", "Component claims: evidence code, kind of component, quotes"),
+    ("S8", "ablation_rates.tsv", "Rates of direct tests with bounds, overall and by kind of component"),
+    ("S9", "r185_tableS2_rows.tsv", "SingleCellSignalR Table S2: rows collated against list versions"),
+    ("S10", "cellcall_tableS3_reagg.tsv", "CellCall Table S3 recomputed"),
+    ("S11", "liu2022_A3_des_reagg.tsv", "Liu et al. distance enrichment scores recomputed"),
+    ("S12", "pilot_db_cross.tsv", "Two methods x two lists on the intestinal sample: native, shared and decomposed differences"),
+    ("S13", "pilot_db_feature.tsv", "CellChat trimean gain with native and shared lists"),
+    ("S14", "tx1_auc.tsv", "Testis reimplementation: AUROC per list, score, transcription-factor term, addition and evaluation set"),
+    ("S15", "tx1_db_feature.tsv", "Testis reimplementation: transcription-factor term gains"),
+    ("S16", "sp1_spatial.tsv", "Proximity experiment"),
+    ("S17", "mx1_multimer.tsv", "Multimer experiment"),
+    ("S18", "mx1_matched_control.tsv", "Multimer experiment: random-thinning control"),
+    ("S19", "cx1_concordance.tsv", "Cytokine experiment, main analysis"),
+    ("S20", "cx1_concordance_S1.tsv", "Cytokine experiment, sensitivity analysis with at least 50 cells (post hoc)"),
+    ("S21", "cx1_concordance_S2.tsv", "Cytokine experiment, generic response removed (post hoc)"),
+    ("S22", "sx1_sctensor_eval.tsv", "scTensor simulation rerun; only scheme a_original is interpreted"),
+]
+rows = []
+for tid, f, desc in TABLES:
+    src = T / f; dst = M / f"table_{tid}.tsv"; shutil.copyfile(src, dst)
+    n = sum(1 for _ in open(src)) - 1; rows.append(dict(table=tid, title=desc, rows=n, source=f"results/tables/{f}"))
+idx = pd.DataFrame(rows); idx.to_csv(M / "supplementary_tables_index.tsv", sep="\t", index=False)
+out = R / "manuscript/supplementary_tables.xlsx"
+with pd.ExcelWriter(out, engine="openpyxl") as xw:
+    idx.to_excel(xw, sheet_name="Index", index=False)
+    for tid, f, _ in TABLES:
+        pd.read_csv(M / f"table_{tid}.tsv", sep="\t", dtype=str, keep_default_na=False).to_excel(xw, sheet_name=f"Table {tid}", index=False)
+    for ws in xw.book.worksheets:
+        for c in ws[1]: c.font = Font(bold=True)
+        for i, col in enumerate(ws.columns, 1):
+            w = max(len(str(c.value or "")) for c in list(col)[:200]); ws.column_dimensions[get_column_letter(i)].width = min(max(8, w + 2), 60)
+            for c in col: c.alignment = Alignment(wrap_text=True, vertical="top")
+print(out, len(TABLES), "tables")

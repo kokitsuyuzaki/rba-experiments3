@@ -1,0 +1,2 @@
+subset	n_claims	D1	D2	P	N	U	X	K	direct	nonseparable	none_found	direct_lo	direct_hi	direct_with_matching_endpoint	direct_with_independent_truth
+claims: eligible papers	1398	321	0	576	337	67	97	1234	0.260129659643436	0.7398703403565641	0.273095623987034	0.24673328209069947	0.2982321291314374	0.1547811993517018	0.10777957860615883

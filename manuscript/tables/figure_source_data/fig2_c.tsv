@@ -1,0 +1,7 @@
+stage	n_pairs
+SingleCellSignalR: measurable	3
+scTensor: measurable	84
+SingleCellSignalR: selected	2
+scTensor: selected (one seed)	19
+SingleCellSignalR: published	2
+scTensor: published	14
