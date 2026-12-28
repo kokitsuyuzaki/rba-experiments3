@@ -57,7 +57,7 @@ lists or outputs being evaluated.
 The size of the first problem is known. A systematic comparison that ran several methods with several
 lists found that changing the list alters the predictions about as much as changing the method
 [@liana2022]. A benchmark of spatial methods reported results both with each method's own list and with a
-shared one, and found that rankings shift [@ku2026spatial]. These studies answer the question "how much do
+shared one, and the best-performing methods differed between the two settings [@ku2026spatial]. These studies answer the question "how much do
 lists and methods matter on common data?". They do not tell us whether the conclusion a particular paper
 drew, under that paper's own data, evaluation and wording, survives once the list and the evaluation
 evidence are separated from the algorithm.
@@ -95,11 +95,11 @@ own, for example CellCall's 1,141 pairs [@cellcall2021]. Reading the figures, le
 frequently cited comparison panels showed how this works in practice. CellChat counted a competing tool's
 prediction as a false positive when it detected only some subunits of a complex as recorded in CellChat's
 own database [@cellchat2021]. The denominator of these rates was not stated, and the averaged datasets were
-not independent: one was a subset of another. In a framework that ranked 13 lists with three methods, the
-accuracy labels were attached only to the pairs each method predicted, so changing the list also changed
+not independent: the supplementary information describes one of them as cells taken from another. In a framework that compared 13 lists by pairing each with three methods, the released evaluation code
+attaches the accuracy labels only to the pairs each method predicted, so changing the list also changes
 the set of pairs being scored [@esiccc2023]. In another comparison, the text states that a shared list
-increased the number of detected pairs for all methods, whereas its supplementary tables show decreases or
-no change for two of them [@dcjcomm2024].
+increased the number of detected pairs for all methods, whereas the cited supplementary table shows no
+change for one of them, and a second table shows a decrease for another [@dcjcomm2024].
 
 We applied the same rules to our own earlier work. scTensor decomposes a dataset into several
 communication patterns, whereas the methods it was compared with return a single score per interaction, so
@@ -129,9 +129,10 @@ absence of overlap says nothing about the algorithms. The original paper itself 
 comparison was not possible.
 
 **A difference between two methods that reverses with a shared list.** Liu et al. compared methods by a
-distance enrichment score: higher values mean that a method's predicted interactions fall more often between
-cell types that lie close together in a matched spatial section [@liu2022]. Their Methods state that
-CellChat's database replaced each method's own list, but the released SingleCellSignalR output was identical
+distance enrichment score: higher values mean that a method's predictions follow the expected spatial pattern
+in a matched spatial section, with short-range pairs between cell types that lie close together and
+long-range pairs between cell types that lie farther apart [@liu2022]. Their Methods state that
+for most tools, SingleCellSignalR included, CellChat's database replaced the tool's own list, but the released SingleCellSignalR output was identical
 to a run with SingleCellSignalR's own list. We ran CellChat and SingleCellSignalR with each method's own
 list and with a shared set of 569 single-protein pairs present in both lists, on one intestinal sample.
 With native lists, CellChat scored 0.199 higher than SingleCellSignalR on the full evaluation panel (all 2,099 pairs from
@@ -278,7 +279,7 @@ a matched control.
 ### Relation to earlier comparisons
 
 Earlier systematic comparisons showed on common data that lists matter as much as methods [@liana2022],
-and that rankings of spatial methods shift with a shared list [@ku2026spatial]. Our audit adds three
+and that the best-performing spatial methods differ between native and shared lists [@ku2026spatial]. Our audit adds three
 things. First, it follows individual published claims and shows that the list can account for the specific
 conclusion a paper drew, not only for variation in general. Second, it shows that evaluation evidence can
 travel between papers and acquire new dependence on the methods' inputs along the way: the testis benchmark
@@ -384,9 +385,9 @@ concordance is the fraction of cell-type pairs whose order by receptor score mat
 with ties counted as one half.
 
 **scTensor simulation rerun.** The released simulation and evaluation code of the scTensor 2023 paper
-[@sctensor2023] was run unchanged on its 30 simulation settings (3–30 cell types, 1–5 patterns, one-to-one
+[@sctensor2023] was run unchanged on its 30 simulation settings (3–30 cell types, 1, 3 or 5 patterns, one-to-one
 or many-to-many structure), one simulation each, with scTensor run five times and the run with the lowest
-reconstruction error kept, as in the original. The four comparators that require 1,000 permutations were not
+reconstruction error kept, as set in the released code. The four comparators that require 1,000 permutations were not
 run because of their computing time; the four score-based comparators were.
 
 **Statistics.** Analyses with fewer than five independent units report point estimates only. A difference
