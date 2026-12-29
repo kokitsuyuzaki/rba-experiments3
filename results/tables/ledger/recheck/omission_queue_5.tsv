@@ -1,0 +1,20 @@
+key	pmid	doi	pmcid	method_name	layer	stratum	fulltext_source
+40327499	40327499	10.1093/bioinformatics/btaf288	PMC12122081	scACCorDiON	peer_reviewed	main	PMC_fulltextXML+supplement
+42086556	42086556	10.1038/s41467-026-72388-7	PMC13144314	Renoir	peer_reviewed	main	PMC_XML+supp(EPMC)
+40522999	40522999	10.1371/journal.pcbi.1013188	PMC12193052	RIDDEN	peer_reviewed	main	PMC_XML
+42108258	42108258	10.1038/s41392-026-02691-8	PMC13158306	iS2C2	peer_reviewed	main	EPMC fullTextXML PMC13158306 + supplementary docx (MOESM1-5)
+41408299	41408299	10.1186/s12967-025-07578-w	PMC12822177	DeepPNCC	peer_reviewed	main	EPMC fullTextXML PMC12822177 (supplement captions in main XML)
+39954673	39954673	10.1016/j.crmeth.2025.100985	PMC11955271	RaCInG	peer_reviewed	main	europepmc_xml + supp (mmc1, mmc7)
+43200067	43200067	10.1186/s12964-026-03241-z	PMC13879034	Decipher	peer_reviewed	main	europepmc_xml + supp DOCX
+36690742	36690742	10.1038/s41592-022-01728-4	PMC9911355	COMMOT	peer_reviewed	main	PMC_fulltextXML+supplement
+42806090	42806090	10.1038/s41556-026-02075-8	PMC13661283	cell2home	peer_reviewed	main	PMC_fulltextXML+supplement
+39283594	39283594	10.1093/database/baae098	PMC11403813	collectNET	peer_reviewed	main	pmc_xml
+37612508	37612508	10.1038/s41586-023-06464-z	PMC10468402	ContactTracing	peer_reviewed	main	PMC JATS (efetch) incl. Extended Data legends
+41394628	41394628	10.1101/2025.11.24.690325	PMC12697357	TissueNarrator	preprint	preprint_or_other	PMC preprint JATS (efetch); Supplementary Note F (ablation) in media-1.pdf not retrieved
+PPR1228043	PPR1228043	10.64898/2026.01.22.701166		HARMONIC	preprint	preprint_or_other	preprint (bioRxiv v3 full text+PDF)
+36063454	36063454	10.1093/bioinformatics/btac599	PMC9620831	CCPLS	peer_reviewed	main	PMC_fulltextXML+supplement(PMC OA S3 copy)
+40062614	40062614	10.1093/bib/bbaf085	PMC11891659	LRnetST	peer_reviewed	main	PMC_fulltextXML+supplement(PMC OA S3 copy)
+36230879	36230879	10.3390/cancers14194957	PMC9563271	CellCallEXT	peer_reviewed	main	europepmc_xml + supplementary PDF (Figs S1-S21: application outputs and NicheNet overlap only)
+33853780	33853780	10.1126/sciadv.abf1356	PMC8046375	CytoTalk	peer_reviewed	main	PMC_fulltextXML (supplement not retrieved)
+39233694	39233694	10.1016/j.patter.2024.101022	PMC11368686	CellContrast	peer_reviewed	main	PMC_fulltextXML+supplement(mmc1 pdf)
+38217002	38217002	10.1186/s13059-023-03159-6	PMC10785550	Niche-DE / Niche-LR	peer_reviewed	main	europepmc_xml

@@ -1,8 +1,8 @@
-handling	n_panels
-Not stated	115
-Shared list before running	99
-Native lists	66
-Mixed within panel	32
-Partly shared	19
-Native and shared side by side	7
-Restricted to common set afterwards	4
+handling	scRNA	spatial
+Not stated in the material checked	60	97
+Shared list before running	83	27
+Native lists	70	10
+Mixed within panel	0	32
+Partly shared	11	14
+Native and shared side by side	3	5
+Restricted to common set afterwards	2	2

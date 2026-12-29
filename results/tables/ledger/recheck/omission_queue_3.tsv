@@ -1,0 +1,21 @@
+key	pmid	doi	pmcid	method_name	layer	stratum	fulltext_source
+37848426	37848426	10.1038/s41467-023-42343-x	PMC10582109	NeST	peer_reviewed	main	PMC_fulltextXML
+36302986	36302986	10.1038/s41587-022-01467-z	PMC10017508	NCEM	peer_reviewed	main	PMC_XML+supp(EPMC)
+42215484	42215484	10.1038/s41540-026-00735-x	PMC13503875	GraphTME	peer_reviewed	uncertain	PMC_XML (supp not retrievable)
+38387441	38387441	10.1016/j.cels.2024.01.007		DeepCOLOR	peer_reviewed	main	bioRxiv preprint v1 10.1101/2022.04.10.487815 full-text HTML (published Cell Systems version not accessible)
+38106025	38106025	10.1101/2023.12.04.570019	PMC10723309	QuadST	preprint	preprint_or_other	EPMC fullTextXML PMC10723309 (bioRxiv preprint)
+37414760	37414760	10.1038/s41467-023-39608-w	PMC10325966	SpatialDM	peer_reviewed	main	europepmc_xml; supp not retrieved
+41583424	41583424	10.3389/fimmu.2025.1722504	PMC12827579	ULMnet	peer_reviewed	main	europepmc_xml + supp xlsx
+33303016	33303016	10.1186/s13059-020-02214-w	PMC7726911	GCNG	peer_reviewed	main	PMC_fulltextXML+supplement
+41746282	41746282	10.1093/bioinformatics/btag089	PMC12998610	dominoSignal	peer_reviewed	main	PMC_fulltextXML+supplement
+40550690	40550690	10.1101/gr.279859.124	PMC12315707	QuadST	peer_reviewed	main	PMC_fulltextXML+supplement
+39968356	39968356	10.21769/BioProtoc.5205	PMC11833462	TENET	peer_reviewed	main	pmc_xml
+39975141	39975141	10.1101/2025.02.06.636961	PMC11839107	Incytr	preprint	preprint_or_other	PMC preprint JATS (efetch); Supplementary Figures in media-1.pdf not retrieved
+PMC12699777	PMC12699777	10.1093/bib/bbaf631.016	PMC12699777	CellSigFlow	other	preprint_or_other	PMC_xml
+42465270	42465270	10.64898/2026.07.06.736800		SOAAR	preprint	preprint_or_other	preprint (bioRxiv v1 full text)
+40158115	40158115	10.1186/s13059-025-03550-5	PMC11954224	SOAPy	peer_reviewed	main	PMC_fulltextXML+supplement(PMC OA S3 copy)
+38915088	38915088	10.1186/s13059-024-03299-3	PMC11197379	scHolography	peer_reviewed	main	PMC_fulltextXML+supplement(PMC OA S3 copy)
+43084638	43084638	10.1371/journal.pcbi.1014494	PMC13869147	mirCCC	peer_reviewed	main	europepmc_xml; S1 Appendix not retrieved (supp zip truncated; S Fig legends in XML)
+37815040	37815040	10.15252/msb.202311670	PMC10632736	CellNeighborEX	peer_reviewed	main	PMC_fulltextXML
+33974001	33974001	10.1093/bioinformatics/btab245	PMC8545319	scConnect	peer_reviewed	main	europepmc_xml
+40593827	40593827	10.1038/s41467-025-61149-7	PMC12219092	SigXTalk	peer_reviewed	main	europepmc_xml

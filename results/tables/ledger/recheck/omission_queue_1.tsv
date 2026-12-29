@@ -1,0 +1,21 @@
+key	pmid	doi	pmcid	method_name	layer	stratum	fulltext_source
+35536255	35536255	10.1093/nar/gkac333	PMC9371920	Neighbor-seq	peer_reviewed	main	PMC_fulltextXML+supplement
+41256640	41256640	10.1101/2024.08.21.608964	PMC12621903	GITIII	preprint	preprint_or_other	bioRxiv_JATS_v2
+38014338	38014338	10.1101/2023.11.14.566956		DIISCO	preprint	preprint_or_other	preprint_HTML(bioRxiv .full)
+41959496	41959496	10.64898/2026.04.01.715977		GP-GHS	preprint	preprint_or_other	preprint_HTML(bioRxiv .full)
+PPR1210773	PPR1210773	10.64898/2026.05.07.723456		InterScale	preprint	preprint_or_other	bioRxiv full-text HTML v1
+35709795	35709795	10.1093/bib/bbac223	PMC9294432	DURIAN	peer_reviewed	uncertain	NCBI PMC HTML (EPMC fullTextXML HTTP 500)
+PPR1213585	PPR1213585	10.64898/2026.04.20.719753		SPAGNN	preprint	preprint_or_other	biorxiv_jats
+40964272	40964272	10.1101/2025.09.06.674629		S3R	preprint	uncertain	biorxiv_jats
+38007580	38007580	10.1038/s41467-023-43120-6	PMC10676408	stLearn (SCTP)	peer_reviewed	main	PMC_fulltextXML+supplement
+PPR1213966	PPR1213966	10.64898/2026.04.17.719264		SpaFlow	preprint	preprint_or_other	preprint_fulltextXML(bioRxiv v1)+supplement
+40102688	40102688	10.1038/s41588-025-02120-6	PMC11985353	NicheCompass	peer_reviewed	main	pmc_xml (supplement not retrievable)
+38747737	38747737	10.1111/jcmm.18372	PMC11095317	SEnSCA	peer_reviewed	main	PMC JATS (efetch)
+33597522	33597522	10.1038/s41467-021-21246-9	PMC7889871	CellChat	peer_reviewed	main	PMC_xml+supplement
+35302849	35302849	10.1126/sciadv.abi4757	PMC8932661	REMI	peer_reviewed	main	PMC_xml+supplement
+39382177	39382177	10.1002/advs.202403572	PMC11615819	STAGUE	peer_reviewed	main	PMC_fulltextXML+supplement(PMC OA S3 copy)
+40832247	40832247	10.1101/2025.08.07.669133		STARComm	preprint	preprint_or_other	bioRxiv_fulltext(v1)
+37740953	37740953	10.1093/bioinformatics/btad596	PMC10558043	DeepCCI	peer_reviewed	main	europepmc_xml; supplementary zip downloaded but not parsed
+35422018	35422018	10.1186/s13059-022-02663-5	PMC9011939	MISTy	peer_reviewed	main	PMC_fulltextXML (Additional file 1 not retrieved)
+41760664	41760664	10.1038/s41467-026-70090-2	PMC13066420	CellRefiner	peer_reviewed	main	PMC_fulltextXML+supplement(pdf)
+PPR811273	PPR811273	10.1101/2024.02.21.581369		SpaCCC	preprint	preprint_or_other	biorxiv_jats

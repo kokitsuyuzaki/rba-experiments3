@@ -1,39 +1,108 @@
-"""Between-method comparison population: paper-level list-handling classes and counts by stratum (analysis_plan §3).
-Main = eligible, peer-reviewed, full text read. Eligible preprints / other layers and abstract-only records are
-reported separately. Writes ledger/ft_between_paper_dbclass.tsv (all eligible; class rule below) and
-between_counts.tsv (panel and paper counts per stratum).
-Paper class: not_stated = no panel states the handling; native_and_harmonized_reported = at least one panel shows
-native and shared results side by side; harmonized_only = stated panels are all shared before running, restricted
-afterwards or a mixture of the two; native_or_partial_only = stated panels are all native or partly shared;
-harmonized_and_native_panels = otherwise (both kinds, in different panels)."""
-import pandas as pd, numpy as np
-R = "/home/ubuntu/rba-experiments3/results/tables"
-P = pd.read_csv(f"{R}/ledger/ft_between_papers.tsv", sep="\t", dtype=str)
-Q = pd.read_csv(f"{R}/ledger/ft_between_panels.tsv", sep="\t", dtype=str)
-assert not P.pmid.duplicated().any()
-H = {"H_pre", "P_post", "mixed_H_and_P"}; N = {"N_native", "partial_some_native"}
+"""Between-method comparison population: resolved ledgers, strata, input layers and list-handling classes.
+
+Inputs
+  ledger/ft_between_papers.tsv, ft_between_panels.tsv      records found through the search and screening (as coded)
+  ledger/recheck/omission_batch*_{papers,panels}.tsv        post hoc cross-check (A012): component papers recorded as compared
+                                                            with other methods but absent from the ledger above
+  ledger/recheck/between_modality.tsv, between_paper_scope.tsv   inference input per panel; what was read
+  ledger/recheck/version_check.tsv                           published version checked or not
+Rules (analysis_plan §3)
+  stratum (paper): main = eligible, peer reviewed, full text read, and the version read is the published one (or the
+    published version was checked afterwards); published_unverified = peer reviewed but only a preprint was read;
+    preprint_or_other; abstract_only.
+  input layer (panel): scRNA (scRNA, simulated_scRNA; primary layer of the plan), spatial (spatial, simulated_spatial,
+    mixed; separate layer), bulk, unclear. A paper is counted in every layer in which it has a panel.
+  paper class within a layer, from its panels there:
+    not_stated            no panel states the handling in the materials checked
+    side_by_side          a panel reports native and shared lists for the same comparison
+    shared_pre_all        every panel: shared list given before running
+    shared_pre_stated     stated panels all shared before running; other panels not stated
+    shared_post_or_mixed  stated panels are shared lists and include a restriction after running or a mixture
+    native_or_partial     stated panels all native or partly shared
+    native_and_shared_panels   both kinds, in different panels
+Outputs: ledger/ft_between_papers_resolved.tsv, ft_between_panels_resolved.tsv, ft_between_paper_dbclass.tsv,
+  ledger/ft_between_papers_strata.tsv, between_counts.tsv (long: stratum x layer x origin), between_omission_summary.tsv."""
+import glob
+import numpy as np, pandas as pd
+R = "/home/ubuntu/rba-experiments3/results/tables"; K = f"{R}/ledger/recheck"
+rd = lambda f: pd.read_csv(f, sep="\t", dtype=str)
+P0, Q0 = rd(f"{R}/ledger/ft_between_papers.tsv"), rd(f"{R}/ledger/ft_between_panels.tsv")
+assert not P0.pmid.duplicated().any() and not Q0.duplicated(["pmid", "panel_id"]).any()
+mod, sc, ver = rd(f"{K}/between_modality.tsv"), rd(f"{K}/between_paper_scope.tsv"), rd(f"{K}/version_check.tsv")
+Po = pd.concat([rd(f) for f in sorted(glob.glob(f"{K}/omission_batch*_papers.tsv"))], ignore_index=True)
+Qo = pd.concat([rd(f) for f in sorted(glob.glob(f"{K}/omission_batch*_panels.tsv"))], ignore_index=True)
+assert not Po.pmid.duplicated().any() and not (set(Po.pmid) & set(P0.pmid)) and not Qo.duplicated(["pmid", "panel_id"]).any()
+
+# ---- papers
+P0 = P0.merge(sc[["pmid", "supp_checked", "version_read", "scope_read"]], on="pmid", how="left").assign(origin="search_and_screening")
+Po = Po.assign(origin="crosscheck_from_component_audit", batch="omission")
+Po["supp_checked"] = np.where(Po.scope_read.fillna("").str.startswith("full_text+supplement"), "yes", "no")
+P = pd.concat([P0, Po], ignore_index=True)
+vr, fs = P.version_read.fillna("").str.lower(), P.fulltext_source.fillna("").str.lower()
+P["version_class"] = np.select([fs.str.contains("abstract") | vr.str.startswith("abstract"), vr.str.startswith(("preprint", "conference")), vr.str.startswith("published")],
+                               ["abstract", "preprint", "published"], default="unrecorded")
+m = P.version_class == "unrecorded"      # records without a version note: classify from the source field
+P.loc[m, "version_class"] = np.where(fs[m].str.contains("biorxiv|preprint|research square|arxiv"), "preprint", "published")
+vb = ver[ver.population == "between"]
+checked = set(vb[vb.status == "confirmed"].key); unver = set(vb[vb.status == "unverified_published"].key)
+P["published_checked_posthoc"] = P.pmid.isin(checked)
+def stratum(r):
+    if r.eligible_between != "yes": return "uncertain" if r.eligible_between == "uncertain" else "excluded"
+    if r.layer != "peer_reviewed": return "preprint_or_other"
+    if r.version_class == "abstract": return "abstract_only"
+    if r.version_class == "preprint" and not r.published_checked_posthoc: return "published_unverified"
+    return "main"
+P["stratum"] = P.apply(stratum, axis=1)
+assert unver <= set(P[P.stratum.isin(["published_unverified", "preprint_or_other"])].pmid), unver
+
+# ---- panels
+Q0 = Q0.merge(mod, on=["pmid", "panel_id"], how="left")
+assert Q0[Q0.pmid.isin(P0[P0.eligible_between == "yes"].pmid)].input_modality.notna().all()
+Qo = Qo.merge(Po[["pmid", "supp_checked"]], on="pmid")
+Qo["unknown_scope"] = np.where(Qo.db_setting_std == "unknown", np.where(Qo.supp_checked == "yes", "checked_main_and_supp", "supp_not_checked"), None)
+Q = pd.concat([Q0, Qo.drop(columns="supp_checked")], ignore_index=True)
+LAYER = {"scRNA": "scRNA", "simulated_scRNA": "scRNA", "spatial": "spatial", "simulated_spatial": "spatial", "mixed": "spatial", "bulk": "bulk", "multiomics": "unclear", "unclear": "unclear"}
+Q["input_layer"] = Q.input_modality.map(LAYER)
+E = P[P.eligible_between == "yes"]
+Q = Q[Q.pmid.isin(E.pmid)].merge(P[["pmid", "stratum", "origin"]], on="pmid")
+assert Q.input_layer.notna().all() and Q.db_setting_std.notna().all()
+assert set(E.pmid) == set(Q.pmid), set(E.pmid) ^ set(Q.pmid)
+
+HS, NS = {"H_pre", "P_post", "mixed_H_and_P"}, {"N_native", "partial_some_native"}
 def cls(s):
-    s = set(s) - {"unknown"}
+    full = set(s); s = full - {"unknown"}
     if not s: return "not_stated"
-    if "N_and_H_side_by_side" in s: return "native_and_harmonized_reported"
-    if s <= H: return "harmonized_only"
-    if s <= N: return "native_or_partial_only"
-    return "harmonized_and_native_panels"
-E = P[P.eligible_between == "yes"].copy()
-E["access"] = np.where(E.fulltext_source.fillna("").str.contains("abstract", case=False), "abstract_only", "full_text")
-E["stratum"] = np.where(E.layer != "peer_reviewed", "preprint_or_other", np.where(E.access == "full_text", "main", "abstract_only"))
-E[["pmid", "layer", "access", "stratum"]].to_csv(f"{R}/ledger/ft_between_papers_strata.tsv", sep="\t", index=False)
-Qe = Q[Q.pmid.isin(E.pmid)].merge(E[["pmid", "stratum"]], on="pmid")
-pc = Qe.groupby("pmid").db_setting_std.apply(cls).rename("paper_db_class").reset_index()
-pc.to_csv(f"{R}/ledger/ft_between_paper_dbclass.tsv", sep="\t", index=False)
-pc = pc.merge(E[["pmid", "stratum"]], on="pmid")
-rows = []
-for st, lab in [("main", "main"), ("preprint_or_other", "preprint_or_other"), ("abstract_only", "abstract_only"), (None, "all_eligible")]:
-    e = E if st is None else E[E.stratum == st]; q = Qe if st is None else Qe[Qe.stratum == st]; p = pc if st is None else pc[pc.stratum == st]
-    r = dict(stratum=lab, n_papers=len(e), n_panels=len(q))
-    for k, v in q.db_setting_std.value_counts().items(): r[f"panels_{k}"] = int(v)
-    for k, v in p.paper_db_class.value_counts().items(): r[f"papers_{k}"] = int(v)
-    rows.append(r)
-out = pd.DataFrame(rows).fillna(0)
+    if "N_and_H_side_by_side" in s: return "side_by_side"
+    if s == {"H_pre"}: return "shared_pre_all" if "unknown" not in full else "shared_pre_stated"
+    if s <= HS: return "shared_post_or_mixed"
+    if s <= NS: return "native_or_partial"
+    return "native_and_shared_panels"
+P.to_csv(f"{R}/ledger/ft_between_papers_resolved.tsv", sep="\t", index=False)
+Q.to_csv(f"{R}/ledger/ft_between_panels_resolved.tsv", sep="\t", index=False)
+E[["pmid", "layer", "version_class", "stratum", "origin"]].to_csv(f"{R}/ledger/ft_between_papers_strata.tsv", sep="\t", index=False)
+
+rows, pcs = [], []
+for st in ["main", "published_unverified", "preprint_or_other", "abstract_only", "all_eligible"]:
+    qs = Q if st == "all_eligible" else Q[Q.stratum == st]
+    for ly in ["scRNA", "spatial", "bulk", "unclear", "all_layers"]:
+        for og in ["all", "search_and_screening", "crosscheck_from_component_audit"]:
+            q = qs if ly == "all_layers" else qs[qs.input_layer == ly]
+            q = q if og == "all" else q[q.origin == og]
+            if not len(q): continue
+            pc = q.groupby("pmid").db_setting_std.apply(cls)
+            r = dict(stratum=st, input_layer=ly, origin=og, n_papers=q.pmid.nunique(), n_panels=len(q))
+            for k in ["unknown", "H_pre", "N_native", "mixed_H_and_P", "partial_some_native", "N_and_H_side_by_side", "P_post"]: r[f"panels_{k}"] = int((q.db_setting_std == k).sum())
+            r["panels_unknown_supp_not_checked"] = int(((q.db_setting_std == "unknown") & (q.unknown_scope != "checked_main_and_supp")).sum())
+            for k in ["not_stated", "shared_pre_all", "shared_pre_stated", "shared_post_or_mixed", "native_or_partial", "native_and_shared_panels", "side_by_side"]: r[f"papers_{k}"] = int((pc == k).sum())
+            rows.append(r)
+            if og == "all" and st != "all_eligible": pcs.append(pc.rename("paper_db_class").reset_index().assign(stratum=st, input_layer=ly))
+out = pd.DataFrame(rows)
 out.to_csv(f"{R}/between_counts.tsv", sep="\t", index=False)
-print(out.T.to_string())
+pd.concat(pcs).to_csv(f"{R}/ledger/ft_between_paper_dbclass.tsv", sep="\t", index=False)
+Po.groupby(["eligible_between", "layer"]).size().rename("n_papers").reset_index().to_csv(f"{R}/between_omission_summary.tsv", sep="\t", index=False)
+print("search-and-screening records:", len(P0), "| abstract only:", int(P0.fulltext_source.fillna('').str.contains('abstract', case=False).sum()),
+      "| cross-check candidates:", len(Po), Po.eligible_between.value_counts().to_dict())
+print("eligible papers by stratum:", E.stratum.value_counts().to_dict(), "| by origin:", E.origin.value_counts().to_dict())
+with pd.option_context("display.width", 250, "display.max_columns", 40):
+    print(out[(out.origin == "all") & (out.stratum == "main")].drop(columns=["origin", "stratum"]).set_index("input_layer").T.to_string())
+    print(out[(out.stratum == "main") & (out.input_layer == "all_layers")].set_index("origin").drop(columns=["stratum", "input_layer"]).T.to_string())

@@ -1,0 +1,402 @@
+pmid	panel_id	input_modality	basis	quote	unknown_scope
+32196115	Fig2B-C;FigS2-S6	scRNA	ledger		
+32196115	Fig2E-F;FigS7-S12	scRNA	ledger		
+32196115	Fig2G	scRNA	ledger		
+32196115	TableS2	scRNA	ledger		supp_not_checked
+32196115	TableS3-S4	scRNA	ledger		
+32196115	TableS5	scRNA	ledger		
+32196115	TableS6	scRNA	ledger		
+35680885	Fig5A	scRNA	ledger		
+35680885	Fig5B	scRNA	ledger		
+35680885	FigS12	scRNA	ledger		
+35680885	FigS13A-B	scRNA	ledger		
+35680885	FigS13C-D	scRNA	ledger		
+35680885	Fig6A;FigS14	scRNA	ledger		
+35680885	Fig6B	scRNA	source	to spatially map the cell types present in our scRNAseq datasets into their corresponding 10× Visium slides (Methods, Agreement with spatially adjacent cell types)	
+35680885	FigS15	spatial	source	we made use of the single-cell resolutions of these datasets to identify both the spatially adjacent cell types and to obtain the interaction predictions (Results)	
+35680885	SuppNote3	scRNA	ledger		
+35967449	Fig1G;Fig1D;FigS3	spatial	ledger		
+36787742	FigS1;TableS1	scRNA	ledger		
+36787742	TableS1 (CytoTalk)	scRNA	ledger		supp_not_checked
+36787742	FigS2	scRNA	ledger		
+36787742	FigS3	scRNA	ledger		
+38014057	Fig6A	spatial	ledger		supp_not_checked
+38014057	Fig6B (Venn)	spatial	ledger		supp_not_checked
+38014057	Fig6B (P1-P5)	spatial	ledger		supp_not_checked
+38367445	abstract (Venn)	unclear	ledger		abstract_only
+38367445	abstract (Jaccard HNSCC)	scRNA	ledger		abstract_only
+38940134	Fig3a-b	spatial	ledger		supp_not_checked
+38940134	FigS2	spatial	ledger		supp_not_checked
+39276328	Fig2A;TableS1	scRNA	ledger		supp_not_checked
+39276328	Fig2B	scRNA	ledger		supp_not_checked
+39276328	Fig2C;FigS1	scRNA	ledger		supp_not_checked
+39276328	Fig2D;FigS2	scRNA	ledger		supp_not_checked
+40481363	Fig2h-i;SuppFig2a-i	spatial	ledger		supp_not_checked
+40481363	Fig3i;SuppFig3c-d	simulated_spatial	ledger		supp_not_checked
+40481363	Fig3j	simulated_spatial	ledger		supp_not_checked
+40481363	SuppFig2j-k	spatial	ledger		supp_not_checked
+41390348	Fig2a-c;FigS12-S16	scRNA	ledger		
+41390348	Fig2d-f	scRNA	ledger		
+41390348	Fig2g-h	scRNA	ledger		
+41390348	Fig3b-c	scRNA	ledger		
+41390348	Fig3d-e;FigS18	simulated_scRNA	ledger		
+41390348	FigS1-S5 (Supp. Section 1)	unclear	ledger		supp_not_checked
+41951436	Fig3C-E	bulk	ledger		supp_not_checked
+41951436	Fig4C;FigS4A	scRNA	ledger		
+41951436	Fig5C;FigS4B	scRNA	ledger		
+41951436	Fig5D;FigS4C	scRNA	ledger		supp_not_checked
+42185831	Table8;Fig7A-D	scRNA	ledger		supp_not_checked
+42444609	Fig2A	scRNA	ledger		
+42444609	Fig2B	scRNA	ledger		
+42444609	Fig2C	scRNA	ledger		
+42444609	Fig2D-E;FigS11	scRNA	ledger		
+42444609	TableS4	scRNA	ledger		
+34331449	Fig6A	scRNA	ledger		
+34331449	Fig6B	scRNA	ledger		
+34331449	Fig6C	scRNA	ledger		
+34331449	Fig6D	scRNA	ledger		
+35760817	Fig3a	scRNA	ledger		
+35760817	FigS3a-d	scRNA	ledger		
+35760817	FigS3e-h	scRNA	ledger		supp_not_checked
+35983234	Fig3A,C	scRNA	ledger		supp_not_checked
+35983234	FigS1	scRNA	ledger		supp_not_checked
+35983234	FigS2	scRNA	ledger		supp_not_checked
+36854676	Fig3a-b	scRNA	ledger		
+36854676	Fig3c	scRNA	ledger		
+36854676	Fig3d-e	scRNA	ledger		
+36854676	Fig3f-g	scRNA	ledger		
+36854676	Fig3h	scRNA	ledger		
+36854676	Fig3i-j	scRNA	ledger		
+37824741	Fig5B-C	simulated_spatial	ledger		supp_not_checked
+37824741	Fig5D	simulated_spatial	ledger		supp_not_checked
+37824741	FigS11D	simulated_spatial	ledger		supp_not_checked
+37824741	FigS11F	spatial	ledger		supp_not_checked
+38113422	Fig3G (scRNA)	scRNA	ledger		supp_not_checked
+38113422	Fig3G (spatial)	spatial	ledger		supp_not_checked
+38113422	FigS3	mixed	ledger		supp_not_checked
+39155292	Fig3d	spatial	ledger		supp_not_checked
+39155292	Fig3e;FigS7	spatial	ledger		supp_not_checked
+39155292	Fig3g-h	spatial	ledger		
+39155292	Fig4e	spatial	ledger		supp_not_checked
+39155292	Fig4f;FigS12	spatial	ledger		supp_not_checked
+39155292	Fig4h	spatial	ledger		
+39155292	Fig5e	spatial	ledger		supp_not_checked
+39155292	Fig5f;FigS17	spatial	ledger		supp_not_checked
+39155292	Fig5h	spatial	ledger		
+39581873	Table1 (CRC)	spatial	ledger		supp_not_checked
+39581873	Table1 (Melanoma)	unclear	source	Next, we compared VGAE-CCI with other methods on the human melanoma dataset. (Results; data type of this dataset not stated)	supp_not_checked
+39581873	Fig2a	scRNA	ledger		supp_not_checked
+39581873	Fig2b	scRNA	ledger		supp_not_checked
+39939849	Fig5b	spatial	ledger		
+39939849	Fig5c;FigS2	spatial	ledger		
+40247122	Fig6a;ExtFig8a	simulated_spatial	ledger		
+40247122	Fig6b;ExtFig7b	simulated_spatial	ledger		
+40247122	Fig6c;ExtFig8b	simulated_spatial	ledger		
+40510773	Fig2	spatial	ledger		
+40510773	Fig3	spatial	ledger		
+40510773	Fig4	spatial	ledger		
+40841363	Fig2B	simulated_spatial	ledger		checked_main_and_supp
+40841363	Fig2C	simulated_spatial	ledger		checked_main_and_supp
+40841363	Fig2D;SuppTable1	simulated_spatial	ledger		checked_main_and_supp
+40841363	Fig2E	simulated_spatial	ledger		checked_main_and_supp
+40841363	SuppFig2A	simulated_spatial	ledger		checked_main_and_supp
+40841363	Fig2G-J;SuppFig3	simulated_spatial	ledger		checked_main_and_supp
+40841363	Fig2L-Q;SuppFig4	simulated_spatial	ledger		checked_main_and_supp
+40841363	SuppFig5;SuppFig6	simulated_spatial	ledger		checked_main_and_supp
+40841363	Fig3A	spatial	ledger		checked_main_and_supp
+40841363	Fig3B-C;SuppFig8A	spatial	ledger		checked_main_and_supp
+40841363	Fig3E (secreted proportion)	spatial	ledger		checked_main_and_supp
+40841363	Fig3I-J	spatial	ledger		checked_main_and_supp
+40841363	SuppFig11A-C	spatial	ledger		checked_main_and_supp
+40841363	SuppFig15A	spatial	ledger		checked_main_and_supp
+41394607	Fig2h (recovery curve)	simulated_spatial	ledger		
+41394607	Fig2h (top-1000 recall)	simulated_spatial	ledger		
+41394607	Fig2i	simulated_spatial	ledger		
+41952215	Fig2A-B;FigS2-5	simulated_spatial	ledger		
+41952215	Fig2C-D;FigS6-7	simulated_spatial	ledger		
+41952215	FigS40	simulated_spatial	ledger		
+41952215	Fig3A-B	spatial	ledger		
+41952215	FigS33-S34 (native vs common)	spatial	ledger		
+41952215	Fig3D;FigS36A-B	spatial	ledger		
+41952215	FigS36B,D	spatial	ledger		
+41952215	Fig4B	spatial	ledger		supp_not_checked
+41952215	Fig4C;FigS37A,C	spatial	ledger		
+41952215	Fig5C-E;FigS38A,C	spatial	ledger		
+41952215	FigS30A-B	spatial	ledger		supp_not_checked
+41952215	Runtime/memory (Methods; Additional file 1)	spatial	ledger		supp_not_checked
+42804522	Fig3A;S11 Table	simulated_spatial	ledger		supp_not_checked
+42804522	Fig3B	spatial	ledger		supp_not_checked
+42804522	Fig3C;S3 Fig A	spatial	ledger		
+42804522	S4 Fig;S12 Table	spatial	ledger		supp_not_checked
+42995746	Fig1c	spatial	ledger		supp_not_checked
+35788263	Fig3A	bulk	ledger		
+35788263	Fig3B-C	scRNA	ledger		
+35788263	Fig3D-F	scRNA	ledger		
+36253792	Fig3b	mixed	ledger		
+36253792	Fig3c	mixed	ledger		
+36253792	Fig4b	mixed	ledger		
+36253792	Fig4c	mixed	ledger		
+36253792	Fig4d-e	mixed	ledger		
+36253792	Fig5b	mixed	ledger		
+36253792	Fig5c	mixed	ledger		
+36253792	Fig5d-e	mixed	ledger		
+36253792	Fig6b	mixed	ledger		
+36253792	Fig6c	mixed	ledger		
+36253792	Fig6d-e	mixed	ledger		
+36253792	Fig7b	mixed	ledger		
+36253792	Fig7c	mixed	ledger		
+36253792	Fig7d-e	mixed	ledger		
+36253792	Fig8b	mixed	ledger		
+36253792	Fig8c	mixed	ledger		
+36253792	Fig8d-e	mixed	ledger		
+36253792	Fig9a	mixed	ledger		
+36253792	Fig9b	mixed	ledger		
+36253792	Fig9c	mixed	ledger		
+36253792	Fig9d	mixed	ledger		
+36253792	FigS9a-b	mixed	ledger		
+36869394	Fig7A	simulated_spatial	ledger		supp_not_checked
+36869394	Fig7B	simulated_spatial	ledger		supp_not_checked
+36869394	FigS19-S21	simulated_spatial	ledger		supp_not_checked
+37510272	Fig6	spatial	ledger		
+37510272	Table1	spatial	ledger		
+37827697	Fig4A	scRNA	ledger		
+37827697	Fig4B	scRNA	ledger		
+37827697	Fig5A	scRNA	ledger		
+37827697	Fig5B;Fig6A-B	scRNA	ledger		
+37827697	Fig5B;Fig6C-D	scRNA	ledger		
+37827697	Fig7A-C	scRNA	ledger		
+37827697	Fig8A-B	scRNA	ledger		
+37827697	Fig9A-D	spatial	ledger		supp_not_checked
+37827697	Fig11B	scRNA	ledger		
+37827697	Fig11C	scRNA	ledger		
+37169965	EDFig2a-b	scRNA	ledger		supp_not_checked
+37169965	EDFig2c	scRNA	ledger		
+37169965	Fig3e-f;EDFig4	scRNA	ledger		supp_not_checked
+37169965	Fig4b-e;EDFig5	scRNA	ledger		supp_not_checked
+39223377	Fig4a-d	scRNA	ledger		
+39223377	EDFig5	scRNA	ledger		
+39223377	EDFig2	spatial	ledger		
+39679382	Fig3B	simulated_spatial	ledger		supp_not_checked
+39975391	Fig2b-f	scRNA	ledger		
+39975391	Fig2g-h	scRNA	ledger		
+39975391	Fig3b-c	scRNA	ledger		
+39975391	Fig3d-e;FigA7	simulated_scRNA	ledger		
+40262896	Fig2B	spatial	ledger		checked_main_and_supp
+40262896	FigS1B	spatial	ledger		checked_main_and_supp
+40262896	Fig2C;FigS2-S3	spatial	ledger		checked_main_and_supp
+40262896	Fig2E	spatial	ledger		checked_main_and_supp
+40262896	FigS4	spatial	ledger		checked_main_and_supp
+41125721	Fig7A	scRNA	ledger		supp_not_checked
+41125721	Fig7B	scRNA	ledger		supp_not_checked
+41125721	Fig7C	scRNA	ledger		supp_not_checked
+41125721	Fig7D-F	spatial	ledger		supp_not_checked
+41125721	Fig7G-J	spatial	ledger		supp_not_checked
+42271087	Fig4c-f;EDFig3-5	spatial	ledger		supp_not_checked
+42271087	EDFig7	spatial	ledger		supp_not_checked
+42271087	Fig5a;EDFig1	spatial	ledger		supp_not_checked
+42271087	EDFig2	spatial	ledger		
+42271087	SuppFig3	spatial	ledger		
+42607674	Fig2H	scRNA	ledger		supp_not_checked
+42818244	Fig2d;FigS3	simulated_spatial	ledger		supp_not_checked
+42818244	Fig2e;FigS4	spatial	ledger		supp_not_checked
+42818244	FigS6-S7	spatial	ledger		supp_not_checked
+42818244	FigS10c	spatial	ledger		supp_not_checked
+42818244	Fig4e;FigS15	spatial	ledger		supp_not_checked
+42818244	Fig5b;FigS19-S20	spatial	ledger		supp_not_checked
+42818244	Fig6d;FigS24a	spatial	ledger		supp_not_checked
+42995818	Fig3B	scRNA	ledger		
+42995818	Fig3C	scRNA	ledger		
+42995818	Fig3D;FigS3A	scRNA	ledger		
+35169794	FigS2A	scRNA	ledger		supp_not_checked
+35169794	FigS2B	scRNA	ledger		supp_not_checked
+35169794	FigS2C	scRNA	ledger		
+35169794	FigS5	scRNA	ledger		supp_not_checked
+35169794	Fig3C-E	scRNA	ledger		supp_not_checked
+35822343	Fig2A	scRNA	ledger		
+35822343	Fig2B	scRNA	ledger		
+35822343	Fig2C	scRNA	ledger		
+35822343	Fig2D	scRNA	ledger		
+35822343	Fig3/FigS3-S4	scRNA	ledger		
+35822343	Fig4/FigS5	scRNA	ledger		
+35822343	Fig5	scRNA	ledger		
+35822343	Fig6/TableS2-S3	scRNA	ledger		
+35822343	Fig7A	scRNA	ledger		
+35822343	Fig7B	scRNA	ledger		
+35822343	FigS7/TableS4	scRNA	ledger		
+35822343	Fig8	scRNA	ledger		
+36545790	Fig2	unclear	source	For each data, total 3000 genes for 4000 cells from five cell types are simulated. (Methods; spatial coordinates of simulated cells not mentioned)	supp_not_checked
+36545790	FigS2	unclear	source	For each data, total 3000 genes for 4000 cells from five cell types are simulated. (Methods; spatial coordinates of simulated cells not mentioned)	supp_not_checked
+36545790	Fig3A	spatial	ledger		supp_not_checked
+36545790	Fig3B	spatial	ledger		supp_not_checked
+36545790	Fig3C/FigS4	spatial	ledger		supp_not_checked
+36968431	Fig6/TableS1/FigS1	scRNA	ledger		
+36968431	FigS5A	scRNA	ledger		
+36968431	FigS5B	scRNA	ledger		
+36968431	Fig7	simulated_scRNA	ledger		
+36968431	Runtime(text)	scRNA	ledger		
+37547470	Fig2A/TableS1	scRNA	ledger		
+37547470	Fig2B/TableS2	scRNA	ledger		
+37547470	Fig2C/TableS3	scRNA	ledger		
+37547470	Fig2D/TableS4	scRNA	ledger		
+37547470	Fig2E/TableS5	scRNA	ledger		
+37547470	Fig2F/TableS6	scRNA	ledger		
+37547470	Fig3/TableS7	scRNA	ledger		
+37547470	FigS1	scRNA	ledger		
+37547470	FigS2	scRNA	ledger		
+37936079	Fig3A	simulated_scRNA	ledger		
+37936079	Fig3B	simulated_scRNA	ledger		
+37936079	Fig4	simulated_scRNA	ledger		
+37936079	Fig5A	scRNA	ledger		
+37936079	Fig5B	scRNA	ledger		
+37936079	Table4/AddFile5-6	simulated_scRNA	ledger		
+38706319	Fig5B	spatial	ledger		supp_not_checked
+38706319	Fig5A	spatial	ledger		supp_not_checked
+39227721	Fig2d	spatial	ledger		
+39227721	Fig2b/SupFig2	spatial	ledger		
+39227721	Text(memory)	spatial	ledger		
+39800874	Table7	scRNA	ledger		supp_not_checked
+39800874	Fig6b-h	spatial	source	we conducted a similar analysis based on a spatial transcriptome data from mouse kidney tissues derived from the STOmicsDB database (Results)	supp_not_checked
+40149878	Table1(PC9)	scRNA	ledger		supp_not_checked
+40149878	Table1(MouseBrain)	scRNA	ledger		supp_not_checked
+40149878	Fig2A	scRNA	ledger		supp_not_checked
+40149878	Fig2B	scRNA	ledger		supp_not_checked
+40149878	Fig5A	scRNA	ledger		supp_not_checked
+40149878	Fig5B	scRNA	ledger		supp_not_checked
+40149878	Fig5C-D	spatial	source	The 10X Visium dataset includes spatial slides of the left ventricle of human myocardial infarction patients (Methods, datasets)	supp_not_checked
+40149878	Text3.2(Hippo)	scRNA	ledger		supp_not_checked
+40333631	Fig5B	scRNA	ledger		
+40333631	Fig5C	scRNA	ledger		
+40333631	Fig5D	scRNA	ledger		supp_not_checked
+40577399	Fig2c	spatial	ledger		
+40577399	Fig3c	spatial	ledger		
+40577399	Fig3d/S2Figd	spatial	ledger		
+40577399	S3Figa	spatial	ledger		
+40577399	Fig4c/S3Figb	spatial	ledger		
+40577399	Fig5c	spatial	ledger		
+40577399	S4Figa	spatial	ledger		
+40577399	Fig6c	spatial	ledger		
+40577399	S5Figa	spatial	ledger		
+40577399	Fig2g	spatial	ledger		
+40577399	S2Figb	spatial	ledger		
+41159728	FigS1/TableS2	scRNA	ledger		checked_main_and_supp
+41159728	Fig2A/TableS3	scRNA	ledger		checked_main_and_supp
+41159728	Fig2C-F/FigS2	scRNA	ledger		checked_main_and_supp
+41159728	Fig2B/TableS3	scRNA	ledger		checked_main_and_supp
+41159728	TableS6	spatial	source	Table S6. Benchmarking Hi-C3 against spatial CCC methods on the Visium mouse brain dataset (Supplementary Information)	checked_main_and_supp
+41451540	Table5	scRNA	ledger		supp_not_checked
+41875947	Fig1B-E	simulated_scRNA	ledger		supp_not_checked
+41875947	FigS1	simulated_scRNA	ledger		supp_not_checked
+42039614	Table1(clean)	simulated_spatial	ledger		
+42039614	Table1(noisy)	simulated_spatial	ledger		
+42039614	FigS7(S4)	spatial	ledger		
+42835183	Fig5(methods UpSet)	scRNA	ledger		
+42835183	Fig5(resources UpSet)/FigS5-S6	scRNA	ledger		
+42656714	Table17/Fig3A-B	spatial	source	integrates spatial tissue topology with multi-task learning to predict context-dependent L-R interactions (Abstract)	supp_not_checked
+42656714	Table19	spatial	source	integrates spatial tissue topology with multi-task learning to predict context-dependent L-R interactions (Abstract)	supp_not_checked
+43134888	SupFig1c-d,2a-d	simulated_spatial	ledger		supp_not_checked
+43134888	SupFig1h	simulated_spatial	ledger		supp_not_checked
+43134888	SupFig1f	simulated_spatial	ledger		supp_not_checked
+43134888	Fig2a-e	spatial	ledger		supp_not_checked
+43134888	Fig6a-e	spatial	ledger		supp_not_checked
+35255944	Fig6a	scRNA	ledger		
+35255944	Fig6c	scRNA	ledger		
+35255944	Fig6b	scRNA	ledger		
+35255944	Text_validation	scRNA	ledger		
+35255944	FigS15	scRNA	ledger		
+35908020	FigS3b-c	spatial	ledger		
+35908020	Fig2d	spatial	ledger		
+35908020	Fig2e	spatial	ledger		
+35908020	FigS3e_CellTalkDB	spatial	ledger		
+35908020	FigS3e_CellPhoneDB	spatial	ledger		
+35908020	FigS3e_CytoTalkDB	spatial	ledger		
+35908020	FigS3e_CellChatDB	spatial	ledger		
+35908020	FigS3e_CellCallDB	spatial	ledger		
+35908020	Fig2g	spatial	ledger		
+35908020	SuppTable2	spatial	ledger		
+36712056	Fig3a-b	scRNA	ledger		
+36712056	Fig3c	scRNA	ledger		
+36712056	Fig3d-e	scRNA	ledger		
+36712056	Fig3f-g	scRNA	ledger		
+36712056	Fig3h	scRNA	ledger		
+36712056	Fig3i-j	scRNA	ledger		
+37144485	Fig1E	bulk	ledger		
+37144485	Fig4D	mixed	source	In stLearn, an initial CellPhoneDB application is combined with a local posterior analysis to compare a spot with its neighbors. Conversely, CellPhoneDB alone and SpaTalk consider LRIs between spots that may be far from each other. (Discussion)	
+37144485	Fig4E	mixed	source	In stLearn, an initial CellPhoneDB application is combined with a local posterior analysis to compare a spot with its neighbors. Conversely, CellPhoneDB alone and SpaTalk consider LRIs between spots that may be far from each other. (Discussion)	
+37144485	Fig4F	mixed	source	In stLearn, an initial CellPhoneDB application is combined with a local posterior analysis to compare a spot with its neighbors. Conversely, CellPhoneDB alone and SpaTalk consider LRIs between spots that may be far from each other. (Discussion)	
+37144485	Fig4G	mixed	source	In stLearn, an initial CellPhoneDB application is combined with a local posterior analysis to compare a spot with its neighbors. Conversely, CellPhoneDB alone and SpaTalk consider LRIs between spots that may be far from each other. (Discussion)	
+37144485	Fig4H	mixed	source	In stLearn, an initial CellPhoneDB application is combined with a local posterior analysis to compare a spot with its neighbors. Conversely, CellPhoneDB alone and SpaTalk consider LRIs between spots that may be far from each other. (Discussion)	
+37144485	Fig4I	mixed	source	In stLearn, an initial CellPhoneDB application is combined with a local posterior analysis to compare a spot with its neighbors. Conversely, CellPhoneDB alone and SpaTalk consider LRIs between spots that may be far from each other. (Discussion)	
+37144485	Fig4J	mixed	source	In stLearn, an initial CellPhoneDB application is combined with a local posterior analysis to compare a spot with its neighbors. Conversely, CellPhoneDB alone and SpaTalk consider LRIs between spots that may be far from each other. (Discussion)	
+37144485	Fig4K	mixed	source	In stLearn, an initial CellPhoneDB application is combined with a local posterior analysis to compare a spot with its neighbors. Conversely, CellPhoneDB alone and SpaTalk consider LRIs between spots that may be far from each other. (Discussion)	
+37144485	Fig4L	mixed	source	In stLearn, an initial CellPhoneDB application is combined with a local posterior analysis to compare a spot with its neighbors. Conversely, CellPhoneDB alone and SpaTalk consider LRIs between spots that may be far from each other. (Discussion)	
+37144485	Fig4M	mixed	source	In stLearn, an initial CellPhoneDB application is combined with a local posterior analysis to compare a spot with its neighbors. Conversely, CellPhoneDB alone and SpaTalk consider LRIs between spots that may be far from each other. (Discussion)	
+37627276	Fig3a	scRNA	ledger		
+37627276	Fig3b	scRNA	ledger		
+37627276	Fig3c	scRNA	ledger		
+37627276	Fig3d	scRNA	ledger		
+37627276	Fig4a	scRNA	ledger		
+37781617	Fig2b_FigS2a-b	spatial	ledger		
+37781617	Fig2d	spatial	ledger		
+37781617	Text_memory	spatial	ledger		
+37781617	SupFile2_Fig3b-analog	spatial	ledger		
+39252099	Fig3A-C_left	scRNA	ledger		
+39252099	Fig3A-C_right	scRNA	ledger		
+39252099	Fig3D-F	scRNA	ledger		
+39252099	Fig3G-H	scRNA	ledger		
+39252099	FigS14A-C_left	scRNA	ledger		
+39252099	FigS14A-F_pathways	scRNA	ledger		
+39252099	TableS10	scRNA	ledger		
+39252099	Text_STARmap_MERFISH	spatial	source	BZ5 tissue slices obtained from the medial prefrontal cortex of different mice using STARmap technology (Methods, datasets)	supp_not_checked
+39252099	Fig5A	scRNA	ledger		
+39252099	Fig5B_C-right_D	scRNA	ledger		
+39252099	Fig5C-left	scRNA	ledger		
+39252099	Fig5E	scRNA	ledger		
+39252099	FigS17A_C	scRNA	ledger		
+39252099	Fig7A	scRNA	ledger		
+39252099	Fig7B_C-right_D	scRNA	ledger		
+39252099	Fig7C-left	scRNA	ledger		
+39252099	Fig7E	scRNA	ledger		
+39252099	FigS17B_D	scRNA	ledger		
+39252099	FigS19	spatial	ledger		supp_not_checked
+39252099	FigS20A	spatial	ledger		supp_not_checked
+39252099	FigS20B-C	spatial	ledger		supp_not_checked
+40196598	Fig3c-e	bulk	ledger		supp_not_checked
+40196598	Fig4c	scRNA	ledger		supp_not_checked
+40196598	Fig5c	scRNA	ledger		supp_not_checked
+40196598	Fig5d	scRNA	ledger		supp_not_checked
+40585304	Fig3A_conditions-aware	scRNA	ledger		
+40585304	Fig3A_multi-sample	scRNA	ledger		
+40585304	Fig3B_conditions-aware	scRNA	ledger		
+40585304	Fig3B_multi-sample	scRNA	ledger		
+41175863	Fig4C	scRNA	ledger		
+41175863	Fig4D	scRNA	ledger		
+41175863	Fig4E_MS	scRNA	ledger		
+41175863	Fig4E_literature	scRNA	ledger		
+41175863	DataS2	scRNA	ledger		
+41501529	Fig2a	spatial	ledger		supp_not_checked
+41501529	Fig2b-c	spatial	ledger		supp_not_checked
+41501529	Fig2d-e	spatial	ledger		supp_not_checked
+41501529	FigS6	spatial	ledger		supp_not_checked
+41877186	Fig2a	simulated_scRNA	ledger		
+41877186	FigS2b-d	simulated_scRNA	ledger		
+41877186	Fig2b	simulated_scRNA	ledger		
+41877186	FigS3	scRNA	ledger		
+41877186	Fig4a	scRNA	ledger		
+41877186	Fig4b	scRNA	ledger		
+41877186	Fig4c	scRNA	ledger		
+41877186	FigS6	scRNA	ledger		
+41877186	FigS21	unclear	ledger		
+42146454	Fig2H	scRNA	ledger		
+42395397	Fig3b-c	spatial	ledger		
+42395397	Fig3e-f	spatial	ledger		
+42395397	Fig3g	simulated_spatial	ledger		
+42395397	Fig3d	spatial	ledger		
+42395397	Fig4a_c	spatial	ledger		
+42395397	Fig4l	spatial	ledger		supp_not_checked
+42395397	Fig5a_c	spatial	ledger		
+42395397	Fig5l	spatial	ledger		supp_not_checked
+42699773	Fig6E	scRNA	ledger		
+42699773	Fig6F_FigS13D	scRNA	ledger		
+42699773	Fig6G-I	scRNA	ledger		
+42699773	FigS13E	scRNA	ledger		
+42699773	Fig6D_FigS14A-D	scRNA	ledger		

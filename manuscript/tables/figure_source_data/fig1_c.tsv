@@ -1,7 +1,8 @@
-paper_class	n_papers
-Stated in no panel	23
-Shared lists only	22
-Native or partly shared only	8
-Both, in different panels	7
-"Native and shared,
-same comparison"	3
+paper_class	scRNA	spatial
+Stated in no panel	22	29
+Shared before running, all panels	14	7
+Shared before running; other panels not stated	5	3
+Shared, with restriction after running	1	4
+Native or partly shared only	12	4
+Both, in different panels	3	4
+Native and shared, same comparison	3	1

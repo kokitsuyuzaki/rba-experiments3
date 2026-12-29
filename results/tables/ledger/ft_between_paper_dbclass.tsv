@@ -1,79 +1,295 @@
-pmid	paper_db_class
-32196115	harmonized_and_native_panels
-34331449	harmonized_only
-35169794	harmonized_only
-35255944	harmonized_only
-35680885	harmonized_only
-35760817	harmonized_only
-35788263	harmonized_only
-35822343	native_or_partial_only
-35908020	harmonized_and_native_panels
-35967449	native_or_partial_only
-35983234	not_stated
-36253792	harmonized_only
-36545790	not_stated
-36712056	harmonized_only
-36787742	harmonized_only
-36854676	harmonized_only
-36869394	not_stated
-36968431	harmonized_and_native_panels
-37144485	harmonized_only
-37169965	harmonized_only
-37510272	harmonized_only
-37547470	native_or_partial_only
-37627276	native_or_partial_only
-37781617	native_or_partial_only
-37824741	not_stated
-37827697	native_and_harmonized_reported
-37936079	harmonized_only
-38014057	not_stated
-38113422	not_stated
-38367445	not_stated
-38706319	not_stated
-38940134	not_stated
-39155292	harmonized_only
-39223377	harmonized_only
-39227721	native_or_partial_only
-39252099	native_and_harmonized_reported
-39276328	not_stated
-39581873	not_stated
-39679382	not_stated
-39800874	not_stated
-39939849	harmonized_and_native_panels
-39975391	harmonized_only
-40149878	not_stated
-40196598	not_stated
-40247122	harmonized_and_native_panels
-40262896	not_stated
-40333631	harmonized_and_native_panels
-40481363	not_stated
-40510773	harmonized_and_native_panels
-40577399	native_or_partial_only
-40585304	harmonized_only
-40841363	not_stated
-41125721	not_stated
-41159728	not_stated
-41175863	native_or_partial_only
-41390348	harmonized_only
-41394607	harmonized_only
-41451540	not_stated
-41501529	not_stated
-41875947	not_stated
-41877186	harmonized_only
-41951436	harmonized_only
-41952215	native_and_harmonized_reported
-42039614	harmonized_only
-42146454	native_or_partial_only
-42185831	not_stated
-42271087	harmonized_only
-42395397	harmonized_only
-42444609	native_or_partial_only
-42607674	not_stated
-42656714	not_stated
-42699773	harmonized_only
-42804522	harmonized_only
-42818244	not_stated
-42835183	harmonized_only
-42995746	not_stated
-42995818	native_or_partial_only
-43134888	not_stated
+pmid	paper_db_class	stratum	input_layer
+32196115	native_and_shared_panels	main	scRNA
+33024107	shared_pre_stated	main	scRNA
+33597522	native_or_partial	main	scRNA
+33853780	native_or_partial	main	scRNA
+33974001	not_stated	main	scRNA
+34331449	shared_pre_all	main	scRNA
+34497635	not_stated	main	scRNA
+34858473	not_stated	main	scRNA
+35100387	shared_pre_all	main	scRNA
+35255944	shared_pre_all	main	scRNA
+35414020	not_stated	main	scRNA
+35482476	shared_pre_all	main	scRNA
+35652265	not_stated	main	scRNA
+35680885	shared_pre_all	main	scRNA
+35760817	shared_pre_stated	main	scRNA
+35788263	shared_pre_all	main	scRNA
+35822343	native_or_partial	main	scRNA
+35983234	not_stated	main	scRNA
+36230879	not_stated	main	scRNA
+36787742	shared_pre_stated	main	scRNA
+36854676	shared_pre_all	main	scRNA
+36968431	native_and_shared_panels	main	scRNA
+37026478	not_stated	main	scRNA
+37169965	shared_pre_stated	main	scRNA
+37547470	native_or_partial	main	scRNA
+37612508	shared_pre_all	main	scRNA
+37627276	native_or_partial	main	scRNA
+37740953	not_stated	main	scRNA
+37827697	side_by_side	main	scRNA
+37936079	shared_pre_all	main	scRNA
+38113422	not_stated	main	scRNA
+38370122	native_or_partial	main	scRNA
+39223377	shared_pre_all	main	scRNA
+39237300	native_or_partial	main	scRNA
+39252099	side_by_side	main	scRNA
+39276328	not_stated	main	scRNA
+39283594	not_stated	main	scRNA
+39581873	not_stated	main	scRNA
+39800874	not_stated	main	scRNA
+40149878	not_stated	main	scRNA
+40333631	native_and_shared_panels	main	scRNA
+40585304	shared_pre_all	main	scRNA
+40806243	not_stated	main	scRNA
+41125721	not_stated	main	scRNA
+41159728	not_stated	main	scRNA
+41175863	native_or_partial	main	scRNA
+41390348	shared_post_or_mixed	main	scRNA
+41451540	not_stated	main	scRNA
+41746282	side_by_side	main	scRNA
+41875947	not_stated	main	scRNA
+41877186	shared_pre_all	main	scRNA
+41951436	shared_pre_stated	main	scRNA
+42108258	native_or_partial	main	scRNA
+42149830	native_or_partial	main	scRNA
+42185831	not_stated	main	scRNA
+42444609	native_or_partial	main	scRNA
+42607674	not_stated	main	scRNA
+42699773	shared_pre_all	main	scRNA
+42835183	shared_pre_all	main	scRNA
+43200067	native_or_partial	main	scRNA
+33303016	not_stated	main	spatial
+34497635	shared_pre_all	main	spatial
+35102346	shared_pre_all	main	spatial
+35680885	shared_pre_all	main	spatial
+35908020	native_and_shared_panels	main	spatial
+35967449	native_or_partial	main	spatial
+36253792	shared_post_or_mixed	main	spatial
+36545790	not_stated	main	spatial
+36690742	not_stated	main	spatial
+36869394	not_stated	main	spatial
+37144485	shared_post_or_mixed	main	spatial
+37414760	shared_pre_stated	main	spatial
+37510272	shared_pre_all	main	spatial
+37740953	not_stated	main	spatial
+37824741	not_stated	main	spatial
+37827697	not_stated	main	spatial
+37848426	not_stated	main	spatial
+38007580	not_stated	main	spatial
+38113422	not_stated	main	spatial
+38370122	native_or_partial	main	spatial
+38678387	not_stated	main	spatial
+38706319	not_stated	main	spatial
+38940134	not_stated	main	spatial
+39040219	shared_pre_all	main	spatial
+39155292	shared_pre_stated	main	spatial
+39223377	shared_pre_all	main	spatial
+39252099	not_stated	main	spatial
+39452614	shared_pre_stated	main	spatial
+39581873	not_stated	main	spatial
+39639035	not_stated	main	spatial
+39679382	not_stated	main	spatial
+39800874	not_stated	main	spatial
+39939849	native_and_shared_panels	main	spatial
+40062614	shared_pre_all	main	spatial
+40149878	not_stated	main	spatial
+40158115	not_stated	main	spatial
+40170080	not_stated	main	spatial
+40247122	native_and_shared_panels	main	spatial
+40262896	not_stated	main	spatial
+40481363	not_stated	main	spatial
+40510773	native_and_shared_panels	main	spatial
+40577399	native_or_partial	main	spatial
+40841363	not_stated	main	spatial
+41125721	not_stated	main	spatial
+41159728	not_stated	main	spatial
+41501529	not_stated	main	spatial
+41952215	side_by_side	main	spatial
+42086556	not_stated	main	spatial
+42271087	shared_post_or_mixed	main	spatial
+42529556	native_or_partial	main	spatial
+42656714	not_stated	main	spatial
+42804522	shared_post_or_mixed	main	spatial
+35302849	native_or_partial	main	bulk
+35788263	shared_pre_all	main	bulk
+37144485	shared_pre_all	main	bulk
+39954673	native_or_partial	main	bulk
+41951436	not_stated	main	bulk
+36545790	not_stated	main	unclear
+39581873	not_stated	main	unclear
+41390348	not_stated	main	unclear
+41877186	shared_pre_all	main	unclear
+32196115	native_and_shared_panels	main	all_layers
+33024107	shared_pre_stated	main	all_layers
+33303016	not_stated	main	all_layers
+33597522	native_or_partial	main	all_layers
+33853780	native_or_partial	main	all_layers
+33974001	not_stated	main	all_layers
+34331449	shared_pre_all	main	all_layers
+34497635	shared_pre_stated	main	all_layers
+34858473	not_stated	main	all_layers
+35100387	shared_pre_all	main	all_layers
+35102346	shared_pre_all	main	all_layers
+35255944	shared_pre_all	main	all_layers
+35302849	native_or_partial	main	all_layers
+35414020	not_stated	main	all_layers
+35482476	shared_pre_all	main	all_layers
+35652265	not_stated	main	all_layers
+35680885	shared_pre_all	main	all_layers
+35760817	shared_pre_stated	main	all_layers
+35788263	shared_pre_all	main	all_layers
+35822343	native_or_partial	main	all_layers
+35908020	native_and_shared_panels	main	all_layers
+35967449	native_or_partial	main	all_layers
+35983234	not_stated	main	all_layers
+36230879	not_stated	main	all_layers
+36253792	shared_post_or_mixed	main	all_layers
+36545790	not_stated	main	all_layers
+36690742	not_stated	main	all_layers
+36787742	shared_pre_stated	main	all_layers
+36854676	shared_pre_all	main	all_layers
+36869394	not_stated	main	all_layers
+36968431	native_and_shared_panels	main	all_layers
+37026478	not_stated	main	all_layers
+37144485	shared_post_or_mixed	main	all_layers
+37169965	shared_pre_stated	main	all_layers
+37414760	shared_pre_stated	main	all_layers
+37510272	shared_pre_all	main	all_layers
+37547470	native_or_partial	main	all_layers
+37612508	shared_pre_all	main	all_layers
+37627276	native_or_partial	main	all_layers
+37740953	not_stated	main	all_layers
+37824741	not_stated	main	all_layers
+37827697	side_by_side	main	all_layers
+37848426	not_stated	main	all_layers
+37936079	shared_pre_all	main	all_layers
+38007580	not_stated	main	all_layers
+38113422	not_stated	main	all_layers
+38370122	native_or_partial	main	all_layers
+38678387	not_stated	main	all_layers
+38706319	not_stated	main	all_layers
+38940134	not_stated	main	all_layers
+39040219	shared_pre_all	main	all_layers
+39155292	shared_pre_stated	main	all_layers
+39223377	shared_pre_all	main	all_layers
+39237300	native_or_partial	main	all_layers
+39252099	side_by_side	main	all_layers
+39276328	not_stated	main	all_layers
+39283594	not_stated	main	all_layers
+39452614	shared_pre_stated	main	all_layers
+39581873	not_stated	main	all_layers
+39639035	not_stated	main	all_layers
+39679382	not_stated	main	all_layers
+39800874	not_stated	main	all_layers
+39939849	native_and_shared_panels	main	all_layers
+39954673	native_or_partial	main	all_layers
+40062614	shared_pre_all	main	all_layers
+40149878	not_stated	main	all_layers
+40158115	not_stated	main	all_layers
+40170080	not_stated	main	all_layers
+40247122	native_and_shared_panels	main	all_layers
+40262896	not_stated	main	all_layers
+40333631	native_and_shared_panels	main	all_layers
+40481363	not_stated	main	all_layers
+40510773	native_and_shared_panels	main	all_layers
+40577399	native_or_partial	main	all_layers
+40585304	shared_pre_all	main	all_layers
+40806243	not_stated	main	all_layers
+40841363	not_stated	main	all_layers
+41125721	not_stated	main	all_layers
+41159728	not_stated	main	all_layers
+41175863	native_or_partial	main	all_layers
+41390348	shared_post_or_mixed	main	all_layers
+41451540	not_stated	main	all_layers
+41501529	not_stated	main	all_layers
+41746282	side_by_side	main	all_layers
+41875947	not_stated	main	all_layers
+41877186	shared_pre_all	main	all_layers
+41951436	shared_pre_stated	main	all_layers
+41952215	side_by_side	main	all_layers
+42086556	not_stated	main	all_layers
+42108258	native_or_partial	main	all_layers
+42149830	native_or_partial	main	all_layers
+42185831	not_stated	main	all_layers
+42271087	shared_post_or_mixed	main	all_layers
+42444609	native_or_partial	main	all_layers
+42529556	native_or_partial	main	all_layers
+42607674	not_stated	main	all_layers
+42656714	not_stated	main	all_layers
+42699773	shared_pre_all	main	all_layers
+42804522	shared_post_or_mixed	main	all_layers
+42835183	shared_pre_all	main	all_layers
+43200067	native_or_partial	main	all_layers
+38858414	not_stated	published_unverified	scRNA
+39227721	native_or_partial	published_unverified	spatial
+38858414	not_stated	published_unverified	all_layers
+39227721	native_or_partial	published_unverified	all_layers
+35169794	shared_pre_stated	preprint_or_other	scRNA
+36712056	shared_pre_all	preprint_or_other	scRNA
+37034624	not_stated	preprint_or_other	scRNA
+38014338	not_stated	preprint_or_other	scRNA
+39975141	not_stated	preprint_or_other	scRNA
+39975391	shared_post_or_mixed	preprint_or_other	scRNA
+40196598	not_stated	preprint_or_other	scRNA
+42146454	native_or_partial	preprint_or_other	scRNA
+42926374	not_stated	preprint_or_other	scRNA
+42995818	native_or_partial	preprint_or_other	scRNA
+37781617	native_or_partial	preprint_or_other	spatial
+38014057	not_stated	preprint_or_other	spatial
+40667350	native_or_partial	preprint_or_other	spatial
+40832247	not_stated	preprint_or_other	spatial
+41256640	native_or_partial	preprint_or_other	spatial
+41394607	shared_pre_all	preprint_or_other	spatial
+42039614	shared_pre_all	preprint_or_other	spatial
+42094555	shared_pre_all	preprint_or_other	spatial
+42244777	not_stated	preprint_or_other	spatial
+42395397	shared_pre_stated	preprint_or_other	spatial
+42465270	shared_pre_stated	preprint_or_other	spatial
+42779625	shared_pre_all	preprint_or_other	spatial
+42818244	not_stated	preprint_or_other	spatial
+42995746	not_stated	preprint_or_other	spatial
+43134888	not_stated	preprint_or_other	spatial
+PMC12699777	not_stated	preprint_or_other	spatial
+PPR1213585	shared_pre_all	preprint_or_other	spatial
+PPR1213966	not_stated	preprint_or_other	spatial
+PPR1228043	not_stated	preprint_or_other	spatial
+PPR1271585	not_stated	preprint_or_other	spatial
+PPR536509	not_stated	preprint_or_other	spatial
+PPR811273	shared_pre_stated	preprint_or_other	spatial
+40196598	not_stated	preprint_or_other	bulk
+35169794	shared_pre_stated	preprint_or_other	all_layers
+36712056	shared_pre_all	preprint_or_other	all_layers
+37034624	not_stated	preprint_or_other	all_layers
+37781617	native_or_partial	preprint_or_other	all_layers
+38014057	not_stated	preprint_or_other	all_layers
+38014338	not_stated	preprint_or_other	all_layers
+39975141	not_stated	preprint_or_other	all_layers
+39975391	shared_post_or_mixed	preprint_or_other	all_layers
+40196598	not_stated	preprint_or_other	all_layers
+40667350	native_or_partial	preprint_or_other	all_layers
+40832247	not_stated	preprint_or_other	all_layers
+41256640	native_or_partial	preprint_or_other	all_layers
+41394607	shared_pre_all	preprint_or_other	all_layers
+42039614	shared_pre_all	preprint_or_other	all_layers
+42094555	shared_pre_all	preprint_or_other	all_layers
+42146454	native_or_partial	preprint_or_other	all_layers
+42244777	not_stated	preprint_or_other	all_layers
+42395397	shared_pre_stated	preprint_or_other	all_layers
+42465270	shared_pre_stated	preprint_or_other	all_layers
+42779625	shared_pre_all	preprint_or_other	all_layers
+42818244	not_stated	preprint_or_other	all_layers
+42926374	not_stated	preprint_or_other	all_layers
+42995746	not_stated	preprint_or_other	all_layers
+42995818	native_or_partial	preprint_or_other	all_layers
+43134888	not_stated	preprint_or_other	all_layers
+PMC12699777	not_stated	preprint_or_other	all_layers
+PPR1213585	shared_pre_all	preprint_or_other	all_layers
+PPR1213966	not_stated	preprint_or_other	all_layers
+PPR1228043	not_stated	preprint_or_other	all_layers
+PPR1271585	not_stated	preprint_or_other	all_layers
+PPR536509	not_stated	preprint_or_other	all_layers
+PPR811273	shared_pre_stated	preprint_or_other	all_layers
+38367445	not_stated	abstract_only	scRNA
+38367445	not_stated	abstract_only	unclear
+38367445	not_stated	abstract_only	all_layers

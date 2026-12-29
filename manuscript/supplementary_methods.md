@@ -36,9 +36,35 @@ values remain in the results table as a record and are not interpreted.
 
 PubMed and Europe PMC searches of titles and abstracts gave 6,580 hits and 3,806 unique records. A
 rule-based prioritisation selected 1,471 for title and abstract screening; the remaining 2,335 were not read.
-Full texts were sought for 105 papers comparing methods; 92 were read in full and 13 only as abstracts. Of the 78
-eligible papers (401 comparison panels), 63 were peer reviewed and read in full (342 panels; main analysis), 14 were
-preprints (57 panels) and one was available only as an abstract (2 panels). For papers proposing components, 341
+Full texts were sought for 105 papers comparing methods; 92 were read in full and 13 only as abstracts; 78 were
+eligible, 20 uncertain and 7 excluded.
+
+**Cross-check of the comparison population (post hoc).** The search for comparison papers relied on titles and
+abstracts. After the first analysis, every component paper with a claim recorded as supported by comparison
+with other methods and absent from the comparison population was checked in full text against the same
+eligibility definition (99 papers): 58 were eligible, 3 uncertain and 38 excluded, mostly because the
+comparators were not ligand–receptor-based interaction methods. Their 132 panels were coded in the same way.
+The comparison population therefore has 136 eligible papers and 533 panels. Strata: 101 papers (426 panels)
+were peer reviewed with the published version read in full (main analysis); 32 were preprints or other
+publication types (98 panels); 2 peer-reviewed papers were coded only from a preprint (7 panels); 1 was
+available only as an abstract (2 panels). The input of the compared methods was coded for every panel. In the
+main analysis the single-cell layer has 229 panels in 60 papers, the spatial layer 187 panels in 52 papers,
+5 panels use bulk input and 5 are unclear; 13 papers have panels in both main layers. For each panel coded
+as not stated we record whether the supplement had been checked (single-cell layer: not checked for 41 of
+60 such panels; spatial layer: 65 of 97). Paper classes separate a list shared before running in every panel
+(14 and 7 papers in the two layers), shared before running in the stated panels with other panels not
+stated (5 and 3), and sharing that includes a restriction after running (1 and 4).
+
+**Versions read (post hoc).** The publication type of a study and the version read are recorded separately.
+Seven component papers and three comparison papers (HoloNet, Spacia, interFLOW) tied to a peer-reviewed
+publication had been read as preprints. The published versions of three (interFLOW, CiteFuse, HoloNet) were obtained and all codes were
+checked: 13 of 14 component claims and the 4 comparison panels of HoloNet were confirmed; one direct test reported in a
+preprint was absent from the published main text and was recoded as undeterminable, because the published
+supplement could not be read. For spacia, DeepCOLOR and the two CellPhoneDB protocols the published version
+could not be obtained; they are reported as a separate stratum (4 component papers with 23 judgeable claims,
+none direct). The comparison panels of Spacia and of interFLOW were coded from preprints and not checked against
+a published version, so these 2 comparison papers form the same stratum. Six component papers were read as PubMed Central author manuscripts, which
+carry the accepted text, and stay in the main analysis. For papers proposing components, 341
 coding rows covered 336 papers, because four papers (SoptSC, CiteFuse, SpiderNet and CAGNet) had been coded in two
 batches and one (MultiSP) had a second, claim-free row under its seed identifier, which was dropped. The bioRxiv
 versions of two methods (dominoSignal, SpaceBF) had been coded as peer reviewed and were corrected to preprints from
@@ -48,9 +74,10 @@ made with the more complete source was kept (SpiderNet: main text with supplemen
 CAGNet had been coded once as eligible and once as uncertain; its full text defines an interaction as a link
 between neighbouring spots in a spatial graph, with no ligand–receptor or communication signal, which the plan
 assigns to the proximity and structure layer, so it was kept as uncertain. An earlier tally had counted its 11
-claims both as eligible and as uncertain. Of the 276 eligible papers, 199 were peer reviewed and read in full
-(1,008 claims; main analysis), 57 were preprints or other publication types (311 claims) and 20 were available only
-as abstracts or not at all (59 claims, all undeterminable). Counts by stratum are in Additional file 2.
+claims both as eligible and as uncertain. Of the 276 eligible papers, 195 were peer reviewed with the published version read in full
+(983 claims; main analysis), 4 were peer reviewed but read only as preprints (25 claims), 57 were preprints or other
+publication types (311 claims; 16 of them have a peer-reviewed record of the same method, kept as a separate
+record) and 20 were available only as abstracts or not at all (59 claims, all undeterminable). Counts by stratum are in Additional file 2.
 
 Screening, full-text coding and the collation of nine comparison panels were carried out by AI agents
 instructed to quote the source for every code and never to infer a setting from package defaults. The author
@@ -69,10 +96,22 @@ else fixed); factorial (the component crossed with the list or the data); confou
 methods only, a case study, or an ablation that also changed something else); no comparison found;
 undeterminable (mostly no full text); not applicable (the claim does not concern a component that can be
 switched off). The coding is exclusive: a claim tested both directly and in a factorial design is coded as
-direct, with a secondary flag. In the main analysis no claim was coded as factorial; ten direct claims in five
-papers carried the flag and were checked against the papers. One (STACCato, batch covariate) was tested under
-three simulated study designs, so the data were varied; nine crossed the component with other components or
-settings (CELLetter, SpaceBF, scComm, FlowSig); none varied the list. The direct rate is
+direct, with a secondary flag. In the main analysis no claim was coded as factorial.
+
+**Recheck of the direct tests (post hoc).** All 239 direct codes of the main analysis were screened from their
+recorded descriptions for two problems, and the 33 candidates, together with four claims named by a reader,
+were reread in the original papers. (i) Parameter sensitivity instead of removal: 14 claims compared only values of a parameter (for example a neighbourhood radius, a cutoff, the number of permutations or of attention
+heads) and 2 only repeated runs with different random seeds; they were recoded as confounded (14) or as no
+comparison (2). With the claim made undeterminable by the version check, 17 direct codes changed. Sweeps in which one level is the component-off condition stayed direct. Seven candidates could not be verified in the cached sources and were left unchanged, and candidates in which
+the ligand–receptor list itself was the manipulated factor stayed direct. (ii) Crossing: the secondary flag was checked for the ten
+flagged claims and assigned to five more (stMLnet, COMMOT, SVCA and two claims of CELLetter reported in the same
+table as its flagged claims). The 15 flagged claims in eight papers are classified by what the component was
+crossed with: other components or settings (7: scComm, SpaceBF, FlowSig), deliberately varied simulated data (4:
+STACCato, stMLnet, COMMOT, SVCA) and labelled sets of ligand–receptor pairs (4: CELLetter, a predictor of
+ligand–receptor pairs whose four sets are its training and test data). No claim crossed a component with the
+list given to an interaction-inference method. Because the screen used the recorded descriptions, further
+unflagged crossings with data cannot be excluded. With the codes as first assigned, the direct rate of the same
+papers was 26.4% (239 of 907); after the recheck it is 24.5% (222 of 906). The direct rate is
 (direct + factorial)/(direct + factorial + confounded + none). Its bounds
 add the undeterminable claims to the denominator only (lower) or to both numerator and denominator (upper).
 Two refinements count direct tests whose outcome measures the claimed benefit, and direct tests whose evidence
@@ -112,13 +151,23 @@ one dataset.
 
 **Two methods and two lists on the intestinal sample.** CellChat v1.0.0 (trimean) and SingleCellSignalR were
 run on the single-cell data of sample A3 with CellChatDB v1.0.0 (CellChat only), the single-protein subset of
-CellChatDB (1,010 pairs; both methods, because SingleCellSignalR cannot represent complexes), SingleCellSignalR's
-list (3,251 pairs; both methods) and the shared list h of 569 single-protein pairs present in both lists (both
+CellChatDB (1,010 pairs; both methods, because SingleCellSignalR cannot represent complexes), SingleCellSignalR's list (3,251 rows, 3,239 unique pairs; both methods) and the shared list h of 569 single-protein pairs present in both lists (both
 methods, given before running). The decomposition into method and list parts uses the single-protein subset
 as list a for both methods; with CellChat on its full list the four runs do not share inputs, and only the
-native difference is reported. Evaluation panels: the 999 pairs of the original study with the authors'
-released distance ratios, and its 153 pairs in h; the 2,099 pairs from either list measurable in the spatial
-data with distance ratios recomputed with the authors' Sinkhorn functions (seed 1), and its 211 pairs in h.
+native difference is reported. For every list given to both methods, the normalized pair keys actually passed to
+the two methods were identical (1,010, 3,239 and 569 keys; Additional file 2). The native difference with CellChat on
+its full list (1,938 keys) is reported as a starting point only. With CellChat on the single-protein subset the
+identity N_gap = M_gap + D_gap holds (0.358 = 0.019 + 0.339 on the full panel); CellChat's score on the full list
+minus that on the subset was −0.160, which mixes all differences between the two lists. No equivalence margin was
+fixed in advance for the distance enrichment score, so no such judgement is made.
+
+Evaluation panels. (i) Original panel: the 999 pairs with distance ratios released by the authors. (ii) Full panel:
+candidates were the CellChat table distributed with the original study (1,103 pair names) extended with
+SingleCellSignalR's pairs (3,994 names in all); 2,099 had all genes detected in at least five spots and a
+computable distance ratio (authors' Sinkhorn functions, seed 1). This candidate table is not identical to the
+union of the lists given to the methods: 1,903 of the 2,099 names occur in that union, and pair names of the
+distributed table and of CellChatDB v1.0.0 were not reconciled beyond exact matching. (iii, iv) Each panel
+restricted after running to the pairs whose key is in h: 153 and 211 pairs.
 Restricting a panel to h after running differs from running with h: CellChat limits the expression data to the
 genes in its list and smooths them over a protein-interaction network among those genes before scoring, so its
 score for a pair depends on the rest of the list, whereas SingleCellSignalR scores each pair on its own.
@@ -187,8 +236,8 @@ within each setting (sensitivity analysis):
 
 Halpern's score averaged 0.808, 0.311 and 0.207 in the one-to-one settings with one, three and five true patterns,
 and scTensor 0.415, 0.473 and 0.437. Weighting settings equally gives the single-pattern settings one third of the
-weight, against 5 of 45 patterns when patterns are weighted equally, which explains why the one-to-one difference
-disappears in the sensitivity analysis. Each setting is one simulation, so the 45 patterns are not independent
+weight, against 5 of 45 patterns when patterns are weighted equally, which explains why the one-to-one means are the same to two decimals in the sensitivity analysis (unrounded:
+scTensor 0.4417, Halpern's score 0.4423). Each setting is one simulation, so the 45 patterns are not independent
 replicates and no interval is given. Comparator MCC values are not available because their binary calls require
 the permutation tests that were not run.
 

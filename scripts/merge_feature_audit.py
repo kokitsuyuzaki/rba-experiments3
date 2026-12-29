@@ -41,16 +41,48 @@ assert set(zip(Cd.key, Cd.batch, Cd.claim_id)) == listed, "every claim of a dupl
 drop_c = set(zip(rc[rc.action == "drop"].key, rc[rc.action == "drop"].batch, rc[rc.action == "drop"].claim_id))
 Cr = C[[(k, b, i) not in drop_c for k, b, i in zip(C.key, C.batch, C.claim_id)]].copy()
 
-# --- access and strata
+# --- post hoc rechecks against the primary sources (A012): evidence codes and the version that was read
+K = f"{R}/ledger/recheck"
+d1 = pd.read_csv(f"{K}/d1_recheck.tsv", sep="\t", dtype=str); ver = pd.read_csv(f"{K}/version_check.tsv", sep="\t", dtype=str)
+ver = ver[ver.population == "feature"]
+Cr["evidence_code_as_coded"] = Cr.evidence_code; Cr["d2_flag_as_coded"] = Cr.d2_flag; Cr["crossed_with"] = ""; Cr["recheck_note"] = ""
+assert not d1.claim_id.duplicated().any() and set(d1.claim_id) <= set(Cr.claim_id)
+CROSS = {"41451540": "lr_pair_dataset"}   # CELLetter predicts LR pairs; its four labelled LR-pair sets are training and test data
+for r in d1.itertuples():
+    m = Cr.claim_id == r.claim_id; assert m.sum() == 1 and Cr.loc[m, "evidence_code"].item() == r.code_before
+    if r.verified_in_source != "yes":
+        if r.code_after != r.code_before or r.d2_flag_after != r.d2_flag_before: Cr.loc[m, "recheck_note"] = "change proposed but not verified in the source; code kept"
+        continue
+    if r.code_after != r.code_before:
+        Cr.loc[m, "evidence_code"] = r.code_after; Cr.loc[m, "d2_flag"] = np.nan
+        Cr.loc[m, "p_subtype"] = "parameter_sensitivity" if r.code_after == "P" else np.nan
+        Cr.loc[m, "recheck_note"] = "recoded after rereading: parameter sensitivity or replicate runs, not removal of the component"
+    elif r.d2_flag_after == "yes":
+        Cr.loc[m, "d2_flag"] = "yes"; Cr.loc[m, "crossed_with"] = CROSS.get(r.key, r.crossed_with)
+v_ok = set(ver[ver.status == "confirmed"].key); v_un = set(ver[ver.status == "unverified_published"].key)
+for r in ver[ver.status == "not_in_published"].itertuples():   # found in the preprint only; supplement of the published version not read
+    m = Cr.claim_id == r.item_id; assert m.sum() == 1
+    Cr.loc[m, "evidence_code"] = "U"; Cr.loc[m, "u_reason"] = "inaccessible"; Cr.loc[m, "d2_flag"] = np.nan
+    Cr.loc[m, "recheck_note"] = "comparison reported in the preprint is absent from the published main text; published supplement not read"
+
+# --- access, version read and strata
 src = Pr.fulltext_source.fillna("").str.lower()
 Pr["access"] = np.where(src.str.contains("abstract") | src.str.startswith("none"), "abstract_only", "full_text")
+Pr["version_read"] = np.select([Pr.access == "abstract_only", src.str.contains("preprint|biorxiv|arxiv|research square|medrxiv"), src.str.contains("author manuscript")],
+                               ["abstract_or_none", "preprint", "author_manuscript"], default="published")
+Pr["published_checked_posthoc"] = Pr.key.isin(v_ok)
+assert v_un <= set(Pr[(Pr.version_read == "preprint")].key)
 def stratum(r):
     if r.eligible_feature == "uncertain": return "uncertain"
     if r.eligible_feature != "yes": return "excluded"
     if r.layer != "peer_reviewed": return "preprint_or_other"
-    return "main" if r.access == "full_text" else "abstract_only"
+    if r.access != "full_text": return "abstract_only"
+    if r.version_read == "preprint" and not r.published_checked_posthoc: return "published_unverified"
+    return "main"
 Pr["stratum"] = Pr.apply(stratum, axis=1)
-Cr = Cr.merge(Pr[["key", "stratum", "layer", "access"]], on="key", how="left")
+_pub = set(Pr[Pr.layer == "peer_reviewed"].method_name.fillna("").str.lower()) - {""}
+Pr["same_method_has_peer_reviewed_record"] = (Pr.layer != "peer_reviewed") & Pr.method_name.fillna("").str.lower().isin(_pub)   # versions kept as separate records, never summed across strata
+Cr = Cr.merge(Pr[["key", "stratum", "layer", "access", "version_read"]], on="key", how="left")
 Pr.to_csv(f"{R}/ledger/ft_feature_papers_resolved.tsv", sep="\t", index=False)
 Cr.to_csv(f"{R}/ledger/ft_feature_claims_resolved.tsv", sep="\t", index=False)
 
@@ -68,8 +100,11 @@ def rates(df, label):
 main = Cr[Cr.stratum == "main"]
 rows = [rates(main, "claims: main (eligible, peer-reviewed, full text)"),
         rates(Cr[Cr.stratum == "preprint_or_other"], "claims: eligible preprints and other layers (separate)"),
+        rates(Cr[Cr.stratum == "published_unverified"], "claims: peer-reviewed, only a preprint read, published version not obtained (separate)"),
+        rates(Cr[Cr.stratum.isin(["main", "published_unverified"])], "claims: main plus published-unverified (sensitivity)"),
+        rates(main.assign(evidence_code=main.evidence_code_as_coded), "claims: main, evidence codes as first coded (before the recheck)"),
         rates(Cr[Cr.stratum == "abstract_only"], "claims: eligible peer-reviewed, abstract only (separate)"),
-        rates(Cr[Cr.stratum.isin(["main", "preprint_or_other", "abstract_only"])], "claims: all eligible (sensitivity)"),
+        rates(Cr[Cr.stratum.isin(["main", "published_unverified", "preprint_or_other", "abstract_only"])], "claims: all eligible (sensitivity)"),
         rates(Cr[Cr.stratum == "uncertain"], "claims: uncertain-eligibility papers (separate)")]
 for code, g in main.groupby("code"): rows.append(rates(g, f"code {code}"))
 pd.DataFrame(rows).to_csv(f"{R}/ablation_rates.tsv", sep="\t", index=False)
@@ -79,8 +114,13 @@ for k, g in main[main.evidence_code.isin(["D1", "D2", "P", "N"])].groupby("key")
     d = g.evidence_code.isin(["D1", "D2"]); pl.append(dict(key=k, n=len(g), any_direct=bool(d.any()), all_direct=bool(d.all())))
 pl = pd.DataFrame(pl); pl.to_csv(f"{R}/ablation_paper_level.tsv", sep="\t", index=False)
 # claims with a secondary factorial flag (exclusive coding keeps D1 first; plan §4)
-d2 = Cr[Cr.d2_flag.str.lower() == "yes"][["key", "method_name", "claim_id", "evidence_code", "stratum", "component", "comparison_description", "panels"]]
+d2 = Cr[Cr.d2_flag.str.lower() == "yes"][["key", "method_name", "claim_id", "evidence_code", "stratum", "crossed_with", "d2_flag_as_coded", "component", "comparison_description", "panels"]]
+d2 = d2.merge(d1[["claim_id", "decision_reason", "quote"]], on="claim_id", how="left")
+assert (d2.crossed_with != "").all(), d2[d2.crossed_with == ""].claim_id.tolist()
 d2.to_csv(f"{R}/ablation_d2_flag.tsv", sep="\t", index=False)
+rc_ = Cr[(Cr.evidence_code != Cr.evidence_code_as_coded) | (Cr.recheck_note != "")][["key", "method_name", "claim_id", "stratum", "evidence_code_as_coded", "evidence_code", "recheck_note", "component", "comparison_description"]]
+rc_.to_csv(f"{R}/ablation_recheck_changes.tsv", sep="\t", index=False)
+print("d2 flags (main):", d2[d2.stratum == "main"].crossed_with.value_counts().to_dict(), "papers", d2[d2.stratum == "main"].key.nunique(), "| recoded claims:", int((Cr.evidence_code != Cr.evidence_code_as_coded).sum()))
 print(pd.DataFrame(rows).round(3).to_string(index=False))
 print("papers by stratum:", Pr.stratum.value_counts().to_dict(), "| raw rows:", len(P), "resolved:", len(Pr))
 print("paper-level (main) any direct:", pl.any_direct.mean().round(3), "all direct:", pl.all_direct.mean().round(4), "n=", len(pl))

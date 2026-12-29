@@ -12,13 +12,17 @@ Okabe-Ito colour-blind-safe palette, supplemented by hatching and distinct marke
 
 Figure 1 | How published comparisons of cell–cell interaction methods handle the ligand–receptor list.
 (a) Selection of papers that compare at least two ligand–receptor-based methods on the same task: search
-records, records screened by title and abstract, papers whose full text was sought and read, eligible papers,
-and the eligible papers that were peer reviewed and read in full (main analysis; log scale). (b) Handling of the
-list in each of the 342 comparison panels of the 63 papers in the main analysis, coded from a verbatim quote;
-"not stated" means that neither the text, the legend, the Methods nor the supplement says which list each
-method used. (c) Papers classified by the most informative handling reported in any of their panels;
-orange marks the papers that show native and shared results for the same comparison. The 14 eligible
-preprints and one abstract-only record are tabulated separately in Additional file 2.
+records, records screened by title and abstract, papers whose full text was checked (those found by screening,
+and component papers recorded as compared with other methods, checked afterwards), eligible papers, and the
+eligible papers that were peer reviewed and whose published version was read in full (main analysis; log
+scale). (b) Handling of the list in the comparison panels of the main analysis, coded from a verbatim quote,
+separately for comparisons of methods that take single-cell expression as input (229 panels, 60 papers) and
+of methods that take spatial data as input (187 panels, 52 papers); a paper is counted in each layer in which
+it has a panel. "Not stated" means not stated in the material that could be checked; for 106 of these 157
+panels the supplement was not checked. (c) Papers classified from their panels within each layer. A list
+shared before running is separated from sharing that includes a restriction after running. Five bulk-input and
+five unclear panels, preprints, two papers coded only from preprints and one abstract-only record are tabulated in
+Additional file 2.
 
 ---
 
@@ -27,15 +31,18 @@ preprints and one abstract-only record are tabulated separately in Additional fi
 Figure 2 | Reruns and recomputation of published comparisons. (a) Values recomputed from released data
 against the published values: distance enrichment scores of 16 tools in the spatial benchmark of Liu et
 al. (circles) and literature-support rates of five tools in the CellCall benchmark (squares); the dashed
-line is identity. (b) Difference in distance enrichment score between CellChat and SingleCellSignalR on
+line is identity and the axes cover all 21 points. (b) Difference in distance enrichment score between CellChat and SingleCellSignalR on
 one intestinal sample, with each method's own list (solid) and with a shared list of 569 single-protein
 pairs present in both lists and given to both methods before running (hatched), on four evaluation panels:
 the 999 pairs of the original study (with the authors' released distance ratios) and its 153 pairs in the shared
-list, and the 2,099 pairs from either list that are measurable in the spatial data (distance ratios recomputed
+list, and 2,099 pairs of that table extended with SingleCellSignalR's pairs (distance ratios recomputed
 with the authors' functions, one seed) and its 211 pairs in the shared list. Restricting a panel to the shared
 pairs after running is not equivalent to running with the shared list. One sample; point estimates. (c) Ligand–receptor pairs behind the published absence of overlap between
 SingleCellSignalR and scTensor on an example dataset of 242 genes: pairs from each tool's list that
-could be measured in the dataset, pairs selected in our rerun, and pairs in the published table.
+could be measured in the dataset, pairs selected in our rerun, and pairs in the published table. For scTensor the
+rerun bar is the median over 20 random seeds and the line the range (12–19 pairs); all 14 published pairs were
+selected in 3 of the 20 runs. The probability 0.22 comes from a simulation in which the published numbers of pairs
+(2 and 14) were drawn at random from the measurable pairs.
 
 ---
 
@@ -60,9 +67,11 @@ the share of judgeable claims tested by switching the component off with everyth
 supported only by a confounded comparison (comparison with other methods, a case study, or an ablation that
 also changed something else; hatched orange), or with no comparison found (grey). The number of judgeable
 claims per kind is shown on the right. A claim tested both directly and in a factorial design is counted
-once, as direct (ten claims in five papers; none crossed the component with the list, one with simulated data).
-(b) Shares over the 930 judgeable claims from the 199 eligible papers that were peer reviewed and read in full.
-The black bar on the first row shows the bounds obtained by counting the 6 undeterminable claims as all direct
+once, as direct (15 claims in eight papers: 7 crossed with other components, 4 with varied simulated data, 4 with
+labelled sets of ligand–receptor pairs used as training and test data; none with the list given to an inference
+method). (b) Shares over the 906 judgeable claims from the 195 eligible papers that were peer reviewed and whose
+published version was read in full.
+The black bar on the first row shows the bounds obtained by counting the 7 undeterminable claims as all direct
 or all not direct. Preprints, abstract-only records and papers of uncertain eligibility are tabulated
 separately in Additional file 2.
 
@@ -73,7 +82,9 @@ separately in Additional file 2.
 Figure 5 | The gain from a component depends on the list and on the evaluated pairs. (a) Gain in
 distance enrichment score from CellChat's trimean instead of the mean, measured with each method's own
 list (x axis) and with the shared list (y axis) on the same evaluation panels of one intestinal sample;
-points below the diagonal gain less with the shared list. Axis ranges cover all points. (b) Gain in AUROC from the transcription-factor
+points below the diagonal gain less with the shared list. Labels give the panel and its number of pairs; the two
+panels restricted after running to shared pairs are the 153 pairs of the original panel and the 211 pairs of the
+full panel. Axis ranges cover all points. (b) Gain in AUROC from the transcription-factor
 term in the testis reimplementation, by whether the evaluated pairs were added to the lists and by the
 evaluation set; dot, median over 13 lists; bar, range. With the evaluation set of the released code, the term
 also changes which pairs are scored, so these gains are not on the same pairs. When the evaluated pairs are

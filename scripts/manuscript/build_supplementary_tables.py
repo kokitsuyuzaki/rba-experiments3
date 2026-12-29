@@ -11,13 +11,13 @@ from openpyxl.utils import get_column_letter
 R = Path(__file__).resolve().parents[2]; T = R / "results/tables"; M = R / "manuscript/tables"; M.mkdir(parents=True, exist_ok=True)
 TABLES = [
     ("S1", "main_audit_table.tsv", "Lead cases: claim, comparison, handling of the list, dependence of evidence, provenance, finding"),
-    ("S2", "ledger/ft_between_papers.tsv", "Papers comparing methods: eligibility and handling of the list"),
-    ("S3", "ledger/ft_between_panels.tsv", "Comparison panels: handling of the list with verbatim quote, denominator, evaluation evidence"),
+    ("S2", "ledger/ft_between_papers_resolved.tsv", "Papers comparing methods: eligibility, origin (search and screening, or cross-check from the component papers), publication type, version read, stratum"),
+    ("S3", "ledger/ft_between_panels_resolved.tsv", "Comparison panels of eligible papers: handling of the list with verbatim quote, inference input, whether the supplement was checked for panels not stated, stratum"),
     ("S4", "collation_panels.tsv", "Collated comparison panels of nine papers"),
     ("S5", "leakage_ledger.tsv", "Dependence of evaluation evidence on the inputs, per evaluation"),
     ("S6", "ledger/ft_feature_papers_resolved.tsv", "Papers proposing components: eligibility, access and analysis stratum (duplicates resolved; see S24)"),
     ("S7", "ledger/ft_feature_claims_resolved.tsv", "Component claims: evidence code, kind of component, quotes, stratum (duplicates resolved; see S24)"),
-    ("S8", "ablation_rates.tsv", "Rates of direct tests with bounds: main analysis (peer-reviewed, full text), preprints, abstract-only, all eligible, uncertain; by kind of component (main)"),
+    ("S8", "ablation_rates.tsv", "Rates of direct tests with bounds: main analysis (peer-reviewed, published version read in full), other strata, sensitivity analyses, codes before the recheck; by kind of component (main)"),
     ("S9", "r185_tableS2_rows.tsv", "SingleCellSignalR Table S2: rows collated against list versions"),
     ("S10", "cellcall_tableS3_reagg.tsv", "CellCall Table S3 recomputed"),
     ("S11", "liu2022_A3_des_reagg.tsv", "Liu et al. distance enrichment scores recomputed"),
@@ -32,10 +32,15 @@ TABLES = [
     ("S20", "cx1_concordance_S1.tsv", "Cytokine experiment, sensitivity analysis with at least 50 cells (post hoc)"),
     ("S21", "cx1_concordance_S2.tsv", "Cytokine experiment, generic response removed (post hoc)"),
     ("S22", "sx1_sctensor_eval.tsv", "scTensor simulation rerun, reimplemented evaluation (unrounded AUCPR); only scheme a_original is interpreted"),
-    ("S23", "between_counts.tsv", "Papers comparing methods: panel and paper counts by stratum (main = peer-reviewed, full text)"),
+    ("S23", "between_counts.tsv", "Papers comparing methods: panel and paper counts by stratum, inference-input layer and origin"),
     ("S24", "ledger/ft_feature_resolution.tsv", "Papers proposing components coded in two batches: claim-by-claim resolution"),
-    ("S25", "ablation_d2_flag.tsv", "Direct claims also tested in a factorial design (secondary flag), checked against the papers"),
+    ("S25", "ablation_d2_flag.tsv", "Direct claims also tested in a factorial design (secondary flag): what the component was crossed with, with quotes"),
     ("S26", "sx1_origeval_aucpr.tsv", "scTensor simulation rerun evaluated with the original evaluation code: AUCPR per true pattern (rounded to 2 decimals), the unit of the original Fig. 3a"),
+    ("S27", "ablation_recheck_changes.tsv", "Component claims recoded, or left unchanged for lack of verification, after rereading the direct tests (post hoc)"),
+    ("S28", "ledger/recheck/d1_recheck.tsv", "Recheck of direct tests against the original papers: decisions and quotes (post hoc)"),
+    ("S29", "ledger/recheck/version_check.tsv", "Published versions checked for records first read as preprints; records read as author manuscripts or abstracts (post hoc)"),
+    ("S30", "pilot_input_keys.tsv", "Intestinal sample: ligand-receptor keys actually given to the two methods, per list"),
+    ("S31", "pilot_panel_definitions.tsv", "Intestinal sample: sizes of the lists and definitions of the evaluation panels"),
 ]
 rows = []
 for tid, f, desc in TABLES:

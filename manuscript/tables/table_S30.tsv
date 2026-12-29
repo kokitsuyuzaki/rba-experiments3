@@ -1,0 +1,5 @@
+list	run_cellchat	run_scsr	n_cellchat	n_scsr	n_both	only_cellchat	only_scsr	identical
+CellChat list, single-protein subset (list a, strict)	pilotA3_cc_ccmono_triMean	pilotA3_scsr_ccmono	1010	1010	1010	0	0	True
+SingleCellSignalR LRdb (list b)	pilotA3_cc_scsrdb_triMean	pilotA3_scsr_native	3239	3239	3239	0	0	True
+shared single-protein pairs (h)	pilotA3_cc_common_triMean	pilotA3_scsr_common	569	569	569	0	0	True
+CellChat list: full (CellChat) vs single-protein subset (SingleCellSignalR); not identical input	pilotA3_cc_native_triMean	pilotA3_scsr_ccmono	1938	1010	1010	928	0	False

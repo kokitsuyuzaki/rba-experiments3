@@ -1,0 +1,79 @@
+pmid	supp_checked	version_read	scope_read	paper_input_modality	notes
+32196115	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=7; db_setting_std: H_pre=3; N_native=3; unknown=1
+35680885	unknown	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:scRNA|spatial	n_panels=9; db_setting_std: H_pre=9
+35967449	unknown	published (PMC/Europe PMC full text)	full_text	spatial	n_panels=1; db_setting_std: N_native=1
+36787742	unknown	published (publisher/PMC HTML)	full_text	scRNA	n_panels=4; db_setting_std: H_pre=3; unknown=1
+38014057	unknown	preprint v?	full_text	spatial	n_panels=3; db_setting_std: unknown=3
+38367445	no	abstract	abstract_only	mixed_over_panels:scRNA|unclear	n_panels=2; db_setting_std: unknown=2
+38940134	unknown	published (PMC/Europe PMC full text)	full_text	spatial	n_panels=2; db_setting_std: unknown=2
+39276328	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=4; db_setting_std: unknown=4
+40481363	no	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:simulated_spatial|spatial	n_panels=4; db_setting_std: unknown=4
+41390348	no	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:scRNA|simulated_scRNA|unclear	n_panels=6; db_setting_std: H_pre=3; P_post=2; unknown=1
+41951436	unknown	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:bulk|scRNA	n_panels=4; db_setting_std: H_pre=2; unknown=2
+42185831	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=1; db_setting_std: unknown=1
+42444609	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=5; db_setting_std: partial_some_native=5
+34331449	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=4; db_setting_std: H_pre=4
+35760817	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=3; db_setting_std: H_pre=2; unknown=1
+35983234	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=3; db_setting_std: unknown=3
+36854676	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=6; db_setting_std: H_pre=6
+37824741	no	published (publisher/PMC HTML)	full_text	mixed_over_panels:simulated_spatial|spatial	n_panels=4; db_setting_std: unknown=4
+38113422	unknown	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:mixed|scRNA|spatial	n_panels=3; db_setting_std: unknown=3
+39155292	unknown	published (PMC/Europe PMC full text)	full_text	spatial	n_panels=9; db_setting_std: H_pre=3; unknown=6
+39581873	unknown	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:scRNA|spatial|unclear	n_panels=4; db_setting_std: unknown=4
+39939849	unknown	published (PMC/Europe PMC full text)	full_text	spatial	n_panels=2; db_setting_std: H_pre=1; N_native=1
+40247122	unknown	published (PMC/Europe PMC full text)	full_text	simulated_spatial	n_panels=3; db_setting_std: H_pre=1; partial_some_native=2
+40510773	unknown	published (PMC/Europe PMC full text)	full_text	spatial	n_panels=3; db_setting_std: H_pre=2; partial_some_native=1
+40841363	yes	published (PMC/Europe PMC full text)	full_text+supplement	mixed_over_panels:simulated_spatial|spatial	n_panels=14; db_setting_std: unknown=14
+41394607	unknown	preprint v1	full_text	simulated_spatial	n_panels=3; db_setting_std: H_pre=3
+41952215	unknown	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:simulated_spatial|spatial	n_panels=12; db_setting_std: H_pre=3; N_and_H_side_by_side=5; N_native=1; unknown=3
+42804522	no	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:simulated_spatial|spatial	n_panels=4; db_setting_std: P_post=1; unknown=3
+42995746	unknown	preprint v1	full_text	spatial	n_panels=1; db_setting_std: unknown=1
+35788263	unknown	published (publisher/PMC HTML)	full_text	mixed_over_panels:bulk|scRNA	n_panels=3; db_setting_std: H_pre=3
+36253792	unknown	published (PMC/Europe PMC full text)	full_text	mixed	n_panels=22; db_setting_std: mixed_H_and_P=22
+36869394	unknown	published (PMC/Europe PMC full text)	full_text	simulated_spatial	n_panels=3; db_setting_std: unknown=3
+37510272	unknown	published (PMC/Europe PMC full text)	full_text	spatial	n_panels=2; db_setting_std: H_pre=2
+37827697	unknown	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:scRNA|spatial	n_panels=10; db_setting_std: H_pre=1; N_and_H_side_by_side=1; N_native=7; unknown=1
+37169965	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=4; db_setting_std: H_pre=1; unknown=3
+39223377	unknown	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:scRNA|spatial	n_panels=3; db_setting_std: H_pre=3
+39679382	unknown	published (PMC/Europe PMC full text)	full_text	simulated_spatial	n_panels=1; db_setting_std: unknown=1
+39975391	unknown	preprint v1	full_text	mixed_over_panels:scRNA|simulated_scRNA	n_panels=4; db_setting_std: H_pre=2; P_post=2
+40262896	yes	published (PMC/Europe PMC full text)	full_text+supplement	spatial	n_panels=5; db_setting_std: unknown=5
+41125721	unknown	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:scRNA|spatial	n_panels=5; db_setting_std: unknown=5
+42271087	no	published (PMC/Europe PMC full text)	full_text	spatial	n_panels=5; db_setting_std: H_pre=1; P_post=1; unknown=3
+42607674	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=1; db_setting_std: unknown=1
+42818244	no	preprint v1	full_text	mixed_over_panels:simulated_spatial|spatial	n_panels=7; db_setting_std: unknown=7
+42995818	unknown	preprint v1	full_text	scRNA	n_panels=3; db_setting_std: N_native=3
+35169794	unknown	preprint v3	full_text	scRNA	n_panels=5; db_setting_std: H_pre=1; unknown=4
+35822343	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=12; db_setting_std: N_native=12
+36545790	unknown	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:spatial|unclear	n_panels=5; db_setting_std: unknown=5
+36968431	unknown	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:scRNA|simulated_scRNA	n_panels=5; db_setting_std: H_pre=4; N_native=1
+37547470	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=9; db_setting_std: N_native=9
+37936079	unknown	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:scRNA|simulated_scRNA	n_panels=6; db_setting_std: H_pre=6
+38706319	unknown	published (PMC/Europe PMC full text)	full_text	spatial	n_panels=2; db_setting_std: unknown=2
+39227721	unknown	preprint v4	full_text	spatial	n_panels=3; db_setting_std: N_native=3
+39800874	unknown	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:scRNA|spatial	n_panels=2; db_setting_std: unknown=2
+40149878	unknown	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:scRNA|spatial	n_panels=8; db_setting_std: unknown=8
+40333631	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=3; db_setting_std: H_pre=1; N_native=1; unknown=1
+40577399	unknown	published (PMC/Europe PMC full text)	full_text	spatial	n_panels=11; db_setting_std: partial_some_native=11
+41159728	yes	published (PMC/Europe PMC full text)	full_text+supplement	mixed_over_panels:scRNA|spatial	n_panels=5; db_setting_std: unknown=5
+41451540	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=1; db_setting_std: unknown=1
+41875947	unknown	published (PMC/Europe PMC full text)	full_text	simulated_scRNA	n_panels=2; db_setting_std: unknown=2
+42039614	unknown	preprint v2	full_text	mixed_over_panels:simulated_spatial|spatial	n_panels=3; db_setting_std: H_pre=3
+42656714	unknown	published (PMC/Europe PMC full text)	full_text	spatial	n_panels=2; db_setting_std: unknown=2
+42835183	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=2; db_setting_std: H_pre=2
+43134888	unknown	preprint v1 (Research Square manuscript)	full_text	mixed_over_panels:simulated_spatial|spatial	n_panels=5; db_setting_std: unknown=5
+35255944	no	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=5; db_setting_std: H_pre=5
+35908020	unknown	published (PMC/Europe PMC full text)	full_text	spatial	n_panels=10; db_setting_std: H_pre=5; N_native=5
+36712056	unknown	preprint v1	full_text	scRNA	n_panels=6; db_setting_std: H_pre=6
+37144485	unknown	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:bulk|mixed	n_panels=11; db_setting_std: H_pre=1; mixed_H_and_P=10
+37627276	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=5; db_setting_std: N_native=5
+37781617	unknown	preprint v4	full_text	spatial	n_panels=4; db_setting_std: N_native=4
+39252099	unknown	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:scRNA|spatial	n_panels=21; db_setting_std: H_pre=4; N_and_H_side_by_side=1; N_native=12; unknown=4
+40196598	unknown	preprint v1	full_text	mixed_over_panels:bulk|scRNA	n_panels=4; db_setting_std: unknown=4
+40585304	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=4; db_setting_std: H_pre=4
+41175863	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=5; db_setting_std: N_native=5
+41501529	no	published (PMC/Europe PMC full text)	full_text	spatial	n_panels=4; db_setting_std: unknown=4
+41877186	unknown	published (PMC/Europe PMC full text)	full_text	mixed_over_panels:scRNA|simulated_scRNA|unclear	n_panels=9; db_setting_std: H_pre=9
+42146454	unknown	preprint v1	full_text	scRNA	n_panels=1; db_setting_std: partial_some_native=1
+42395397	unknown	preprint v?	full_text	mixed_over_panels:simulated_spatial|spatial	n_panels=8; db_setting_std: H_pre=6; unknown=2
+42699773	unknown	published (PMC/Europe PMC full text)	full_text	scRNA	n_panels=5; db_setting_std: H_pre=5

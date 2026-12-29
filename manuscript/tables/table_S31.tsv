@@ -1,0 +1,19 @@
+quantity	n
+SingleCellSignalR LRdb, rows	3251
+SingleCellSignalR LRdb, unique pairs (key)	3239
+CellChat v1.0.0 human, rows	1939
+CellChat v1.0.0 human, unique keys	1938
+CellChat single-protein subset, unique keys	1010
+shared single-protein pairs h, unique keys	569
+Liu-distributed CellChat table (cc_ip_multi_split), unique names	1103
+Liu-distributed CellChat names absent from the CellChat list we injected	405
+injected CellChat names absent from the Liu-distributed table	1240
+candidate table for recomputed distance ratios (Liu CellChat table + LRdb), unique names	3994
+union of the names actually injected (CellChat list + LRdb)	4622
+candidate names not in the injected union	224
+injected names not in the candidate table	852
+original panel: pairs with a released distance ratio (Liu et al.)	999
+original panel restricted afterwards to h (released distance ratios)	153
+full panel: candidate pairs with a computable recomputed distance ratio (seed 1)	2099
+full panel restricted afterwards to h (recomputed distance ratios)	211
+full-panel pairs whose name is in the injected union	1903

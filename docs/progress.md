@@ -29,6 +29,13 @@
 - MX1 + 同数間引き対照（`docs/experiments/MX1.md`）、SP1（A006, `docs/experiments/SP1.md`）、CX1（A005 + 事後 A007, `docs/experiments/CX1.md`）。Fig.6。
 - 原稿: Q3 節、重点実験節、要旨更新。`manuscript/build/paper.pdf` ビルド可。
 
+## 2026-12-29 A012 原稿・集計整合性の修正（未コミット→ローカルコミット）
+- 比較論文: 該当 136 報（検索 78 + 成分論文からの照合 58）、主解析 101 報。scRNA 層 60 報 229 パネル（記載なし 60 パネル・22 報）、空間層 52 報 187 パネル（記載なし 97 パネル・29 報）。
+- 成分主張: 主解析 195 報 983 主張、K=906、直接 222（24.5%、24.3–25.1%）。D1 17 件を再判定、D2 副フラグ 8 報 15 件。刊行版未確認 4 報は別層。
+- Liu A3: 厳密 2×2 のみ分解（0.358 = 0.019 + 0.339）。DES の同等性判定は削除。
+- 再生成: `between_recount.py` → `merge_feature_audit.py` → `pilot/input_key_check.py` → `figures/make_manuscript_figs.py` → `manuscript/build_supplementary_tables.py` → `build_manuscript.sh` / `build_manuscript_jp.sh` → `manuscript/check_numbers.py` → pytest。
+- 残る未確認: spacia・DeepCOLOR・CellPhoneDB v5/v2.0 の刊行版、原資料で確認できなかった D1 候補 7 件、記載なしパネルの補足（主解析 162 中 111）、照合で加えた 58 報の境界例。
+
 ## 次の作業
 1. 必須散布図（漏洩×性能、介入、DB距離×|change|、ΔN×ΔH の全事例版）と主監査表・補足表。
 2. 照合対象の再実行（ESICCC Fig11 の共通評価リストでの再計算、DcjComm 表 S10/S11 の N/H 比較の再集計）。

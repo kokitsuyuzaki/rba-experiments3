@@ -1,0 +1,21 @@
+key	pmid	doi	pmcid	method_name	layer	stratum	fulltext_source
+40667350	40667350	10.1101/2025.06.20.660757	PMC12262212	SpaCCI	preprint	preprint_or_other	bioRxiv_JATS_v1+supplement
+38370122	38370122	10.1016/j.patter.2023.100911	PMC10873161	MDIC3	peer_reviewed	main	PMC_XML+supp(EPMC)
+39494219	39494219	10.34133/research.0522	PMC11528068	eMCI	peer_reviewed	main	PMC_XML+supp(EPMC zip docx)
+39237300	39237300	10.1101/gr.279126.124	PMC11529839	DIISCO	peer_reviewed	main	EPMC fullTextXML PMC11529839 + Supplemental_Material.pdf
+40501904	40501904	10.1101/2025.05.31.657197	PMC12157450	SigXTalk	preprint	preprint_or_other	EPMC fullTextXML PMC12157450 (bioRxiv preprint)
+38605638	38605638	10.1093/bib/bbae160	PMC11009470	SEGCECO	peer_reviewed	main	europepmc_xml + supp DOCX
+42244777	42244777	10.64898/2026.05.21.726986		ALARMIST	preprint	preprint_or_other	biorxiv_jats + supp PDF
+35513526	35513526	10.1038/s41587-022-01288-0	PMC9547813	DIALOGUE	peer_reviewed	main	PMC_fulltextXML(NCBI efetch)+supplement
+42149830	42149830	10.1093/bioinformatics/btag313	PMC13218793	MetaCCI	peer_reviewed	main	PMC_fulltextXML
+42094555	42094555	10.64898/2026.04.24.720489		TENGU	preprint	uncertain	preprint_fulltextXML(bioRxiv v2)
+35102346	35102346	10.1038/s41592-021-01358-2	PMC8828470	Squidpy	peer_reviewed	main	PMC JATS (efetch) + Supplementary Information PDF (Springer)
+42453692	42453692	10.1016/j.patter.2026.101562	PMC13366524	SHIELD	peer_reviewed	main	PMC JATS (efetch); Document S1 (Figs S1-S39) listed, not retrieved
+42926374	42926374	10.64898/2026.09.30.755742		HyperCom	preprint	preprint_or_other	preprint (bioRxiv v1 full text)
+42779625	42779625	10.64898/2026.09.12.751186		SCIRA	preprint	preprint_or_other	preprint (bioRxiv v1 full text)
+PPR1271585	PPR1271585	10.64898/2026.06.28.735031		SpaGRD	preprint	preprint_or_other	bioRxiv_fulltext(v1)
+35414020	35414020	10.1038/s41556-022-00884-1	PMC10123873	CellComm	peer_reviewed	main	NCBI efetch PMC JATS incl. Extended Data legends; Supplementary Notes not retrievable (supp endpoint returned 297-byte error body)
+42815472	42815472	10.1016/j.crmeth.2026.101612		stFormer	peer_reviewed	uncertain	bioRxiv preprint v7 JATS (10.1101/2024.09.27.615337); published Cell Rep Methods version not retrieved
+37034624	37034624	10.1101/2023.03.24.533888		exFINDER	preprint	preprint_or_other	bioRxiv_JATS_v1
+35482476	35482476	10.1093/bioinformatics/btac294	PMC9191214	scLR	peer_reviewed	main	europepmc_xml
+39040219	39040219	10.1093/bioadv/vbae101	PMC11262461	TWCOM (FRETCOM)	peer_reviewed	main	europepmc_xml + supplementary PDF

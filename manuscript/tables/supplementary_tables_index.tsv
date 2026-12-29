@@ -1,12 +1,12 @@
 table	title	rows	source
 S1	Lead cases: claim, comparison, handling of the list, dependence of evidence, provenance, finding	11	results/tables/main_audit_table.tsv
-S2	Papers comparing methods: eligibility and handling of the list	105	results/tables/ledger/ft_between_papers.tsv
-S3	Comparison panels: handling of the list with verbatim quote, denominator, evaluation evidence	426	results/tables/ledger/ft_between_panels.tsv
+S2	Papers comparing methods: eligibility, origin (search and screening, or cross-check from the component papers), publication type, version read, stratum	204	results/tables/ledger/ft_between_papers_resolved.tsv
+S3	Comparison panels of eligible papers: handling of the list with verbatim quote, inference input, whether the supplement was checked for panels not stated, stratum	533	results/tables/ledger/ft_between_panels_resolved.tsv
 S4	Collated comparison panels of nine papers	36	results/tables/collation_panels.tsv
 S5	Dependence of evaluation evidence on the inputs, per evaluation	11	results/tables/leakage_ledger.tsv
 S6	Papers proposing components: eligibility, access and analysis stratum (duplicates resolved; see S24)	336	results/tables/ledger/ft_feature_papers_resolved.tsv
 S7	Component claims: evidence code, kind of component, quotes, stratum (duplicates resolved; see S24)	1471	results/tables/ledger/ft_feature_claims_resolved.tsv
-S8	Rates of direct tests with bounds: main analysis (peer-reviewed, full text), preprints, abstract-only, all eligible, uncertain; by kind of component (main)	31	results/tables/ablation_rates.tsv
+S8	Rates of direct tests with bounds: main analysis (peer-reviewed, published version read in full), other strata, sensitivity analyses, codes before the recheck; by kind of component (main)	34	results/tables/ablation_rates.tsv
 S9	SingleCellSignalR Table S2: rows collated against list versions	48	results/tables/r185_tableS2_rows.tsv
 S10	CellCall Table S3 recomputed	5	results/tables/cellcall_tableS3_reagg.tsv
 S11	Liu et al. distance enrichment scores recomputed	16	results/tables/liu2022_A3_des_reagg.tsv
@@ -21,7 +21,12 @@ S19	Cytokine experiment, main analysis	4176	results/tables/cx1_concordance.tsv
 S20	Cytokine experiment, sensitivity analysis with at least 50 cells (post hoc)	4176	results/tables/cx1_concordance_S1.tsv
 S21	Cytokine experiment, generic response removed (post hoc)	4176	results/tables/cx1_concordance_S2.tsv
 S22	scTensor simulation rerun, reimplemented evaluation (unrounded AUCPR); only scheme a_original is interpreted	1500	results/tables/sx1_sctensor_eval.tsv
-S23	Papers comparing methods: panel and paper counts by stratum (main = peer-reviewed, full text)	4	results/tables/between_counts.tsv
+S23	Papers comparing methods: panel and paper counts by stratum, inference-input layer and origin	52	results/tables/between_counts.tsv
 S24	Papers proposing components coded in two batches: claim-by-claim resolution	51	results/tables/ledger/ft_feature_resolution.tsv
-S25	Direct claims also tested in a factorial design (secondary flag), checked against the papers	10	results/tables/ablation_d2_flag.tsv
+S25	Direct claims also tested in a factorial design (secondary flag): what the component was crossed with, with quotes	15	results/tables/ablation_d2_flag.tsv
 S26	scTensor simulation rerun evaluated with the original evaluation code: AUCPR per true pattern (rounded to 2 decimals), the unit of the original Fig. 3a	450	results/tables/sx1_origeval_aucpr.tsv
+S27	Component claims recoded, or left unchanged for lack of verification, after rereading the direct tests (post hoc)	18	results/tables/ablation_recheck_changes.tsv
+S28	Recheck of direct tests against the original papers: decisions and quotes (post hoc)	47	results/tables/ledger/recheck/d1_recheck.tsv
+S29	Published versions checked for records first read as preprints; records read as author manuscripts or abstracts (post hoc)	103	results/tables/ledger/recheck/version_check.tsv
+S30	Intestinal sample: ligand-receptor keys actually given to the two methods, per list	4	results/tables/pilot_input_keys.tsv
+S31	Intestinal sample: sizes of the lists and definitions of the evaluation panels	18	results/tables/pilot_panel_definitions.tsv

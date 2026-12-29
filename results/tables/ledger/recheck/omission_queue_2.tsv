@@ -1,0 +1,21 @@
+key	pmid	doi	pmcid	method_name	layer	stratum	fulltext_source
+PPR536509	PPR536509	10.1101/2022.08.24.505139		spARC	preprint	preprint_or_other	bioRxiv_JATS_v1
+35652265	35652265	10.1002/advs.202200045	PMC9353444	InterCellDB	peer_reviewed	main	PMC_XML+supp(EPMC)
+39639035	39639035	10.1038/s41467-024-54973-w	PMC11621405	NiCo	peer_reviewed	main	PMC_XML (supp not retrievable)
+33024107	33024107	10.1038/s41467-020-18873-z	PMC7538930	NATMI	peer_reviewed	main	EPMC fullTextXML PMC7538930; supplementary zip downloaded but corrupt/unreadable (Supp Notes not read)
+33179736	33179736	10.1093/bib/bbaa283	PMC8293827	FunRes	peer_reviewed	main	EPMC fullTextXML PMC8293827 (supplement list only: figures, Table S1)
+43100647	43100647	10.64898/2026.11.10.765731		SCOUBI	preprint	uncertain	bioRxiv full-text HTML v1
+34497635	34497635	10.3389/fgene.2021.708835	PMC8420858	LR hunting	peer_reviewed	main	europepmc_xml + supp PDF
+31577949	31577949	10.1016/j.celrep.2019.08.077	PMC6899515	SVCA	peer_reviewed	main	PMC_fulltextXML+supplement
+38678387	38678387	10.1093/bib/bbae198	PMC11056015	CPPLS-MLP	peer_reviewed	main	PMC_fulltextXML+supplement
+34858473	34858473	10.3389/fgene.2021.751158	PMC8632559	CellChat (multi-dataset extension)	peer_reviewed	main	PMC_fulltextXML+supplement
+35100387	35100387	10.1093/genetics/iyab235	PMC9176295	FlyPhoneDB	peer_reviewed	main	pmc_html
+39452614	39452614	10.1093/gigascience/giae078	PMC11503478	StereoSiTE (SCII)	peer_reviewed	main	PMC JATS (efetch)
+38858414	38858414	10.1038/s41540-024-00391-z		interFLOW	peer_reviewed	main	preprint (Research Square v1 PDF)
+40806243	40806243	10.3390/ijms26157110	PMC12345837	PriorCCI	peer_reviewed	main	PMC_xml
+39627184	39627184	10.1038/s41467-024-54821-x	PMC11615294	CrossChat	peer_reviewed	main	PMC_fulltextXML+supplement(PMC OA S3 copy)
+42529556	42529556	10.1038/s42256-025-01161-0	PMC13417919	GITIII	peer_reviewed	main	PMC_fulltextXML via NCBI efetch
+40170080	40170080	10.1186/s13073-025-01457-1	PMC11963362	STopover	peer_reviewed	main	europepmc_xml; Additional file 1 not retrieved (Figs S1-S22 referenced in text)
+37026478	37026478	10.1093/nar/gkad262	PMC10250247	exFINDER	peer_reviewed	main	PMC_fulltextXML+supplement(pdf)
+32350282	32350282	10.1038/s41467-020-15968-5	PMC7190659	SpaOTsc	peer_reviewed	main	europepmc_xml
+40229908	40229908	10.1186/s13059-025-03566-x	PMC11998287	miRTalk	peer_reviewed	main	europepmc_xml

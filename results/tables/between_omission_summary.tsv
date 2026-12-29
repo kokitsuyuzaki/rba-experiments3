@@ -1,0 +1,7 @@
+eligible_between	layer	n_papers
+no	peer_reviewed	31
+no	preprint	7
+uncertain	peer_reviewed	3
+yes	other	1
+yes	peer_reviewed	40
+yes	preprint	17

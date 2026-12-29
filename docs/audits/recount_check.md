@@ -1,5 +1,7 @@
 # 再集計・改訂原稿の独立点検（recount_check）
 
+> **履歴**: 本ファイルは A011 時点（コミット 8bc366f より前の作業状態）の原稿と表を点検した記録である。A012 の修正後の値（主解析 195 報・906 主張・24.5%、比較論文 136 報など）は対象にしていない。修正後の点検は `recount_check_A012.md` を参照。
+
 点検対象: manuscript/manuscript.md（英語・原本）、figure_legends.md、supplementary_methods.md（言及のみ）。
 方法: results/tables/ の表から自前コード（`/data/conda/envs/rba3-py/bin/python -I`、リポジトリのスクリプトは未使用。定義の確認に between_recount.py の docstring のみ参照）で再計算。ファイルは書き換えていない。
 判定: MATCH / MISMATCH / CANNOT CHECK。

@@ -7,7 +7,6 @@ key	n	any_direct	all_direct
 31577949	6	True	False
 31871321	6	False	False
 31924475	3	False	False
-32103204	3	False	False
 32196115	3	True	False
 32350282	6	True	False
 32353146	2	True	False
@@ -76,7 +75,7 @@ key	n	any_direct	all_direct
 37735248	7	True	False
 37740953	5	False	False
 37815040	4	False	False
-37824741	6	True	False
+37824741	5	True	False
 37848426	3	False	False
 37919434	7	True	False
 37936079	5	True	False
@@ -88,7 +87,6 @@ key	n	any_direct	all_direct
 38225383	5	False	False
 38327830	6	True	False
 38370122	5	True	False
-38387441	6	False	False
 38490248	2	False	False
 38605638	2	False	False
 38678387	5	True	False
@@ -101,7 +99,6 @@ key	n	any_direct	all_direct
 39155292	5	False	False
 39187683	6	True	False
 39223377	8	True	False
-39227721	6	False	False
 39227743	7	True	False
 39233694	2	False	False
 39237300	4	True	False
@@ -113,7 +110,7 @@ key	n	any_direct	all_direct
 39494219	4	True	False
 39581873	5	True	False
 39627184	6	True	False
-39639035	4	True	False
+39639035	4	False	False
 39679382	6	True	False
 39694816	5	True	False
 39800874	6	True	False
@@ -124,7 +121,6 @@ key	n	any_direct	all_direct
 40062614	6	True	False
 40084126	4	True	False
 40102688	3	True	False
-40133495	8	False	False
 40149878	4	False	False
 40158115	4	True	False
 40170080	6	True	False
@@ -158,12 +154,12 @@ key	n	any_direct	all_direct
 41408299	5	True	False
 41423050	2	False	False
 41451540	7	True	False
-41501529	6	True	False
+41501529	6	False	False
 41556565	3	True	False
 41583424	3	False	False
 41650976	4	True	False
 41701761	3	True	False
-41719185	5	True	False
+41719185	5	False	False
 41746282	6	True	False
 41760664	5	True	False
 41839892	6	True	False
