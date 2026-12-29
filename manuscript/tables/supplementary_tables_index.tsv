@@ -20,4 +20,4 @@ S18	Multimer experiment: random-thinning control	180	results/tables/mx1_matched_
 S19	Cytokine experiment, main analysis	4176	results/tables/cx1_concordance.tsv
 S20	Cytokine experiment, sensitivity analysis with at least 50 cells (post hoc)	4176	results/tables/cx1_concordance_S1.tsv
 S21	Cytokine experiment, generic response removed (post hoc)	4176	results/tables/cx1_concordance_S2.tsv
-S22	scTensor simulation rerun; only scheme a_original is interpreted	460	results/tables/sx1_sctensor_eval.tsv
+S22	scTensor simulation rerun; only scheme a_original is interpreted	1500	results/tables/sx1_sctensor_eval.tsv

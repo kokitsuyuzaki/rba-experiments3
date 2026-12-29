@@ -113,12 +113,17 @@ samples with at least 50 cells; (S2) each cell type's mean change over all cytok
 The released code (`rikenbit/scTensor-experiments`, commit be6b57c, simulation setting E10) was copied and
 run without modification for 30 settings: 3, 5, 10, 20 or 30 cell types × 1, 3 or 5 patterns × one-to-one or
 many-to-many structure, one simulation each (random seed = setting index). scTensor was run five times and the
-run with the lowest reconstruction error kept. The code requires scTensor 2.4.0, which was installed from the
+run with the lowest reconstruction error kept, as set in the released code. The code requires scTensor 2.4.0, which was installed from the
 Bioconductor commit of 2021-10-26 into a separate library; R 4.4.3 and nnTensor 1.4.0 differ from the original
 experiment. The four score-based comparators were run; the four permutation-based comparators (1,000
 permutations, an estimated 5.5 hours per run for the smallest setting) were not. The reported quantity is the
 original evaluation: for each true pattern, the highest area under the precision–recall curve over scTensor's
-patterns, compared with the comparators' single score.
+patterns, compared with the comparators' single score. Mean values per structure (Additional file 2): many-to-many, scTensor 0.407 (range 0.118–0.895) and the
+best comparator 0.050; one-to-one, scTensor 0.442 (0.198–0.689) and Halpern's score 0.442 (0.183–0.933),
+scTensor ranking first in 15 of 15 and 8 of 15 settings, respectively. Comparator MCC values are not available
+because their binary calls require the permutation tests that were not run. Alternative pattern-selection
+rules were computed during the audit but are not interpreted, because scTensor cannot choose a pattern
+without the truth.
 
 ## S7. Per-case audit notes
 

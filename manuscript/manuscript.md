@@ -105,8 +105,14 @@ We applied the same rules to our own earlier work. scTensor decomposes a dataset
 communication patterns, whereas the methods it was compared with return a single score per interaction, so
 the two kinds of output cannot be compared under identical conditions [@sctensor2023]. The 2023 paper
 therefore matched each simulated true pattern to its closest scTensor pattern, and says so. Its comparison
-measures whether a pattern resembling the truth can be produced, not superiority on a common scale. Rerunning
-the released simulation code [result pending].
+measures whether a pattern resembling the truth can be produced, not superiority on a common scale. We reran the
+released simulation code on the 30 settings of the paper's main figure, with the four score-based
+comparators. In all 15 many-to-many settings, scTensor had the highest area under the precision–recall
+curve (mean 0.41; at most 0.05 on average for any comparator), as reported. In the one-to-one settings it
+ranked first in 8 of 15, and its mean equalled that of Halpern's score (0.44 each), whereas the paper reported
+scTensor first and Halpern's score second on average. The many-to-many result was reproduced; the one-to-one
+ordering was not. The Matthews correlation coefficient was not compared, because the comparators' binary
+calls come from permutation tests that we did not run.
 
 ### 2. Rerunning two comparisons: the list explains the result
 
