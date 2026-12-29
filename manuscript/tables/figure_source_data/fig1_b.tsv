@@ -1,8 +1,8 @@
 handling	n_panels
-Not stated	143
-Shared list before running	120
-Native lists	73
+Not stated	115
+Shared list before running	99
+Native lists	66
 Mixed within panel	32
-Partly shared	20
+Partly shared	19
 Native and shared side by side	7
-Restricted to common set afterwards	6
+Restricted to common set afterwards	4

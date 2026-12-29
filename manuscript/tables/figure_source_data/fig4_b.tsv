@@ -1,2 +1,2 @@
-subset	n_claims	D1	D2	P	N	U	X	K	direct	nonseparable	none_found	direct_lo	direct_hi	direct_with_matching_endpoint	direct_with_independent_truth
-claims: eligible papers	1398	321	0	576	337	67	97	1234	0.260129659643436	0.7398703403565641	0.273095623987034	0.24673328209069947	0.2982321291314374	0.1547811993517018	0.10777957860615883
+subset	n_papers	n_claims	D1	D2	P	N	U	X	K	direct	nonseparable	none_found	direct_lo	direct_hi	direct_with_matching_endpoint	direct_with_independent_truth	d2_flag_yes
+claims: main (eligible, peer-reviewed, full text)	199	1008	239	0	430	261	6	72	930	0.256989247311828	0.7430107526881721	0.2806451612903226	0.2553418803418803	0.26175213675213677	0.16021505376344086	0.1032258064516129	10

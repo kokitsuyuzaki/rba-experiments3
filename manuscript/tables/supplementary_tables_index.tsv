@@ -4,13 +4,13 @@ S2	Papers comparing methods: eligibility and handling of the list	105	results/ta
 S3	Comparison panels: handling of the list with verbatim quote, denominator, evaluation evidence	426	results/tables/ledger/ft_between_panels.tsv
 S4	Collated comparison panels of nine papers	36	results/tables/collation_panels.tsv
 S5	Dependence of evaluation evidence on the inputs, per evaluation	11	results/tables/leakage_ledger.tsv
-S6	Papers proposing components: eligibility	341	results/tables/ledger/ft_feature_papers.tsv
-S7	Component claims: evidence code, kind of component, quotes	1485	results/tables/ledger/ft_feature_claims.tsv
-S8	Rates of direct tests with bounds, overall and by kind of component	28	results/tables/ablation_rates.tsv
+S6	Papers proposing components: eligibility, access and analysis stratum (duplicates resolved; see S24)	336	results/tables/ledger/ft_feature_papers_resolved.tsv
+S7	Component claims: evidence code, kind of component, quotes, stratum (duplicates resolved; see S24)	1471	results/tables/ledger/ft_feature_claims_resolved.tsv
+S8	Rates of direct tests with bounds: main analysis (peer-reviewed, full text), preprints, abstract-only, all eligible, uncertain; by kind of component (main)	31	results/tables/ablation_rates.tsv
 S9	SingleCellSignalR Table S2: rows collated against list versions	48	results/tables/r185_tableS2_rows.tsv
 S10	CellCall Table S3 recomputed	5	results/tables/cellcall_tableS3_reagg.tsv
 S11	Liu et al. distance enrichment scores recomputed	16	results/tables/liu2022_A3_des_reagg.tsv
-S12	Two methods x two lists on the intestinal sample: native, shared and decomposed differences	4	results/tables/pilot_db_cross.tsv
+S12	Two methods x two lists on the intestinal sample: native, shared and decomposed differences; strict decomposition only with identical input (list_a = mono)	8	results/tables/pilot_db_cross.tsv
 S13	CellChat trimean gain with native and shared lists	4	results/tables/pilot_db_feature.tsv
 S14	Testis reimplementation: AUROC per list, score, transcription-factor term, addition and evaluation set	504	results/tables/tx1_auc.tsv
 S15	Testis reimplementation: transcription-factor term gains	24	results/tables/tx1_db_feature.tsv
@@ -20,4 +20,8 @@ S18	Multimer experiment: random-thinning control	180	results/tables/mx1_matched_
 S19	Cytokine experiment, main analysis	4176	results/tables/cx1_concordance.tsv
 S20	Cytokine experiment, sensitivity analysis with at least 50 cells (post hoc)	4176	results/tables/cx1_concordance_S1.tsv
 S21	Cytokine experiment, generic response removed (post hoc)	4176	results/tables/cx1_concordance_S2.tsv
-S22	scTensor simulation rerun; only scheme a_original is interpreted	1500	results/tables/sx1_sctensor_eval.tsv
+S22	scTensor simulation rerun, reimplemented evaluation (unrounded AUCPR); only scheme a_original is interpreted	1500	results/tables/sx1_sctensor_eval.tsv
+S23	Papers comparing methods: panel and paper counts by stratum (main = peer-reviewed, full text)	4	results/tables/between_counts.tsv
+S24	Papers proposing components coded in two batches: claim-by-claim resolution	51	results/tables/ledger/ft_feature_resolution.tsv
+S25	Direct claims also tested in a factorial design (secondary flag), checked against the papers	10	results/tables/ablation_d2_flag.tsv
+S26	scTensor simulation rerun evaluated with the original evaluation code: AUCPR per true pattern (rounded to 2 decimals), the unit of the original Fig. 3a	450	results/tables/sx1_origeval_aucpr.tsv

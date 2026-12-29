@@ -33,6 +33,7 @@ RUNSPEC = {  # run_id: (method, db_condition, db_id, feature_state)
     "pilotA3_cc_common_triMean": ("CellChat", "H", "common_mono_cc_scsr", "triMean"),
     "pilotA3_cc_common_mean": ("CellChat", "H", "common_mono_cc_scsr", "mean"),
     "pilotA3_cc_scsrdb_triMean": ("CellChat", "X", "scsr_LRdb_v1.0.0", "triMean"),
+    "pilotA3_cc_ccmono_triMean": ("CellChat", "N_mono", "cellchat_v1.0.0_mono", "triMean"),  # added 2026-12-29: same input as SCSR on a
     "pilotA3_scsr_native": ("SingleCellSignalR", "N", "scsr_LRdb_v1.0.0", "default"),
     "pilotA3_scsr_ccmono": ("SingleCellSignalR", "X", "cellchat_v1.0.0_mono", "default"),
     "pilotA3_scsr_common": ("SingleCellSignalR", "H", "common_mono_cc_scsr", "default"),
@@ -126,13 +127,21 @@ def main():
     # 2x2 decomposition (A = CellChat, B = SCSR; a = CellChatDB, b = SCSR LRdb; h = common mono)
     get = lambda rid, pn: runs.set_index("run_id").loc[rid, f"des_{pn}"] if rid in set(runs.run_id) else np.nan
     cross = []
+    # list_a = "full": A runs on full CellChatDB, B on its monomer subset (B cannot represent complexes) -> the four cells
+    #   do not share inputs, so M_gap / D_gap / I are not a strict 2x2 decomposition and are set to NA.
+    # list_a = "mono": both A and B run on the CellChatDB monomer subset -> strict 2x2 (N_gap then refers to A on the subset).
     for pn in panels:
-        S = {("A", "a"): get("pilotA3_cc_native_triMean", pn), ("B", "a"): get("pilotA3_scsr_ccmono", pn),
-             ("A", "b"): get("pilotA3_cc_scsrdb_triMean", pn), ("B", "b"): get("pilotA3_scsr_native", pn),
-             ("A", "h"): get("pilotA3_cc_common_triMean", pn), ("B", "h"): get("pilotA3_scsr_common", pn)}
-        S = {k: v for k, v in S.items() if pd.notna(v)}
-        cross.append({"panel": pn, **{f"S_{k[0]}{k[1]}": v for k, v in S.items()}, **gap_decomposition(S),
-                      "note": "B on a uses CellChatDB monomer subset only (SCSR v1 cannot represent complexes)"})
+        for la, aa in [("full", "pilotA3_cc_native_triMean"), ("mono", "pilotA3_cc_ccmono_triMean")]:
+            S = {("A", "a"): get(aa, pn), ("B", "a"): get("pilotA3_scsr_ccmono", pn),
+                 ("A", "b"): get("pilotA3_cc_scsrdb_triMean", pn), ("B", "b"): get("pilotA3_scsr_native", pn),
+                 ("A", "h"): get("pilotA3_cc_common_triMean", pn), ("B", "h"): get("pilotA3_scsr_common", pn)}
+            S = {k: v for k, v in S.items() if pd.notna(v)}
+            g = gap_decomposition(S); strict = la == "mono"
+            if not strict:
+                for k in ["gap_a", "M_gap", "D_gap", "I"]: g[k] = np.nan
+            cross.append({"panel": pn, "list_a": la, "strict_2x2": strict, **{f"S_{k[0]}{k[1]}": v for k, v in S.items()}, **g,
+                          "note": ("A and B both on CellChatDB monomer subset" if strict else
+                                   "A on full CellChatDB, B on its monomer subset: native gap only; decomposition NA")})
     cross = pd.DataFrame(cross)
     cross.to_csv(REPO / "results/tables/pilot_db_cross.tsv", sep="\t", index=False)
     feat = []

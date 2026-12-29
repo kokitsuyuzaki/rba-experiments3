@@ -1,0 +1,11 @@
+key	method_name	claim_id	evidence_code	stratum	component	comparison_description	panels
+41451540	CELLetter	41451540-3	D1	main	element-wise absolute difference interaction feature	Diff removed; also Diff&Prod jointly removed	Table3;Fig7
+41451540	CELLetter	41451540-4	D1	main	element-wise product interaction feature	Prod removed; also Diff&Prod jointly removed	Table3;Fig7
+42242209	STACCato	42242209-2	D1	main	covariate (batch) adjustment for condition-related CCC	STACCato Model 1 (disease+batch) vs Model 2 (disease only) across balanced/unbalanced designs; with separate-regression arm gives 2-factor contrast	Fig5;FigS13
+41556565	SpaceBF	41556565-2	D1	main	fused horseshoe prior on spatial graph edges (vs ICAR / Matern priors)	same SVC model with prior replaced (HS vs ICAR) on same backbones (Delaunay, kNN) plus graph choice (MST/kNN/Del) - prior x graph factorial; sdmTMB-Matern as external	Fig6A-C;Fig7;Fig8
+41877186	scComm	41877186-1	D1	main	specificity weight (TF-IDF)	2x2x2 variants of three L-R weights (one or two set to 1) and with/without contrastive learning; same data and DB	Fig2c
+41877186	scComm	41877186-2	D1	main	competitiveness weight	2x2x2 variants of three L-R weights (one or two set to 1) and with/without contrastive learning; same data and DB	Fig2c
+41877186	scComm	41877186-3	D1	main	activity weight (receptor–TF co-expression)	2x2x2 variants of three L-R weights (one or two set to 1) and with/without contrastive learning; same data and DB	Fig2c
+41877186	scComm	41877186-4	D1	main	interaction score normalization	2x2x2 variants of three L-R weights (one or two set to 1) and with/without contrastive learning; same data and DB	Fig2d
+41877186	scComm	41877186-5	D1	main	supervised contrastive learning module	2x2x2 variants of three L-R weights (one or two set to 1) and with/without contrastive learning; same data and DB	Fig2d
+39187683	FlowSig	39187683-1	D1	main	perturbation data with conditional invariance testing (UT-IGSP vs GSP)	same simulated systems, same inflow variable; control-only vs control+perturbation; crossed with inflow definition (2x2)	Fig2d-f

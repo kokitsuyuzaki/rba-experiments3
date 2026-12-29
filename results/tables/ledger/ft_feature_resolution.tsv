@@ -1,0 +1,52 @@
+level	key	batch	claim_id	action	reason
+paper	30923815	batch02		keep	SoptSC coded in batch02 and batch03 from equivalent full text + supplement; earlier batch kept as the paper row
+paper	30923815	batch03		drop	duplicate paper row (SoptSC)
+claim	30923815	batch02	30923815-1	keep	matches batch03-1 (target-gene term), same code N
+claim	30923815	batch02	30923815-2	keep	matches batch03-2 (single-cell probabilities), same code N
+claim	30923815	batch02	30923815-3	keep	matches batch03-3 (SoptSC vs Seurat clusters), same code D1
+claim	30923815	batch02	30923815-4	keep	matches batch03-4 (feedback/feedforward), same code P
+claim	30923815	batch02	30923815-5	keep	only in batch02 (lineage benchmark, X)
+claim	30923815	batch03	30923815-1	drop	duplicate of batch02-1
+claim	30923815	batch03	30923815-2	drop	duplicate of batch02-2
+claim	30923815	batch03	30923815-3	drop	duplicate of batch02-3
+claim	30923815	batch03	30923815-4	drop	duplicate of batch02-4
+paper	32353146	batch08		keep	CiteFuse coded in batch07 and batch08 from the same bioRxiv v1 full text; batch08 recorded one more claim
+paper	32353146	batch07		drop	duplicate paper row (CiteFuse)
+claim	32353146	batch08	32353146-1	keep	matches batch07-1 (ADT receptor abundance), same code D1
+claim	32353146	batch08	32353146-2	keep	only in batch08 (ADT scaling, N)
+claim	32353146	batch07	32353146-1	drop	duplicate of batch08-1
+paper	42818244	batch01		keep	SpiderNet: batch01 read main text and supplement; batch12 main text only (supplement not retrieved)
+paper	42818244	batch12		drop	duplicate paper row (SpiderNet)
+claim	42818244	batch01	42818244-1	keep	batch01 codes kept (supplement A.9 ablation read)
+claim	42818244	batch01	42818244-2	keep	batch01 codes kept
+claim	42818244	batch01	42818244-3	keep	batch01 codes kept
+claim	42818244	batch01	42818244-4	keep	batch01 codes kept; batch12-5 (same compact-basis claim) coded X without supplement
+claim	42818244	batch01	42818244-5	keep	batch01 codes kept
+claim	42818244	batch01	42818244-6	keep	batch01 codes kept
+claim	42818244	batch01	42818244-7	keep	batch01 codes kept
+claim	42818244	batch01	42818244-8	keep	batch01 codes kept
+claim	42818244	batch01	42818244-9	keep	batch01 codes kept
+claim	42818244	batch01	42818244-10	keep	batch01 codes kept
+claim	42818244	batch01	42818244-11	keep	batch01 codes kept
+claim	42818244	batch12	42818244-1	drop	same claim as batch01-1/-2 (joint reconstruction); coded U because supplement was not retrieved; batch01 read it (D1)
+claim	42818244	batch12	42818244-2	drop	same claim as batch01-5 (directed pairs), same code P
+claim	42818244	batch12	42818244-3	keep	no counterpart in batch01 (whole model vs alternative methods, P)
+claim	42818244	batch12	42818244-4	drop	same claim as batch01-9 (relay detection), same code P
+claim	42818244	batch12	42818244-5	drop	same claim as batch01-4 (compact basis); batch01 code P kept
+claim	42818244	batch12	42818244-6	keep	no counterpart in batch01 (robustness to neighbourhood size K, X)
+paper	42332551	batch05		keep	CAGNet: eligibility resolved from the full text as uncertain. Its "CCI" is link prediction of spatial kNN edges with no ligand-receptor or communication signal (proximity/structure, plan section 3 related layer), so it is kept out of the main analysis
+paper	42332551	batch09		drop	duplicate paper row (CAGNet); its eligibility "yes" is overridden
+claim	42332551	batch05	42332551-1	keep	matches batch09-1, same code D1
+claim	42332551	batch05	42332551-2	keep	matches batch09-2, same code D1
+claim	42332551	batch05	42332551-3	keep	matches batch09-3, same code D1
+claim	42332551	batch05	42332551-4	keep	matches batch09-4, same code D1
+claim	42332551	batch05	42332551-5	keep	matches batch09-5, same code D1
+claim	42332551	batch05	42332551-6	keep	only in batch05 (whole framework vs baselines, P)
+claim	42332551	batch09	42332551-1	drop	duplicate of batch05-1
+claim	42332551	batch09	42332551-2	drop	duplicate of batch05-2
+claim	42332551	batch09	42332551-3	drop	duplicate of batch05-3
+claim	42332551	batch09	42332551-4	drop	duplicate of batch05-4
+claim	42332551	batch09	42332551-5	drop	duplicate of batch05-5
+alias	CCI113	batch10		drop	MultiSP: seed row with blank pmid, no claims; same paper as 41650976 (PMC13174227), whose row holds the claims (noted in the ledger)
+layer	40654902			preprint	dominoSignal: DOI 10.1101/2025.05.02.651747 is a bioRxiv preprint (published version 41746282 is a separate record); layer coded as peer_reviewed in error
+layer	40236135			preprint	SpaceBF: DOI 10.1101/2025.03.29.646124 is a bioRxiv preprint (published version 41556565 is a separate record); layer coded as peer_reviewed in error

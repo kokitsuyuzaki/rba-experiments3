@@ -40,14 +40,24 @@ def src(df, name, **kw):
     df.to_csv(SRC / f"{name}.tsv", sep="\t", **kw)
 
 
+def lims(*arrs, pad=0.12):
+    """Common axis range covering every finite point (and 0), with a margin."""
+    v = np.concatenate([np.asarray(a, float).ravel() for a in arrs]); v = v[np.isfinite(v)]
+    lo, hi = min(v.min(), 0.0), max(v.max(), 0.0); m = (hi - lo) * pad
+    return (lo - m, hi + m)
+
+
 # ---------------- Figure 1: how comparisons handle the ligand-receptor list ----------------
 def fig1():
     P = pd.read_csv(T / "ledger/ft_between_papers.tsv", sep="\t", dtype=str)
     N = pd.read_csv(T / "ledger/ft_between_panels.tsv", sep="\t", dtype=str)
     cls = pd.read_csv(T / "ledger/ft_between_paper_dbclass.tsv", sep="\t", dtype=str)
-    flow = pd.DataFrame([("Search records", 3806), ("Screened (title/abstract)", 1471),
-                         ("Read in full", len(P)), ("Eligible", int((P.eligible_between == "yes").sum()))], columns=["stage", "n"])
-    el = set(P[P.eligible_between == "yes"].pmid); Ne = N[N.pmid.isin(el)]
+    S = pd.read_csv(T / "ledger/ft_between_papers_strata.tsv", sep="\t", dtype=str)
+    ab = P.fulltext_source.fillna("").str.contains("abstract", case=False)
+    flow = pd.DataFrame([("Search records", 3806), ("Screened (title/abstract)", 1471), ("Full text sought", len(P)),
+                         ("Read in full", int((~ab).sum())), ("Eligible", int((P.eligible_between == "yes").sum())),
+                         ("Peer-reviewed, read in full", int((S.stratum == "main").sum()))], columns=["stage", "n"])
+    el = set(S[S.stratum == "main"].pmid); Ne = N[N.pmid.isin(el)]; cls = cls[cls.pmid.isin(el)]
     order = ["unknown", "H_pre", "N_native", "mixed_H_and_P", "partial_some_native", "N_and_H_side_by_side", "P_post"]
     lab = {"N_native": "Native lists", "partial_some_native": "Partly shared", "H_pre": "Shared list before running",
            "P_post": "Restricted to common set afterwards", "mixed_H_and_P": "Mixed within panel",
@@ -67,12 +77,12 @@ def fig1():
     a.barh(y, pc.values, color=[C["grey"] if k == "unknown" else (C["orange"] if k == "N_and_H_side_by_side" else C["blue"]) for k in order], height=0.6)
     a.set_yticks(y, [lab[k] for k in order])
     for yi, v in zip(y, pc.values): a.text(v + 2, yi, str(v), va="center")
-    a.set_xlim(0, 175); a.set_xlabel("comparison panels"); a.set_title(f"Handling of the list\n({pc.sum()} panels)"); label(a, "b", dx=-1.05)
+    a.set_xlim(0, 1.3 * pc.max()); a.set_xlabel("comparison panels"); a.set_title(f"Handling of the list\n({pc.sum()} panels)"); label(a, "b", dx=-1.05)
     a = ax[2]; k = list(nm); y = np.arange(len(k))[::-1]
     a.barh(y, pl.values, color=[C["orange"] if x == "native_and_harmonized_reported" else (C["grey"] if x == "not_stated" else C["blue"]) for x in k], height=0.6)
     a.set_yticks(y, [nm[x] for x in k])
     for yi, v in zip(y, pl.values): a.text(v + 0.5, yi, str(v), va="center")
-    a.set_xlim(0, 36); a.set_xlabel("papers"); a.set_title(f"Papers\n({len(el)})"); label(a, "c", dx=-1.0)
+    a.set_xlim(0, 1.3 * pl.max()); a.set_xlabel("papers"); a.set_title(f"Papers\n({len(el)})"); label(a, "c", dx=-1.0)
     save(fig, 1)
 
 
@@ -93,12 +103,12 @@ def fig2():
     lo, hi = -0.7, 1.0; a.plot([lo, hi], [lo, hi], color=C["grey"], lw=0.6, ls="--"); a.set_xlim(lo, hi); a.set_ylim(lo, hi)
     a.set_xlabel("published value"); a.set_ylabel("recomputed from released data"); a.set_title("Recomputed tables")
     a.legend(loc="upper left", fontsize=5.5, handletextpad=0.2, labels=["Distance enrichment,\n16 tools (Liu et al.)", "Literature support,\n5 tools (CellCall)"]); label(a, "a", dx=-0.3)
-    a = ax[1]; pn = ["liu999", "union", "union_h"]; x = np.arange(3); g = cr.set_index("panel").loc[pn]
+    a = ax[1]; pn = ["liu999", "common_h", "union", "union_h"]; x = np.arange(4); g = cr[cr.list_a == "full"].set_index("panel").loc[pn]
     a.bar(x - 0.18, g.N_gap, 0.34, color=C["blue"], label="each method's own list")
     a.bar(x + 0.18, g.H_gap, 0.34, color=C["orange"], hatch="////", edgecolor="white", label="shared list (569 pairs)")
-    a.axhline(0, color=C["black"], lw=0.6); a.set_xticks(x, ["original\npanel", "full\npanel", "shared\npairs only"])
+    a.axhline(0, color=C["black"], lw=0.6); a.set_xticks(x, ["original\npanel", "original,\nshared\npairs", "full\npanel", "full,\nshared\npairs"], fontsize=5.8)
     a.set_ylabel("CellChat − SingleCellSignalR\n(distance enrichment score)"); a.set_title("Two-method difference")
-    a.legend(loc="upper right", fontsize=5.8); a.set_ylim(-0.32, 0.42); label(a, "b", dx=-0.42)
+    a.legend(loc="upper right", fontsize=5.8); a.set_ylim(*lims(g.N_gap, g.H_gap, [0.42], pad=0.05)); label(a, "b", dx=-0.42)
     a = ax[2]; y = np.arange(len(rows))[::-1]
     a.barh(y, [r[1] for r in rows], color=[C["blue"] if "Signal" in r[0] else C["orange"] for r in rows], height=0.6)
     for yi, r in zip(y, rows): a.text(r[1] + 1.5, yi, str(r[1]), va="center")
@@ -152,7 +162,7 @@ def fig4():
     r = pd.read_csv(T / "ablation_rates.tsv", sep="\t")
     c = r[r.subset.str.startswith("code ")].copy(); c["code"] = c.subset.str[-1]; c["category"] = c.code.map(AZ)
     c["direct_share"] = c.D1 / c.K; c = c.sort_values("direct_share")
-    tot = r[r.subset == "claims: eligible papers"].iloc[0]
+    tot = r[r.subset.str.startswith("claims: main")].iloc[0]
     src(c.drop(columns=["code"]), "fig4_a", index=False); src(tot.to_frame().T, "fig4_b", index=False)
     fig, ax = plt.subplots(1, 2, figsize=(W, 112 * MM), layout="constrained", gridspec_kw={"width_ratios": [1.5, 1]})
     a = ax[0]; y = np.arange(len(c)); left = np.zeros(len(c))
@@ -189,7 +199,7 @@ def fig5():
     fig, ax = plt.subplots(1, 2, figsize=(W, 66 * MM), layout="constrained", gridspec_kw={"width_ratios": [1, 1.25]})
     a = ax[0]; a.scatter(pts.gain_own_list, pts.gain_shared_list, s=22, color=C["blue"], edgecolor="white", zorder=3)
     for _, r in pts.iterrows(): a.annotate(r.panel, (r.gain_own_list, r.gain_shared_list), xytext=(3, 3), textcoords="offset points", fontsize=6)
-    lim = (-0.15, 0.15); a.plot(lim, lim, ls="--", color=C["grey"], lw=0.6); a.axhline(0, color=C["lgrey"], lw=0.6); a.axvline(0, color=C["lgrey"], lw=0.6)
+    lim = lims(pts.gain_own_list, pts.gain_shared_list); a.plot(lim, lim, ls="--", color=C["grey"], lw=0.6); a.axhline(0, color=C["lgrey"], lw=0.6); a.axvline(0, color=C["lgrey"], lw=0.6)
     a.set_xlim(lim); a.set_ylim(lim); a.set_xlabel("gain with each method's own list"); a.set_ylabel("gain with the shared list")
     a.set_title("CellChat: trimean vs mean"); label(a, "a", dx=-0.3)
     a = ax[1]; y = np.arange(len(d))
@@ -247,41 +257,59 @@ def fig6():
 
 # ---------------- Figure 7: what the benchmarks reward ----------------
 def fig7():
+    from scipy.stats import spearmanr
     cov = pd.read_csv(T / "tx1_resource_coverage.tsv", sep="\t").set_index("resource")
-    t = pd.read_csv(T / "tx1_auc.tsv", sep="\t"); t = t[(t.score_col == "lrscore") & (t.eval_set == "orig") & (t.resource != "common_H") & (t.tf_term == "none")]
-    nat = t[~t.supplemented].set_index("resource").auc; sup = t[t.supplemented].set_index("resource").auc
-    a_df = cov.join(nat.rename("auc_as_distributed")).join(sup.rename("auc_pairs_added")).reset_index()
-    a_df["abs_change_vs_cellcall"] = (a_df.auc_as_distributed - a_df.set_index("resource").loc["cellcall", "auc_as_distributed"]).abs()
+    t = pd.read_csv(T / "tx1_auc.tsv", sep="\t"); t = t[(t.score_col == "lrscore") & (t.resource != "common_H") & (t.tf_term == "none")]
+    ES = [("orig", "as in original code (467–3,288 pairs per list)", C["blue"], "o"),
+          ("fixed159", "fixed: 159 labelled pairs", C["orange"], "s"), ("fixed_path", "fixed: 101 pairs with a TF path", C["green"], "D")]
+    rows, stats = [], []
+    for es, _, _, _ in ES:
+        nat = t[(t.eval_set == es) & ~t.supplemented].set_index("resource").auc; sup = t[(t.eval_set == es) & t.supplemented].set_index("resource").auc
+        d = cov.join(nat.rename("auc_as_distributed")).join(sup.rename("auc_pairs_added")).reset_index()
+        d["abs_change_vs_cellcall"] = (d.auc_as_distributed - d.set_index("resource").loc["cellcall", "auc_as_distributed"]).abs()
+        d["eval_set"] = es; rows.append(d)
+        o = d[d.resource != "cellcall"]
+        stats.append(dict(eval_set=es, median_as_distributed=d.auc_as_distributed.median(), median_pairs_added=d.auc_pairs_added.median(),
+                          spearman_coverage_auc=spearmanr(d.labelled_coverage, d.auc_as_distributed).statistic,
+                          spearman_distance_change=spearmanr(o.jaccard_distance_to_cellcall, o.abs_change_vs_cellcall).statistic,
+                          n_lists_coverage=len(d), n_lists_distance=len(o)))
+    a_df = pd.concat(rows, ignore_index=True); st = pd.DataFrame(stats).set_index("eval_set")
     pf = pd.read_csv(T / "pilot_db_feature.tsv", sep="\t")
     tf = pd.read_csv(T / "tx1_db_feature.tsv", sep="\t"); tf = tf[(tf.score_col == "lrscore") & (tf.tf_net == "TFActProfiler")]
     cx = pd.read_csv(T / "cx1_concordance.tsv", sep="\t"); cx = cx[cx.status == "ok"]
     w = cx.pivot_table(index=["scope", "resource"], columns="rule", values="concordance", aggfunc="mean"); w["d"] = w.ON - w.OFF
-    dH_cx = w.loc["common", "d"].mean()
+    dH_cx = w.loc["common", "d"].mean()   # 0 by construction: the 25 cytokines in the shared scope have no multi-subunit receptor
     c_rows = [dict(component="CellChat trimean", case=r.panel, gain_own=r.dN, gain_shared=r.dH) for r in pf.itertuples()]
     c_rows += [dict(component="transcription-factor term", case=f"{'added' if s_ else 'not added'} / {e}", gain_own=r.dN_median, gain_shared=r.dH) for r, s_, e in zip(tf.itertuples(), tf.supplemented, tf.eval_set)]
     c_rows += [dict(component="multimer rule (cytokine)", case=RES.get(res, res), gain_own=w.loc[("native", res), "d"], gain_shared=dH_cx) for res in w.loc["native"].index]
     c_df = pd.DataFrame(c_rows)
-    src(a_df, "fig7_ab", index=False); src(c_df, "fig7_c", index=False)
-    fig, ax = plt.subplots(1, 3, figsize=(W, 64 * MM), layout="constrained")
-    a = ax[0]
-    for _, r in a_df.iterrows(): a.plot([r.labelled_coverage, 1.0], [r.auc_as_distributed, r.auc_pairs_added], color=C["lgrey"], lw=0.5, zorder=1)
-    a.scatter(a_df.labelled_coverage, a_df.auc_as_distributed, color=C["blue"], s=16, edgecolor="white", zorder=3, label="list as distributed")
-    a.scatter([1.0] * len(a_df), a_df.auc_pairs_added, color=C["orange"], marker="s", s=16, edgecolor="white", zorder=3, label="evaluated pairs added")
-    a.axhline(0.5, color=C["grey"], lw=0.6, ls=":")
-    a.set_xlabel("fraction of the 159 labelled pairs in the list"); a.set_ylabel("AUROC"); a.set_title("Coverage and performance")
-    a.legend(loc="upper left", fontsize=6); label(a, "a", dx=-0.28)
-    a = ax[1]; a.scatter(a_df.jaccard_distance_to_cellcall, a_df.abs_change_vs_cellcall, color=C["blue"], s=16, edgecolor="white", zorder=3)
-    for _, r in a_df.iterrows():
-        if r.resource in ("cellcall", "icellnet", "hpmr", "celltalkdb", "cellchatdb"):
-            a.annotate(RES[r.resource], (r.jaccard_distance_to_cellcall, r.abs_change_vs_cellcall), xytext=(3, 3), textcoords="offset points", fontsize=6)
-    a.set_xlabel("fraction of pairs not shared with CellCall's list"); a.set_ylabel("|change in AUROC| vs CellCall's list")
-    a.set_title("Distance between lists"); label(a, "b", dx=-0.28)
+    src(a_df, "fig7_ab", index=False); src(st.reset_index(), "fig7_ab_stats", index=False); src(c_df, "fig7_c", index=False)
+    fig, ax = plt.subplots(1, 3, figsize=(W, 78 * MM), layout="constrained")
+    a = ax[0]; hs = []
+    for es, lab, col, mk in ES:
+        d = a_df[a_df.eval_set == es]
+        hs.append(a.scatter(d.labelled_coverage, d.auc_as_distributed, color=col, marker=mk, s=16, edgecolor="white", zorder=3,
+                  label=f"{lab}: ρ = {st.loc[es, 'spearman_coverage_auc']:.2f} (a), {st.loc[es, 'spearman_distance_change']:.2f} (b)"))
+        a.scatter([1.04 + 0.025 * [e for e, *_ in ES].index(es)] * len(d), d.auc_pairs_added, facecolor="none", edgecolor=col, marker=mk, s=14, lw=0.7, zorder=3)
+    a.axhline(0.5, color=C["grey"], lw=0.6, ls=":"); a.axvline(1.0, color=C["lgrey"], lw=0.5)
+    a.text(1.065, 0.31, "pairs\nadded", ha="center", fontsize=6, color=C["grey"])
+    a.set_xlim(0.1, 1.12); a.set_ylim(0.15, 0.85)
+    a.set_xlabel("fraction of the 159 labelled pairs in the list"); a.set_ylabel("AUROC (no transcription-factor term)"); a.set_title("Coverage and\nperformance")
+    label(a, "a", dx=-0.28)
+    fig.legend(handles=hs, loc="outside lower left", ncol=1, fontsize=5.8,
+               title="Evaluated pairs (filled: list as distributed; open: evaluated pairs added to every list); Spearman ρ, single dataset", title_fontsize=5.8, alignment="left")
+    a = ax[1]
+    for es, lab, col, mk in ES:
+        d = a_df[(a_df.eval_set == es) & (a_df.resource != "cellcall")]
+        a.scatter(d.jaccard_distance_to_cellcall, d.abs_change_vs_cellcall, color=col, marker=mk, s=16, edgecolor="white", zorder=3)
+    a.set_xlabel("fraction of pairs not shared with CellCall's list"); a.set_ylabel("|AUROC − AUROC with CellCall's list|")
+    a.set_title("Distance between lists\n(12 lists; CellCall's own excluded)"); label(a, "b", dx=-0.3)
     a = ax[2]
     for g_, col, mk in [("CellChat trimean", C["blue"], "o"), ("transcription-factor term", C["orange"], "s"), ("multimer rule (cytokine)", C["green"], "D")]:
         m_ = c_df.component == g_; a.scatter(c_df.gain_own[m_], c_df.gain_shared[m_], color=col, marker=mk, s=18, edgecolor="white", zorder=3, label=g_)
-    lim = (-0.15, 0.15); a.plot(lim, lim, ls="--", color=C["grey"], lw=0.6); a.axhline(0, color=C["lgrey"], lw=0.6); a.axvline(0, color=C["lgrey"], lw=0.6)
-    a.set_xlim(lim); a.set_ylim(lim); a.set_xticks([-0.1, 0, 0.1]); a.set_yticks([-0.1, 0, 0.1]); a.set_xlabel("gain with each method's own list"); a.set_ylabel("gain with a shared list")
-    a.set_title("Component gains, all cases"); a.legend(loc="upper left", fontsize=6); label(a, "c", dx=-0.28)
+    lim = lims(c_df.gain_own, c_df.gain_shared); a.plot(lim, lim, ls="--", color=C["grey"], lw=0.6); a.axhline(0, color=C["lgrey"], lw=0.6); a.axvline(0, color=C["lgrey"], lw=0.6)
+    a.set_xlim(lim); a.set_ylim(lim); a.set_xlabel("gain with each method's own list"); a.set_ylabel("gain with a shared list")
+    a.set_title("Component gains,\nall cases"); a.legend(loc="lower right", fontsize=5.5); label(a, "c", dx=-0.3)
     save(fig, 7)
 
 
