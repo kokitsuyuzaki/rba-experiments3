@@ -128,6 +128,11 @@ def rates(df, label):
                 direct_with_independent_truth=f(((df.evidence_code.isin(["D1", "D2"])) & (df.independent_truth.str.lower() == "yes")).sum(), K),
                 d2_flag_yes=int((df.d2_flag.str.lower() == "yes").sum()))
 main = Cr[Cr.stratum == "main"]
+# A016: all eligible strata with one record per study (versions of one study are not counted twice)
+from versions import representatives as _reps
+_elig = Pr[Pr.stratum.isin(["main", "published_unverified", "preprint_or_other", "abstract_only"])]
+_n_st, _rep_all = _reps(Pr.set_index("key")[["study_id", "stratum", "version_role"]], _elig.key)
+assert _n_st == _elig.study_id.nunique() == len(_rep_all)
 rows = [rates(main, "claims: main (eligible, peer-reviewed, full text)"),
         rates(Cr[Cr.stratum == "preprint_or_other"], "claims: eligible preprints and other layers (separate)"),
         rates(Cr[(Cr.stratum == "preprint_or_other") & (Cr.version_role != "earlier_version_same_stratum")], "claims: eligible preprints and other layers, one record per study (latest version)"),
@@ -137,6 +142,7 @@ rows = [rates(main, "claims: main (eligible, peer-reviewed, full text)"),
         rates(main.assign(evidence_code=main.evidence_code_as_coded), "claims: main, evidence codes as first coded (before the recheck)"),
         rates(Cr[Cr.stratum == "abstract_only"], "claims: eligible peer-reviewed, abstract only (separate)"),
         rates(Cr[Cr.stratum.isin(["main", "published_unverified", "preprint_or_other", "abstract_only"])], "claims: all eligible (sensitivity)"),
+        rates(Cr[Cr.key.isin(_rep_all)], "claims: all eligible, one record per study (the record in the highest stratum; sensitivity)"),
         rates(Cr[Cr.stratum == "uncertain"], "claims: uncertain-eligibility papers (separate)")]
 for code, g in main.groupby("code"): rows.append(rates(g, f"code {code}"))
 pd.DataFrame(rows).to_csv(f"{R}/ablation_rates.tsv", sep="\t", index=False)

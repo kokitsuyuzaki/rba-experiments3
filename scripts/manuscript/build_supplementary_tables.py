@@ -89,6 +89,11 @@ TABLES = [
     ("S77", "grail_baseline_rescoring.tsv", "GRAIL-Heart benchmark script: the two rule-based comparators scored with the first section's gene names (as released) and with the test section's own"),
     ("S78", "grail_graphs.tsv", "GRAIL-Heart: graphs built from the six sections (spots, edges, positive rate)"),
     ("S79", "ledger/recheck4/code_audit_overrides.tsv", "Ledger fields corrected after the code audit, with the scope of the evidence"),
+    ("S80", "tx1_k_only.tsv", "Testis reimplementation: labelled pairs by the number of original methods that selected them, and the AUROC of that number alone (diagnostic of the evaluation set, post hoc)"),
+    ("S81", "tx1_pairwise_groups.tsv", "Testis reimplementation: change of the AUROC after the addition split into four groups of rank comparisons, mean of 13 lists and per list (post hoc)"),
+    ("S82", "tx1_pairwise_cells.tsv", "Testis reimplementation: the same split per list and per number of original methods on each side"),
+    ("S83", "tx1_pairwise_same_k.tsv", "Testis reimplementation: comparisons between pairs selected by the same number of original methods only"),
+    ("S84", "grail2_all_positive_reference.tsv", "GRAIL-Heart: metrics of a reference that calls every edge positive, per rebuilt section, next to the released final-model test file"),
 ]
 rows = []
 for tid, f, desc in TABLES:

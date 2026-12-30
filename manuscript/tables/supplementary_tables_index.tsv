@@ -6,7 +6,7 @@ S4	Collated comparison panels of nine papers	36	results/tables/collation_panels.
 S5	Dependence of evaluation evidence on the inputs, per evaluation; for evaluated pairs, prior listing (D_listed), one list for all methods (D_common) and explicit addition (D_added) are separate rows	17	results/tables/leakage_ledger.tsv
 S6	Papers proposing components: eligibility, access and analysis stratum (duplicates resolved; see S24)	336	results/tables/ledger/ft_feature_papers_resolved.tsv
 S7	Component claims: evidence code, kind of component, quotes, stratum (duplicates resolved; see S24)	1471	results/tables/ledger/ft_feature_claims_resolved.tsv
-S8	Rates of direct tests with bounds: main analysis (peer-reviewed, published version read in full), other strata, sensitivity analyses, codes before the recheck; by kind of component (main)	36	results/tables/ablation_rates.tsv
+S8	Rates of direct tests with bounds: main analysis (peer-reviewed, published version read in full), other strata, sensitivity analyses, codes before the recheck; by kind of component (main)	37	results/tables/ablation_rates.tsv
 S9	SingleCellSignalR Table S2: rows collated against list versions	48	results/tables/r185_tableS2_rows.tsv
 S10	CellCall Table S3 recomputed	5	results/tables/cellcall_tableS3_reagg.tsv
 S11	Liu et al. distance enrichment scores recomputed	16	results/tables/liu2022_A3_des_reagg.tsv
@@ -78,3 +78,8 @@ S76	GRAIL-Heart benchmark script: gene names of the first section against the co
 S77	GRAIL-Heart benchmark script: the two rule-based comparators scored with the first section's gene names (as released) and with the test section's own	8	results/tables/grail_baseline_rescoring.tsv
 S78	GRAIL-Heart: graphs built from the six sections (spots, edges, positive rate)	6	results/tables/grail_graphs.tsv
 S79	Ledger fields corrected after the code audit, with the scope of the evidence	21	results/tables/ledger/recheck4/code_audit_overrides.tsv
+S80	Testis reimplementation: labelled pairs by the number of original methods that selected them, and the AUROC of that number alone (diagnostic of the evaluation set, post hoc)	4	results/tables/tx1_k_only.tsv
+S81	Testis reimplementation: change of the AUROC after the addition split into four groups of rank comparisons, mean of 13 lists and per list (post hoc)	71	results/tables/tx1_pairwise_groups.tsv
+S82	Testis reimplementation: the same split per list and per number of original methods on each side	208	results/tables/tx1_pairwise_cells.tsv
+S83	Testis reimplementation: comparisons between pairs selected by the same number of original methods only	14	results/tables/tx1_pairwise_same_k.tsv
+S84	GRAIL-Heart: metrics of a reference that calls every edge positive, per rebuilt section, next to the released final-model test file	7	results/tables/grail2_all_positive_reference.tsv

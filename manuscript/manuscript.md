@@ -315,8 +315,25 @@ the AUROC fell in 11 lists and rose in 2 (median 0.59 before, 0.53 after). With 
 unsupported) it fell from 0.61 to 0.44, and with at least four (19 pairs, 2 unsupported) from 0.76 to 0.53. These
 sets hold few unsupported pairs and score different pairs from the full set, so we report the change of sign as
 a sensitivity of the result to the evaluated pairs and not as a separate finding. The 101 pairs selected by one
-method only are not the 101 pairs with a path to a transcription factor; 57 pairs belong to both
-(Additional file 2).
+method only are not the 101 pairs with a path to a transcription factor; 57 pairs belong to both (Additional file 2).
+
+To see which rank comparisons carry the rise, we used the fact that the AUROC is the share of comparisons won: each
+of the 79 supported pairs is compared with each of the 80 unsupported pairs (6,320 comparisons), and a comparison
+scores 1 if the supported pair ranks higher, one half for a tie and 0 otherwise. We grouped the comparisons by
+the number of original methods that had selected each of the two pairs. This number is a property of how the
+evaluated pairs were chosen: used alone as a score, it already separates supported from unsupported pairs with
+an AUROC of 0.73. The analysis is therefore a diagnostic of the evaluation set, added after the results had been
+seen, and not a measure of prediction. Because a median cannot be split into parts, the split uses the mean over
+the 13 lists, which rose from 0.633 to 0.767 (+0.134; the median of the main analysis, 0.64 to 0.77, is unchanged).
+Comparisons of a supported pair selected by several methods with an unsupported pair selected by one method
+(3,128 comparisons) contributed +0.140. The reverse comparisons (396) contributed −0.019, those in which both
+pairs had been selected by several methods (552) −0.005, and those in which both had been selected by one method
+(2,244) +0.018; the four parts add up to the change of every list. When only the 2,423 comparisons between pairs
+selected by the same number of methods were scored, with that number as the denominator, the mean rose from
+0.615 to 0.657 (up in 9 lists, down in 4). This asks a different question from the 58-pair set above, which
+scores different pairs. Most of the rise thus came from comparisons between pairs that the original benchmark
+had selected in different ways, but a smaller rise remained among pairs selected equally often, so the way the
+pairs were selected does not account for all of it.
 
 **Evaluation labels in a model's input.** Released code can show a dependence that the text of a paper does not.
 In the third pass of Section 1 we had read the comparison script of GRAIL-Heart, a graph neural network for
@@ -379,12 +396,11 @@ only by comparison with other methods, by a case study, or by an ablation that c
 same time, and for 252 (28%) we found no comparison at all. Only 16% were direct tests whose outcome measured
 the benefit claimed, and 10% were direct tests whose evidence was independent of the methods' inputs. Of the
 194 papers with at least one judgeable claim, 56% tested at least one claim directly and 0.5% tested all of
-them. The 57 eligible preprint records gave a similar direct rate (24.1% of 286 judgeable claims). One study has two
-preprint records, so these are 56 studies; with one record per study the rate was 24.6%. Fourteen records are
+them. The 57 eligible records outside the peer-reviewed layer (55 preprints and 2 other records) gave a similar direct rate (24.1% of 286 judgeable claims). One study has two preprint records, so these are 56 studies; with one record per study the rate was 24.6%. Fourteen records are
 earlier versions of peer-reviewed papers (13 of them counted above); without them the rate was 24.0%. For four peer-reviewed
 papers only a preprint could be read; they are reported separately (none of their 23 judgeable claims was
 tested directly), and including them gives 23.8%. The 20 eligible
-papers available only as abstracts gave 59 claims, none of which could be judged.
+papers available only as abstracts gave 59 claims, none of which could be judged. Over all eligible layers together, 290 of 1,215 judgeable claims in 276 records were tested directly (23.9%); counting each study once, by its record in the highest layer, 270 of 1,133 claims in 261 studies (23.8%). These two totals are sensitivity analyses and are not the main result (221 of 906).
 
 Direct tests were commoner for some kinds of component than others. Claims about transport, diffusion or
 competition (50%), graph or deep-learning models (44%) and cell-type specificity (33%) were tested directly most
@@ -407,8 +423,7 @@ restricted to the shared pairs, the gains were +0.195 and +0.151 on the original
 on the full panel; the restricted panels did not agree with each other either. These values match predictions to
 the panel by displayed name, as the original code does. Matching by gene composition (Section 2) changed the scores of the run with the trimean and of the run with the mean: on the full panel the trimean score with CellChat's own list fell by 0.042 from the
 matching alone, more than the gain of 0.035 measured by name. We therefore scored the trimean and the mean runs
-again under the same matching and exclusion rules as in Section 2. By key, the gain with CellChat's own list was
-+0.062 on the original panel and +0.021 on the full panel, and with the shared list −0.060 and −0.073. On all
+again under the same matching and exclusion rules as in Section 2. By key, the gain with CellChat's own list was +0.062 on the original panel and +0.021 on the full panel, and with the shared list −0.060 and −0.073. Figure 5a shows the values matched by name (+0.075 and +0.035; −0.060 and −0.097); the values matched by key are in Additional file 2, and both sets come from the same two runs. On all
 ten evaluation sets that cover a whole panel the gain was positive with CellChat's own list and negative with
 the shared list under both ways of matching, but by key the own-list gain was below 0.01 on three of them (as low as 0.001), and no margin had been fixed for this score, so on those sets we cannot say that the sign differs. On the panels restricted afterwards to shared pairs
 the two gains had the same sign. This concerns the change of one method's score with a component, which is a

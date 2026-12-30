@@ -114,8 +114,8 @@ def identification():
         add(f'{name}: section whose edge counts reproduce accuracy, precision and recall exactly',
             f'{f}: accuracy={y["val_accuracy"]!r}, precision={y["val_precision"]!r}, recall={y["val_recall"]!r}, AUROC={y["val_auroc"]!r}',
             '; '.join(hits) if hits else 'no section fits',
-            'evaluated edges identified by arithmetic (one whole section)' if len(hits) == 1 else 'not identified',
-            'identified (evaluated edges)' if len(hits) == 1 else 'not identified')
+            'assuming one of the six rebuilt sections was evaluated on all its edges, only this section is consistent with accuracy, precision and recall' if len(hits) == 1 else 'not identified',
+            'consistent under that assumption; run, weights and split not identified' if len(hits) == 1 else 'not identified')
     # 2 public checkpoint
     sw = pd.read_csv(TABLES / 'grail_saved_weights_arms.tsv', sep='\t')
     a = sw[sw.variant == 'a_input_as_released'].set_index('section')
@@ -132,14 +132,14 @@ def identification():
         add(f'benchmark file, {m} row (deterministic rule)', f'{BEN}: AUROC={float(ben.loc[m, "lr_auroc"])!r}, AUPRC={float(ben.loc[m, "lr_auprc"])!r}',
             f'rerun: AUROC={float(bm.loc[m, "lr_auroc"])!r}, AUPRC={float(bm.loc[m, "lr_auprc"])!r} (train AX+LA+LV, test RA, gene names of AX)',
             f'absolute difference AUROC {abs(ben.loc[m, "lr_auroc"] - bm.loc[m, "lr_auroc"]):.1e}',
-            'identified (data, pair table, file order, test section, gene-name handling)' if abs(ben.loc[m, 'lr_auroc'] - bm.loc[m, 'lr_auroc']) < 1e-9 else 'not identified')
+            'consistent to all digits (data, pair table, file order, test section, gene-name handling)' if abs(ben.loc[m, 'lr_auroc'] - bm.loc[m, 'lr_auroc']) < 1e-9 else 'not identified')
     add('benchmark file, positive rate of the test section', f'{BEN}: cellchat lr_accuracy={float(ben.loc["cellchat", "lr_accuracy"])!r} (all edges predicted positive)',
-        f'RA: {g.loc["RA", "n_positive_thr0p1"]}/{g.loc["RA", "n_edges"]}={float(g.loc["RA", "n_positive_thr0p1"] / g.loc["RA", "n_edges"])!r}', 'test section = RA', 'identified')
+        f'RA: {g.loc["RA", "n_positive_thr0p1"]}/{g.loc["RA", "n_edges"]}={float(g.loc["RA", "n_positive_thr0p1"] / g.loc["RA", "n_edges"])!r}', 'consistent with RA', 'consistent')
     add('benchmark file, proposed-method row: number of parameters', f'{BEN}: n_params={int(ben.loc["grail_heart", "n_params"])}',
         f'rerun at b876f4c: n_params={int(bm.loc["grail_heart", "n_params"])}', 'the model built by the released script differs in size from the one in the file; baseline sizes are equal (' + ', '.join(f'{m}: {int(ben.loc[m, "n_params"])} vs {int(bm.loc[m, "n_params"])}' for m in ('mlp', 'gcn', 'graphsage', 'single_task_gat')) + ')',
         'code state of the file not identical to b876f4c for the proposed model')
     add('benchmark file, proposed-method row: AUROC', f'{BEN}: {float(ben.loc["grail_heart", "lr_auroc"])!r}; article: 0.9425', f'rerun seed 42: {float(bm.loc["grail_heart", "lr_auroc"])!r}',
-        'the article value equals the final-model file, not the benchmark file; rerun is a third value', 'different runs')
+        'the article value agrees after rounding with the final-model file and differs from the benchmark file; the rerun gives a third value', 'origin of the article value not identified')
     # 4 ablation
     aa = pd.read_csv(TABLES / 'grail_ablation_arms.tsv', sep='\t')
     aa = aa[(aa.seed == 42) & (aa.epoch_kind == 'selected_by_released_rule')].set_index('arm')
@@ -151,13 +151,13 @@ def identification():
     ints = [r for r, v in prod.items() if abs(v - round(v)) < 1e-6]
     add('ablation file, validation section (accuracy x number of edges must be an integer)',
         f'{ABL}: dual_edges lr_accuracy={float(abl.loc["dual_edges", "lr_accuracy"])!r}',
-        '; '.join(f'{r}: {v:.4f}' for r, v in prod.items()), f'integer only for {"+".join(ints)}', 'identified (validation section)' if ints == ['LV'] else 'not identified')
+        '; '.join(f'{r}: {v:.4f}' for r, v in prod.items()), f'integer only for {"+".join(ints)}', 'consistent with LV only (validation section)' if ints == ['LV'] else 'not identified')
     logs = pd.read_csv(TABLES / 'grail_final_model_logs.tsv', sep='\t')
     add('final-model run: epochs in the public training logs', 'article dataset table: training epochs 125',
         '; '.join(f'log {r.log_folder}: {r.n_epochs_logged} epochs, training steps {r.first_training_step}-{r.last_training_step}' for r in logs.itertuples()),
         'the later log has 125 epochs and starts at training step 321 (a resumed run); the public checkpoint carries epoch 153; whether these belong together cannot be decided from the released material', 'not identified')
     # 5 data
-    add('number of spots', 'article dataset table: 42,654', f'sum over six sections: {int(g.n_spots.sum())}', 'equal', 'identified (data files)')
+    add('number of spots', 'article dataset table: 42,654', f'sum over six sections: {int(g.n_spots.sum())}', 'equal', 'consistent (data files)')
     add('number of graph edges', 'article dataset table: 682,948', f'sum over six sections (k=6 graph of the released code): {int(g.n_edges.sum())}', 'different', 'not identified')
     n_pairs = len(pd.read_csv(RUN / 'code' / 'data' / 'lr_database_cache.csv'))
     add('number of pairs in the pair table', 'article: 22,234', f'cache file distributed with the public demo: {n_pairs}', 'equal' if n_pairs == 22234 else 'different', 'consistent')

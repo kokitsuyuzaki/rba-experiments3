@@ -26,6 +26,7 @@ been seen when it was made.
 | Recount and clarification (2026-12-29) | Duplicated papers resolved claim by claim; main analyses limited to peer-reviewed full texts as in the plan; scTensor values summarised in the unit of the original figure and checked with the original evaluation code; strict two-method decomposition with identical input; fixed evaluation sets added to Fig. 7 | **all results seen (post hoc)**; no eligibility or evaluation rule was changed to fit the results |
 | Second reading and sensitivity analyses (2026-12-30) | Second reading of the shared-list codes; separate facts for evaluated pairs in a list, one list for all methods and explicit addition; evaluation-set sensitivity on the intestinal sample; fixed evaluation sets shown in Fig. 7 | **all results seen (post hoc)** |
 | Third pass and corrections (2026-12-30) | Supplements and code of papers stating the list in no panel; reported versus demonstrated sharing; versions of one study; independent keys for matching on the intestinal sample; testis scoring corrected (pairs without output tied at one floor, matching by gene composition, pairs added in the method's notation), with the first-run values kept | **all results seen, including target values supplied by an external check (post hoc)** |
+| Fifth check (2026-12-30) | Change of the testis AUROC split by rank comparisons and by the number of original methods that selected each pair; component claims over all layers with one record per study; released code of GRAIL-Heart: whether the audit measurements disturbed the random-number sequence of training, gene columns aligned across sections, an all-ones input, statements about the origin of published values weakened | **all results seen, including target values supplied by an external check (post hoc)** |
 | Fourth check (2026-12-30) | What the rise after the addition in the testis reimplementation consists of (join of outputs, pairs without output, alternative sets of scored pairs); containment counted in both directions; CellChat mean runs scored with the independent keys; studies counted per aggregate; first and final supplement check in separate columns; released code of one further comparison read and run for the route from evaluation labels to model input | **all results seen, including target values supplied by an external check (post hoc)** |
 
 For the scTensor rerun, alternative evaluations (one-to-one matching of patterns, and choosing patterns
@@ -289,6 +290,29 @@ No pair was selected by all five methods. The selection columns are those of the
 sets are nested or overlapping and are not independent replicates; the set of 139 is chosen from the outputs.
 The 101 pairs selected by one method and the 101 pairs with a path to a transcription factor share 57 pairs.
 An independent script that uses only the standard library recomputes these values from the saved files.
+
+Change of the AUROC by rank comparison (post hoc, fifth check). For a list, the AUROC equals the sum, over the
+79 × 80 = 6,320 comparisons of a supported with an unsupported pair, of 1 (supported ranked higher), 0.5 (tie)
+or 0, divided by 6,320; pairs without output share one floor value. For each list the difference of this sum
+after and before the addition was taken inside cells defined by the number k of original methods that had
+selected the supported pair and the number that had selected the unsupported pair, and divided by 6,320, so
+that the cells add up to the change of that list (checked to 10^−12 for every list). k alone as a score gives an
+AUROC of 0.726 on the 159 pairs (supported / unsupported pairs: k = 1, 33 / 68; k = 2, 13 / 5; k = 3, 16 / 5;
+k = 4, 17 / 2). The table gives the arithmetic mean over the 13 lists; the median used in the main analysis
+(0.637 → 0.767) does not decompose.
+
+| Comparisons (supported pair; unsupported pair) | Number | Share won, before → after | Contribution to the change | Lists with positive / negative contribution |
+|---|---|---|---|---|
+| several methods; one method | 3,128 | 0.668 → 0.950 | +0.1398 | 13 / 0 |
+| one method; several methods | 396 | 0.497 → 0.189 | −0.0193 | 0 / 13 |
+| several methods; several methods | 552 | 0.592 → 0.534 | −0.0050 | 2 / 11 |
+| one method; one method | 2,244 | 0.619 → 0.671 | +0.0184 | 10 / 2 |
+| all | 6,320 | 0.633 → 0.767 | +0.1339 | 13 / 0 |
+
+Restricted to the 2,423 comparisons with equal k on both sides, and divided by 2,423, the mean share won was
+0.615 before and 0.657 after (9 lists up, 4 down). k comes from the selection columns of the original curated
+table; the analysis describes how the evaluated pairs were chosen and is not an independent measure of
+prediction, and a pair without a supporting report is not treated as a true negative.
 
 **Two methods and two lists on the intestinal sample.** CellChat v1.0.0 (trimean) and SingleCellSignalR were
 run on the single-cell data of sample A3 with CellChatDB v1.0.0 (CellChat only), the single-protein subset of

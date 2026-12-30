@@ -92,7 +92,7 @@ def main():
         'grail_reported_vs_released.tsv', 'reaggregated')
     add('correction', PANELS, P17, 'dataset', current('ft_between_panels_resolved.tsv', 'panel_id', P17, 'dataset'),
         'benchmark script: four sections of Heart Cell Atlas v2 Visium (train AX, LA, LV; test RA); proposed-method row of the published table: final-model run, test section SP',
-        'grail_run_identification.tsv', 'identified for the comparator rows (exact agreement of the rule-based rows); by arithmetic for the proposed-method row')
+        'grail_run_identification.tsv', 'comparator rows consistent with RA (exact agreement of the rule-based rows); proposed-method row consistent with SP only under the assumption of one whole section; not identified')
     add('correction', PANELS, 'Table19', 'notes (add)', current('ft_between_panels_resolved.tsv', 'panel_id', 'Table19', 'notes'),
         'the GRAIL-Heart time 0.11 s equals the benchmark file (0.1077 s), i.e. the benchmark-script model, while the accuracy row of the same method in the benchmarking table comes from the final-model run',
         'grail_reported_vs_released.tsv', 'reaggregated')
