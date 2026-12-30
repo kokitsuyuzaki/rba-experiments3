@@ -40,6 +40,15 @@ listed = set(zip(rc.key, rc.batch, rc.claim_id))
 assert set(zip(Cd.key, Cd.batch, Cd.claim_id)) == listed, "every claim of a duplicated paper must be listed in the resolution table"
 drop_c = set(zip(rc[rc.action == "drop"].key, rc[rc.action == "drop"].batch, rc[rc.action == "drop"].claim_id))
 Cr = C[[(k, b, i) not in drop_c for k, b, i in zip(C.key, C.batch, C.claim_id)]].copy()
+# Two batches numbered their claims independently. A claim kept from the second batch whose number collides with a
+# different claim kept from the first batch gets a new number (A013); the original number is kept in claim_id_as_coded.
+Cr["claim_id_as_coded"] = Cr.claim_id
+for k, g in Cr[Cr.claim_id.duplicated(keep=False)].groupby("key"):
+    nxt = max(int(i.rsplit("-", 1)[1]) for i in Cr.loc[Cr.key == k, "claim_id"]) + 1
+    for idx in g[g.claim_id.duplicated(keep="first")].index:
+        assert g.loc[g.claim_id == Cr.loc[idx, "claim_id"], "component"].nunique() > 1, "identical claims must be merged in the resolution table, not renumbered"
+        Cr.loc[idx, "claim_id"] = f"{k}-{nxt}"; nxt += 1
+assert not Cr.claim_id.duplicated().any()
 
 # --- post hoc rechecks against the primary sources (A012): evidence codes and the version that was read
 K = f"{R}/ledger/recheck"
@@ -59,6 +68,15 @@ for r in d1.itertuples():
         Cr.loc[m, "recheck_note"] = "recoded after rereading: parameter sensitivity or replicate runs, not removal of the component"
     elif r.d2_flag_after == "yes":
         Cr.loc[m, "d2_flag"] = "yes"; Cr.loc[m, "crossed_with"] = CROSS.get(r.key, r.crossed_with)
+# A013: single-claim rechecks named by a reader (files ledger/recheck2/*_<claim>.tsv with evidence_code_old/new and reason)
+import glob as _glob
+for f in sorted(_glob.glob(f"{R}/ledger/recheck2/*_[0-9]*_[0-9]*.tsv")):
+    for r in pd.read_csv(f, sep="\t", dtype=str).itertuples():
+        m = Cr.claim_id == r.claim_id; assert m.sum() == 1 and Cr.loc[m, "evidence_code"].item() == r.evidence_code_old, r.claim_id
+        Cr.loc[m, "evidence_code"] = r.evidence_code_new; Cr.loc[m, "d2_flag"] = np.nan
+        for col in ["endpoint_matches_claim", "independent_truth", "circular_truth"]: Cr.loc[m, col] = getattr(r, col)
+        Cr.loc[m, "p_subtype"] = "confounded_ablation" if r.evidence_code_new == "P" else np.nan
+        Cr.loc[m, "recheck_note"] = "recoded after rereading (A013): " + r.reason
 v_ok = set(ver[ver.status == "confirmed"].key); v_un = set(ver[ver.status == "unverified_published"].key)
 for r in ver[ver.status == "not_in_published"].itertuples():   # found in the preprint only; supplement of the published version not read
     m = Cr.claim_id == r.item_id; assert m.sum() == 1
@@ -83,6 +101,8 @@ Pr["stratum"] = Pr.apply(stratum, axis=1)
 _pub = set(Pr[Pr.layer == "peer_reviewed"].method_name.fillna("").str.lower()) - {""}
 Pr["same_method_has_peer_reviewed_record"] = (Pr.layer != "peer_reviewed") & Pr.method_name.fillna("").str.lower().isin(_pub)   # versions kept as separate records, never summed across strata
 Cr = Cr.merge(Pr[["key", "stratum", "layer", "access", "version_read"]], on="key", how="left")
+_n = Cr.groupby("key").size()
+Pr["n_claims"] = Pr.key.map(_n).fillna(0).astype(int)   # recounted from the resolved claims, so that a renumbered claim is not lost
 Pr.to_csv(f"{R}/ledger/ft_feature_papers_resolved.tsv", sep="\t", index=False)
 Cr.to_csv(f"{R}/ledger/ft_feature_claims_resolved.tsv", sep="\t", index=False)
 

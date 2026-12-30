@@ -1,0 +1,73 @@
+panel	eval_set	tail_k	run	DES_name_match	DES_key_match	n_celltype_pairs
+original_999	all pairs	99	released_cc	-0.07124418777309068	-0.07124418777309068	15
+original_999	all pairs	99	released_scsr	-0.35196328148056205	-0.35196328148056205	15
+original_999	all pairs	99	cc_full	-0.07124418777309068	-0.07124418777309068	15
+original_999	all pairs	99	cc_mono	0.0782151872895831	0.0782151872895831	15
+original_999	all pairs	99	cc_b	-0.3178495566710116	-0.3178495566710116	15
+original_999	all pairs	99	cc_h	-0.494367866092638	-0.494367866092638	15
+original_999	all pairs	99	scsr_b	-0.35196328148056205	-0.35196328148056205	15
+original_999	all pairs	99	scsr_mono	-0.06290363138288155	-0.06290363138288155	15
+original_999	all pairs	99	scsr_h	-0.4168933276848075	-0.4168933276848075	15
+original_999	outputable pairs, tail 10%	80	released_cc	-0.17506933635747998	-0.17506933635747998	15
+original_999	outputable pairs, tail 10%	80	released_scsr	-0.418349263934365	-0.418349263934365	15
+original_999	outputable pairs, tail 10%	80	cc_full	-0.17506933635747998	-0.17506933635747998	15
+original_999	outputable pairs, tail 10%	80	cc_mono	0.002510636178213869	0.002510636178213869	15
+original_999	outputable pairs, tail 10%	80	cc_b	-0.38550203966669444	-0.38550203966669444	15
+original_999	outputable pairs, tail 10%	80	cc_h	-0.5240698792598723	-0.5240698792598723	15
+original_999	outputable pairs, tail 10%	80	scsr_b	-0.418349263934365	-0.418349263934365	15
+original_999	outputable pairs, tail 10%	80	scsr_mono	-0.16058437067686795	-0.16058437067686795	15
+original_999	outputable pairs, tail 10%	80	scsr_h	-0.47989234798969144	-0.47989234798969144	15
+original_999	outputable pairs, tail size fixed	99	released_cc	-0.12497078962322954	-0.12497078962322954	15
+original_999	outputable pairs, tail size fixed	99	released_scsr	-0.267518656412047	-0.267518656412047	15
+original_999	outputable pairs, tail size fixed	99	cc_full	-0.12497078962322954	-0.12497078962322954	15
+original_999	outputable pairs, tail size fixed	99	cc_mono	0.13659514120440666	0.13659514120440666	15
+original_999	outputable pairs, tail size fixed	99	cc_b	-0.2535318584679817	-0.2535318584679817	15
+original_999	outputable pairs, tail size fixed	99	cc_h	-0.3783555369283769	-0.3783555369283769	15
+original_999	outputable pairs, tail size fixed	99	scsr_b	-0.267518656412047	-0.267518656412047	15
+original_999	outputable pairs, tail size fixed	99	scsr_mono	-0.012133080544221343	-0.012133080544221343	15
+original_999	outputable pairs, tail size fixed	99	scsr_h	-0.34556273392714515	-0.34556273392714515	15
+original_999	shared pairs (after running)	15	released_cc	0.04285652373867289	0.04285652373867289	15
+original_999	shared pairs (after running)	15	released_scsr	0.241549757151493	0.241549757151493	15
+original_999	shared pairs (after running)	15	cc_full	0.04285652373867289	0.04285652373867289	15
+original_999	shared pairs (after running)	15	cc_mono	0.016360797242946392	0.016360797242946392	15
+original_999	shared pairs (after running)	15	cc_b	-0.1301425597778113	-0.1301425597778113	15
+original_999	shared pairs (after running)	15	cc_h	-0.0011202346235179683	-0.0011202346235179683	15
+original_999	shared pairs (after running)	15	scsr_b	0.241549757151493	0.241549757151493	15
+original_999	shared pairs (after running)	15	scsr_mono	0.241549757151493	0.241549757151493	15
+original_999	shared pairs (after running)	15	scsr_h	0.241549757151493	0.241549757151493	15
+recomputed_2099	all pairs	209	released_cc	-0.010970100928081834	-0.035722547696565694	15
+recomputed_2099	all pairs	209	released_scsr	-0.20957722716058588	-0.20957722716058588	15
+recomputed_2099	all pairs	209	cc_full	-0.010970100928081834	-0.035722547696565694	15
+recomputed_2099	all pairs	209	cc_mono	0.1487526759524931	0.13492834199442802	15
+recomputed_2099	all pairs	209	cc_b	-0.20156962499689018	-0.20156962499689018	15
+recomputed_2099	all pairs	209	cc_h	-0.37699497897045103	-0.3851455249830123	15
+recomputed_2099	all pairs	209	scsr_b	-0.20957722716058588	-0.20957722716058588	15
+recomputed_2099	all pairs	209	scsr_mono	0.11780256767749786	0.11780256767749786	15
+recomputed_2099	all pairs	209	scsr_h	-0.10012804103141543	-0.10012804103141543	15
+recomputed_2099	outputable pairs, tail 10%	190	released_cc	-0.048411722992706636	-0.055125295276310986	15
+recomputed_2099	outputable pairs, tail 10%	190	released_scsr	-0.21035093114885228	-0.21035093114885228	15
+recomputed_2099	outputable pairs, tail 10%	190	cc_full	-0.048411722992706636	-0.055125295276310986	15
+recomputed_2099	outputable pairs, tail 10%	190	cc_mono	0.13567904194115118	0.12181171193850583	15
+recomputed_2099	outputable pairs, tail 10%	190	cc_b	-0.2066166740449246	-0.2066166740449246	15
+recomputed_2099	outputable pairs, tail 10%	190	cc_h	-0.39874457484513115	-0.40881049840008643	15
+recomputed_2099	outputable pairs, tail 10%	190	scsr_b	-0.21035093114885228	-0.21035093114885228	15
+recomputed_2099	outputable pairs, tail 10%	190	scsr_mono	0.11366918658286602	0.11366918658286602	15
+recomputed_2099	outputable pairs, tail 10%	190	scsr_h	-0.16345888455887034	-0.16345888455887034	15
+recomputed_2099	outputable pairs, tail size fixed	209	released_cc	-0.0021667073172743152	-0.02325009890904732	15
+recomputed_2099	outputable pairs, tail size fixed	209	released_scsr	-0.17797205811005457	-0.17797205811005457	15
+recomputed_2099	outputable pairs, tail size fixed	209	cc_full	-0.0021667073172743152	-0.02325009890904732	15
+recomputed_2099	outputable pairs, tail size fixed	209	cc_mono	0.1750228043592868	0.16187290560158576	15
+recomputed_2099	outputable pairs, tail size fixed	209	cc_b	-0.16778979544730852	-0.16778979544730852	15
+recomputed_2099	outputable pairs, tail size fixed	209	cc_h	-0.278430801352581	-0.3268264786827875	15
+recomputed_2099	outputable pairs, tail size fixed	209	scsr_b	-0.17797205811005457	-0.17797205811005457	15
+recomputed_2099	outputable pairs, tail size fixed	209	scsr_mono	0.10365372629637468	0.10365372629637468	15
+recomputed_2099	outputable pairs, tail size fixed	209	scsr_h	0.12853189934229908	0.12853189934229908	15
+recomputed_2099	shared pairs (after running)	21	released_cc	-0.27422149230876297	-0.27422149230876297	15
+recomputed_2099	shared pairs (after running)	21	released_scsr	-0.40522888841930216	-0.40522888841930216	15
+recomputed_2099	shared pairs (after running)	21	cc_full	-0.27422149230876297	-0.27422149230876297	15
+recomputed_2099	shared pairs (after running)	21	cc_mono	-0.2816670431125309	-0.2816670431125309	15
+recomputed_2099	shared pairs (after running)	21	cc_b	-0.2799149748336713	-0.2799149748336713	15
+recomputed_2099	shared pairs (after running)	21	cc_h	-0.2816670431125309	-0.2816670431125309	15
+recomputed_2099	shared pairs (after running)	21	scsr_b	-0.40522888841930216	-0.40522888841930216	15
+recomputed_2099	shared pairs (after running)	21	scsr_mono	-0.40522888841930216	-0.40522888841930216	15
+recomputed_2099	shared pairs (after running)	21	scsr_h	-0.40522888841930216	-0.40522888841930216	15

@@ -1,8 +1,8 @@
 paper_class	scRNA	spatial
-Stated in no panel	22	29
-Shared before running, all panels	14	7
-Shared before running; other panels not stated	5	3
-Shared, with restriction after running	1	4
-Native or partly shared only	12	4
-Both, in different panels	3	4
+Stated in no panel	23	33
+Shared before running, all panels	12	5
+Shared before running; other panels not stated	6	4
+Shared, with restriction after running or mixed	0	2
+Native, or shared for some methods only	14	5
+Native and shared, in different panels	2	2
 Native and shared, same comparison	3	1

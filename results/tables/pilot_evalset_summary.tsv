@@ -1,0 +1,18 @@
+quantity	n
+names of the original panel	999
+original panel: names in the CellChat list	634
+original panel: names in the SingleCellSignalR list	329
+original panel: names in neither list (excluded)	196
+original panel: excluded names with several parent complexes	39
+recomputed panel: names in neither list (excluded)	196
+excluded names in both panels	196
+excluded names only in the original panel	0
+excluded names only in the recomputed panel	0
+original-panel excluded names absent from the recomputed panel	0
+released CellChat predictions (cell-type pair x name)	2784
+released SingleCellSignalR predictions (cell-type pair x name)	9445
+released CellChat predictions with an excluded name	0
+released SingleCellSignalR predictions with an excluded name	0
+near cell-type pairs	12
+far cell-type pairs	3
+shared list: pairs whose CellChat displayed name differs from the gene names	26

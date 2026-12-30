@@ -16,10 +16,10 @@ Rules (analysis_plan §3)
     not_stated            no panel states the handling in the materials checked
     side_by_side          a panel reports native and shared lists for the same comparison
     shared_pre_all        every panel: shared list given before running
-    shared_pre_stated     stated panels all shared before running; other panels not stated
+    shared_pre_stated     stated panels all shared before running; other panels, or other methods of a panel, not stated
     shared_post_or_mixed  stated panels are shared lists and include a restriction after running or a mixture
     native_or_partial     stated panels all native or partly shared
-    native_and_shared_panels   both kinds, in different panels
+    native_and_shared_panels   both kinds, in different panels (a panel stated for some methods only is not the native kind)
 Outputs: ledger/ft_between_papers_resolved.tsv, ft_between_panels_resolved.tsv, ft_between_paper_dbclass.tsv,
   ledger/ft_between_papers_strata.tsv, between_counts.tsv (long: stratum x layer x origin), between_omission_summary.tsv."""
 import glob
@@ -68,12 +68,36 @@ Q = Q[Q.pmid.isin(E.pmid)].merge(P[["pmid", "stratum", "origin"]], on="pmid")
 assert Q.input_layer.notna().all() and Q.db_setting_std.notna().all()
 assert set(E.pmid) == set(Q.pmid), set(E.pmid) ^ set(Q.pmid)
 
-HS, NS = {"H_pre", "P_post", "mixed_H_and_P"}, {"N_native", "partial_some_native"}
+# ---- shared-list re-audit (A013): pair list before inference, gene restriction and evaluation set kept apart
+AU = pd.concat([rd(f) for f in sorted(glob.glob(f"{R}/ledger/recheck2/shared_audit_*.tsv"))], ignore_index=True)
+assert not AU.duplicated(["pmid", "panel_id"]).any()
+need = Q[~Q.db_setting_std.isin(["N_native", "unknown"])]
+assert set(zip(need.pmid, need.panel_id)) == set(zip(AU.pmid, AU.panel_id)), "every panel coded as shared, partial, mixed or side by side must be re-audited"
+STRICT = {"N_native", "H_pre", "P_post", "mixed_H_and_P", "partial_some_native", "shared_some_rest_unknown", "one_side_superset", "N_and_H_side_by_side", "gene_restriction_only", "unknown"}
+assert set(AU.db_setting_strict) <= STRICT, set(AU.db_setting_strict) - STRICT
+AU = AU.rename(columns={"evidence_location": "strict_evidence_location", "evidence_quote": "strict_evidence_quote", "sources_checked": "strict_sources_checked"})
+Q = Q.merge(AU.drop(columns=["methods_compared", "db_setting_std", "changed"]), on=["pmid", "panel_id"], how="left")
+Q["db_setting_before_reaudit"] = Q.db_setting_std
+Q["db_setting_std"] = Q.db_setting_strict.fillna(Q.db_setting_std)
+Q["reaudited"] = Q.db_setting_strict.notna()
+# scope of the material behind a panel without a stated pair list: supplement checked / not checked / not recorded
+sup = Q.pmid.map(P.set_index("pmid").supp_checked).fillna("unknown")
+sup = np.where(Q.reaudited, Q.supp_checked_now.replace({"not_retrievable": "no"}), sup)
+NOLIST = ["unknown", "gene_restriction_only"]
+Q["unknown_scope"] = np.where(Q.db_setting_std.isin(NOLIST), pd.Series(sup, index=Q.index).map({"yes": "checked_main_and_supp", "no": "supp_not_checked", "unknown": "supp_check_not_recorded"}), None)
+Q.loc[Q.db_setting_std.isin(NOLIST) & (Q.stratum == "abstract_only"), "unknown_scope"] = "abstract_only"
+assert Q[Q.db_setting_std.isin(NOLIST)].unknown_scope.notna().all()
+
+HS, NS = {"H_pre", "P_post", "mixed_H_and_P"}, {"N_native", "partial_some_native", "shared_some_rest_unknown", "one_side_superset"}
 def cls(s):
-    full = set(s); s = full - {"unknown"}
+    full = set(s).copy(); full = {("unknown" if x == "gene_restriction_only" else x) for x in full}; s = full - {"unknown"}
     if not s: return "not_stated"
     if "N_and_H_side_by_side" in s: return "side_by_side"
     if s == {"H_pre"}: return "shared_pre_all" if "unknown" not in full else "shared_pre_stated"
+    # a panel in which the list is stated for some methods only does not show that the others used their own list:
+    # beside shared panels it counts as "others not stated", never as the native side
+    s2 = s - {"shared_some_rest_unknown"}
+    if s2 and s2 != s and s2 <= HS: return "shared_pre_stated" if s2 == {"H_pre"} else "shared_post_or_mixed"
     if s <= HS: return "shared_post_or_mixed"
     if s <= NS: return "native_or_partial"
     return "native_and_shared_panels"
@@ -91,8 +115,10 @@ for st in ["main", "published_unverified", "preprint_or_other", "abstract_only",
             if not len(q): continue
             pc = q.groupby("pmid").db_setting_std.apply(cls)
             r = dict(stratum=st, input_layer=ly, origin=og, n_papers=q.pmid.nunique(), n_panels=len(q))
-            for k in ["unknown", "H_pre", "N_native", "mixed_H_and_P", "partial_some_native", "N_and_H_side_by_side", "P_post"]: r[f"panels_{k}"] = int((q.db_setting_std == k).sum())
-            r["panels_unknown_supp_not_checked"] = int(((q.db_setting_std == "unknown") & (q.unknown_scope != "checked_main_and_supp")).sum())
+            for k in ["unknown", "gene_restriction_only", "H_pre", "N_native", "mixed_H_and_P", "partial_some_native", "shared_some_rest_unknown", "one_side_superset", "N_and_H_side_by_side", "P_post"]: r[f"panels_{k}"] = int((q.db_setting_std == k).sum())
+            nl = q[q.db_setting_std.isin(NOLIST)]; r["panels_no_list_stated"] = len(nl)
+            for k in ["checked_main_and_supp", "supp_not_checked", "supp_check_not_recorded", "abstract_only"]: r[f"no_list_{k}"] = int((nl.unknown_scope == k).sum())
+            r["panels_reaudited"] = int(q.reaudited.sum()); r["panels_changed_by_reaudit"] = int((q.db_setting_std != q.db_setting_before_reaudit).sum())
             for k in ["not_stated", "shared_pre_all", "shared_pre_stated", "shared_post_or_mixed", "native_or_partial", "native_and_shared_panels", "side_by_side"]: r[f"papers_{k}"] = int((pc == k).sum())
             rows.append(r)
             if og == "all" and st != "all_eligible": pcs.append(pc.rename("paper_db_class").reset_index().assign(stratum=st, input_layer=ly))
@@ -100,6 +126,9 @@ out = pd.DataFrame(rows)
 out.to_csv(f"{R}/between_counts.tsv", sep="\t", index=False)
 pd.concat(pcs).to_csv(f"{R}/ledger/ft_between_paper_dbclass.tsv", sep="\t", index=False)
 Po.groupby(["eligible_between", "layer"]).size().rename("n_papers").reset_index().to_csv(f"{R}/between_omission_summary.tsv", sep="\t", index=False)
+ch = Q[Q.db_setting_std != Q.db_setting_before_reaudit][["pmid", "panel_id", "stratum", "input_layer", "methods_compared", "db_setting_before_reaudit", "db_setting_std", "per_method_inputs", "gene_set_restriction", "candidate_lr_pre", "eval_set_post", "strict_reason", "strict_evidence_location", "strict_evidence_quote", "strict_sources_checked"]]
+ch.to_csv(f"{R}/between_reaudit_changes.tsv", sep="\t", index=False)
+print("re-audited panels:", int(Q.reaudited.sum()), "| changed:", len(ch), "|", pd.crosstab(ch.db_setting_before_reaudit, ch.db_setting_std).to_string())
 print("search-and-screening records:", len(P0), "| abstract only:", int(P0.fulltext_source.fillna('').str.contains('abstract', case=False).sum()),
       "| cross-check candidates:", len(Po), Po.eligible_between.value_counts().to_dict())
 print("eligible papers by stratum:", E.stratum.value_counts().to_dict(), "| by origin:", E.origin.value_counts().to_dict())

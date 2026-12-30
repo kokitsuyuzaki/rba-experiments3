@@ -1,9 +1,9 @@
 table	title	rows	source
 S1	Lead cases: claim, comparison, handling of the list, dependence of evidence, provenance, finding	11	results/tables/main_audit_table.tsv
 S2	Papers comparing methods: eligibility, origin (search and screening, or cross-check from the component papers), publication type, version read, stratum	204	results/tables/ledger/ft_between_papers_resolved.tsv
-S3	Comparison panels of eligible papers: handling of the list with verbatim quote, inference input, whether the supplement was checked for panels not stated, stratum	533	results/tables/ledger/ft_between_panels_resolved.tsv
+S3	Comparison panels of eligible papers: handling of the list (after the second reading), per-method inputs, gene restriction, candidate pair list before inference, evaluation set after running, quotes, inference input, scope of material for panels without a stated list, stratum	533	results/tables/ledger/ft_between_panels_resolved.tsv
 S4	Collated comparison panels of nine papers	36	results/tables/collation_panels.tsv
-S5	Dependence of evaluation evidence on the inputs, per evaluation	11	results/tables/leakage_ledger.tsv
+S5	Dependence of evaluation evidence on the inputs, per evaluation; for evaluated pairs, prior listing (D_listed), one list for all methods (D_common) and explicit addition (D_added) are separate rows	17	results/tables/leakage_ledger.tsv
 S6	Papers proposing components: eligibility, access and analysis stratum (duplicates resolved; see S24)	336	results/tables/ledger/ft_feature_papers_resolved.tsv
 S7	Component claims: evidence code, kind of component, quotes, stratum (duplicates resolved; see S24)	1471	results/tables/ledger/ft_feature_claims_resolved.tsv
 S8	Rates of direct tests with bounds: main analysis (peer-reviewed, published version read in full), other strata, sensitivity analyses, codes before the recheck; by kind of component (main)	34	results/tables/ablation_rates.tsv
@@ -25,8 +25,17 @@ S23	Papers comparing methods: panel and paper counts by stratum, inference-input
 S24	Papers proposing components coded in two batches: claim-by-claim resolution	51	results/tables/ledger/ft_feature_resolution.tsv
 S25	Direct claims also tested in a factorial design (secondary flag): what the component was crossed with, with quotes	15	results/tables/ablation_d2_flag.tsv
 S26	scTensor simulation rerun evaluated with the original evaluation code: AUCPR per true pattern (rounded to 2 decimals), the unit of the original Fig. 3a	450	results/tables/sx1_origeval_aucpr.tsv
-S27	Component claims recoded, or left unchanged for lack of verification, after rereading the direct tests (post hoc)	18	results/tables/ablation_recheck_changes.tsv
+S27	Component claims recoded, or left unchanged for lack of verification, after rereading the direct tests (post hoc)	19	results/tables/ablation_recheck_changes.tsv
 S28	Recheck of direct tests against the original papers: decisions and quotes (post hoc)	47	results/tables/ledger/recheck/d1_recheck.tsv
 S29	Published versions checked for records first read as preprints; records read as author manuscripts or abstracts (post hoc)	103	results/tables/ledger/recheck/version_check.tsv
 S30	Intestinal sample: ligand-receptor keys actually given to the two methods, per list	4	results/tables/pilot_input_keys.tsv
 S31	Intestinal sample: sizes of the lists and definitions of the evaluation panels	18	results/tables/pilot_panel_definitions.tsv
+S32	Comparison panels recoded at the second reading of the shared-list codes (post hoc)	46	results/tables/between_reaudit_changes.tsv
+S33	Literature benchmark of three papers: prior listing, common list, explicit addition, reuse for training and label identity, with quotes (post hoc)	15	results/tables/ledger/recheck2/leakage_routeD_audit.tsv
+S34	Intestinal sample, predictions fixed and evaluation set varied: differences between methods and lists per evaluation set, by name and by key matching (post hoc)	16	results/tables/pilot_evalset_gaps.tsv
+S35	Intestinal sample: distance enrichment score of every saved run on every evaluation set	72	results/tables/pilot_evalset_scores.tsv
+S36	Intestinal sample: evaluation sets, tail sizes and excluded names per tail	8	results/tables/pilot_evalset_sets.tsv
+S37	Intestinal sample: panel names that neither method can output, with all parent complexes	392	results/tables/pilot_evalset_excluded.tsv
+S38	Intestinal sample: pairs given to each run and panel rows matched at evaluation, by name and by key	18	results/tables/pilot_evalset_matching.tsv
+S39	Shared list: pairs whose CellChat displayed name differs from the gene names	26	results/tables/pilot_shared_name_mismatch.tsv
+S40	Intestinal sample: counts behind the evaluation-set analysis	17	results/tables/pilot_evalset_summary.tsv

@@ -13,6 +13,8 @@ d2 = pd.read_csv(T / "ablation_d2_flag.tsv", sep="\t"); d2 = d2[d2.stratum == "m
 bc = pd.read_csv(T / "between_counts.tsv", sep="\t"); bc = bc[(bc.stratum == "main") & (bc.origin == "all")].set_index("input_layer")
 bp = pd.read_csv(T / "ledger/ft_between_papers_resolved.tsv", sep="\t", dtype=str)
 fp = pd.read_csv(T / "ledger/ft_feature_papers_resolved.tsv", sep="\t", dtype=str)
+ra = pd.read_csv(T / "between_reaudit_changes.tsv", sep="\t"); qq = pd.read_csv(T / "ledger/ft_between_panels_resolved.tsv", sep="\t"); ra_all = qq[qq.reaudited]
+eg = pd.read_csv(T / "pilot_evalset_gaps.tsv", sep="\t"); eg = eg[eg.matching == "name"].set_index(["panel", "eval_set"])
 cr = pd.read_csv(T / "pilot_db_cross.tsv", sep="\t"); u = cr[cr.panel == "union"].set_index("list_a")
 f = lambda x: f"{int(x):,}"; pct = lambda x, d=1: f"{100 * x:.{d}f}%"
 sc, sp = bc.loc["scRNA"], bc.loc["spatial"]
@@ -22,14 +24,18 @@ want = {
     "confounded claims": f(m.P), "no-comparison claims": f(m.N), "papers with judgeable claims": f(len(pl)),
     "flagged factorial claims": f(len(d2)), "between: eligible": f((bp.eligible_between == "yes").sum()), "between: main papers": f((bp.stratum == "main").sum()),
     "between: cross-check candidates": f((bp.origin != "search_and_screening").sum()),
-    "single-cell layer papers": f(sc.n_papers), "single-cell layer panels": f(sc.n_panels), "single-cell not-stated panels": f(sc.panels_unknown),
+    "single-cell layer papers": f(sc.n_papers), "single-cell layer panels": f(sc.n_panels), "single-cell not-stated panels": f(sc.panels_no_list_stated),
     "single-cell not-stated papers": f(sc.papers_not_stated), "spatial layer papers": f(sp.n_papers), "spatial layer panels": f(sp.n_panels),
-    "spatial not-stated panels": f(sp.panels_unknown), "spatial not-stated papers": f(sp.papers_not_stated),
+    "spatial not-stated panels": f(sp.panels_no_list_stated), "panels without list, supplement checked": f(sc.no_list_checked_main_and_supp + sp.no_list_checked_main_and_supp),
+    "panels without list, supplement not checked": f(sc.no_list_supp_not_checked + sp.no_list_supp_not_checked), "panels without list, not recorded": f(sc.no_list_supp_check_not_recorded + sp.no_list_supp_check_not_recorded),
+    "single-cell shared-before panels": f(sc.panels_H_pre), "single-cell side-by-side papers": f(sc.papers_side_by_side), "re-read panels": f(len(ra_all)), "recoded panels": f(len(ra)),
+    "original panel native, tail 10%": f"{eg.loc[('original_999', 'outputable pairs, tail 10%'), 'native_gap_full']:.3f}", "original panel native, tail fixed": f"{eg.loc[('original_999', 'outputable pairs, tail size fixed'), 'native_gap_full']:.3f}",
+    "full panel native, tail 10%": f"{eg.loc[('recomputed_2099', 'outputable pairs, tail 10%'), 'native_gap_full']:.3f}", "full panel shared, tail fixed": f"{abs(eg.loc[('recomputed_2099', 'outputable pairs, tail size fixed'), 'shared_gap']):.3f}", "spatial not-stated papers": f(sp.papers_not_stated),
     "strict starting difference": f"{u.loc['mono', 'N_gap']:.3f}", "method part": f"{u.loc['mono', 'M_gap']:.3f}", "list part": f"{u.loc['mono', 'D_gap']:.3f}",
     "native difference": f"{u.loc['full', 'N_gap']:.3f}", "shared-list difference": f"{abs(u.loc['full', 'H_gap']):.3f}",
     "CellChat full minus subset": f"{abs(u.loc['full', 'S_Aa'] - u.loc['mono', 'S_Aa']):.3f}",
 }
-stale = ["939", "930 claims", "930 件", "1,018", "1,008", "0.180", "25.9%", "25.7%", "26.2%", "63 peer", "63 報", "342", "199 eligible", "199 報"]
+stale = ["24.5% were", "222 (24.5%)", "222 件", "22 did not state", "うち 22 報", "106 of", "83 panels", "939", "930 claims", "930 件", "1,018", "1,008", "0.180", "25.9%", "25.7%", "26.2%", "63 peer", "63 報", "342", "199 eligible", "199 報"]
 def text_of(p):
     if p.suffix == ".docx": return subprocess.run(["/data/conda/envs/rba3-doc/bin/pandoc", str(p), "-t", "plain", "--wrap=none"], capture_output=True, text=True, check=True).stdout
     return p.read_text()

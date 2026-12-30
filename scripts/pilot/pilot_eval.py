@@ -97,7 +97,7 @@ def main():
             continue
         res, x = selected(rid, ct_keys)
         sels[rid] = {(k, ip) for k, v in res.items() for ip in v}
-        inj = set((RUNS / rid / "injected_raw_keys.txt").read_text().split())
+        inj = {l for l in (RUNS / rid / "injected_raw_keys.txt").read_text().splitlines() if l.strip()}  # one key per line; keys may contain spaces
         r = {"run_id": rid, "method": meth, "db_condition": cond, "db_id": dbid, "feature_state": feat,
              "status": "done", "n_injected": len(inj), "n_selected_events": len(sels[rid]),
              "n_selected_ips": len({ip for _, ip in sels[rid]}),

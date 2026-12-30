@@ -51,27 +51,33 @@ def lims(*arrs, pad=0.12):
 def fig1():
     P = pd.read_csv(T / "ledger/ft_between_papers_resolved.tsv", sep="\t", dtype=str)
     bc = pd.read_csv(T / "between_counts.tsv", sep="\t"); bc = bc[(bc.stratum == "main") & (bc.origin == "all")].set_index("input_layer")
+    ab = P.fulltext_source.fillna("").str.contains("abstract", case=False)
+    assert not (ab & (P.origin != "search_and_screening")).any()
     flow = pd.DataFrame([("Search records", 3806), ("Screened (title/abstract)", 1471),
-                         ("Full text checked: from screening", int((P.origin == "search_and_screening").sum())),
-                         ("Full text checked: from the\ncomponent papers (cross-check)", int((P.origin != "search_and_screening").sum())),
+                         ("From screening:\nfull text read", int(((P.origin == "search_and_screening") & ~ab).sum())),
+                         ("From screening:\nabstract only", int(((P.origin == "search_and_screening") & ab).sum())),
+                         ("From the component papers\n(cross-check): full text read", int((P.origin != "search_and_screening").sum())),
                          ("Eligible", int((P.eligible_between == "yes").sum())),
                          ("Peer-reviewed, published\nversion read in full", int((P.stratum == "main").sum()))], columns=["stage", "n"])
-    order = ["unknown", "H_pre", "N_native", "mixed_H_and_P", "partial_some_native", "N_and_H_side_by_side", "P_post"]
+    bc["panels_partial_or_superset"] = bc.panels_partial_some_native + bc.panels_one_side_superset
+    order = ["unknown", "gene_restriction_only", "H_pre", "N_native", "mixed_H_and_P", "partial_or_superset", "shared_some_rest_unknown", "N_and_H_side_by_side", "P_post"]
     lab = {"N_native": "Native lists", "partial_some_native": "Partly shared", "H_pre": "Shared list before running",
            "P_post": "Restricted to common\nset afterwards", "mixed_H_and_P": "Mixed within panel",
-           "N_and_H_side_by_side": "Native and shared\nside by side", "unknown": "Not stated in the\nmaterial checked"}
+           "N_and_H_side_by_side": "Native and shared\nside by side", "unknown": "Not stated in the\nmaterial checked",
+           "gene_restriction_only": "Genes restricted;\npair list not stated", "partial_or_superset": "Partly shared",
+           "shared_some_rest_unknown": "Shared for some methods;\nothers not stated"}
     nm = {"not_stated": "Stated in no panel", "shared_pre_all": "Shared before running,\nall panels", "shared_pre_stated": "Shared before running;\nother panels not stated",
-          "shared_post_or_mixed": "Shared, with restriction\nafter running", "native_or_partial": "Native or partly\nshared only",
-          "native_and_shared_panels": "Both, in different panels", "side_by_side": "Native and shared,\nsame comparison"}
+          "shared_post_or_mixed": "Shared, with restriction\nafter running or mixed", "native_or_partial": "Native, or shared for\nsome methods only",
+          "native_and_shared_panels": "Native and shared,\nin different panels", "side_by_side": "Native and shared,\nsame comparison"}
     LY = [("scRNA", "single-cell input", C["blue"]), ("spatial", "spatial input", C["orange"])]
     pc = pd.DataFrame({ly: [int(bc.loc[ly, f"panels_{k}"]) for k in order] for ly, *_ in LY}, index=[lab[k].replace("\n", " ") for k in order])
     pl = pd.DataFrame({ly: [int(bc.loc[ly, f"papers_{k}"]) for k in nm] for ly, *_ in LY}, index=[v.replace("\n", " ") for v in nm.values()])
     src(flow.assign(stage=flow.stage.str.replace("\n", " ")), "fig1_a", index=False); src(pc.rename_axis("handling"), "fig1_b"); src(pl.rename_axis("paper_class"), "fig1_c")
-    fig, ax = plt.subplots(1, 3, figsize=(W, 78 * MM), layout="constrained", gridspec_kw={"width_ratios": [0.9, 1.15, 1.15]})
+    fig, ax = plt.subplots(1, 3, figsize=(W, 92 * MM), layout="constrained", gridspec_kw={"width_ratios": [0.9, 1.15, 1.15]})
     a = ax[0]; y = np.arange(len(flow))[::-1]
     a.barh(y, flow.n, color=C["sky"], height=0.6); a.set_xscale("log"); a.set_yticks(y, flow.stage)
     for yi, v in zip(y, flow.n): a.text(v * 1.1, yi, f"{v:,}", va="center")
-    a.set_xlim(50, 3e4); a.set_xlabel("records (log scale)"); a.set_title("Papers comparing\nmethods"); label(a, "a", dx=-1.25)
+    a.set_xlim(5, 3e4); a.set_xlabel("records (log scale)"); a.set_title("Papers comparing\nmethods"); label(a, "a", dx=-1.25)
     for a, tab, keys, names, ttl, xl, dx in [(ax[1], pc, order, lab, "Handling of the list,\nper panel", "comparison panels", -1.0), (ax[2], pl, list(nm), nm, "Per paper", "papers", -1.05)]:
         y = np.arange(len(keys))[::-1]
         for i, (ly, lname, col) in enumerate(LY):
@@ -108,7 +114,7 @@ def fig2():
     a = ax[1]; pn = ["liu999", "common_h", "union", "union_h"]; x = np.arange(4); g = cr[cr.list_a == "full"].set_index("panel").loc[pn]
     a.bar(x - 0.18, g.N_gap, 0.34, color=C["blue"], label="each method's own list")
     a.bar(x + 0.18, g.H_gap, 0.34, color=C["orange"], hatch="////", edgecolor="white", label="shared list (569 pairs)")
-    a.axhline(0, color=C["black"], lw=0.6); a.set_xticks(x, ["original\npanel\n(999)", "original,\nshared\n(153)", "full\npanel\n(2,099)", "full,\nshared\n(211)"], fontsize=5.2)
+    a.axhline(0, color=C["black"], lw=0.6); a.set_xticks(x, ["original\npanel\n(999)", "original,\nrestricted\n(153)", "full\npanel\n(2,099)", "full,\nrestricted\n(211)"], fontsize=5.2)
     a.set_ylabel("CellChat − SingleCellSignalR\n(distance enrichment score)"); a.set_title("Two-method difference")
     a.legend(loc="upper right", fontsize=5.8); a.set_ylim(*lims(g.N_gap, g.H_gap, [0.42], pad=0.05)); label(a, "b", dx=-0.42)
     a = ax[2]; y = np.arange(len(rows))[::-1]
@@ -129,16 +135,19 @@ def fig3():
     w = g.pivot(index="resource", columns="supplemented", values="auc").rename(columns={False: "as_distributed", True: "evaluated_pairs_added"})
     L = pd.read_csv(T / "leakage_ledger.tsv", sep="\t")
     src(L, "fig3_a", index=False); src(w, "fig3_b")
-    fig, ax = plt.subplots(1, 2, figsize=(W, 62 * MM), layout="constrained", gridspec_kw={"width_ratios": [1.5, 1]})
+    fig, ax = plt.subplots(1, 2, figsize=(W, 62 * MM), layout="constrained", gridspec_kw={"width_ratios": [1.9, 1]})
     a = ax[0]; papers = [("CellCall2021", "CellCall (2021)"), ("DeepCCI2023", "DeepCCI (2023)"), ("TFActProfiler2026", "TFActProfiler (2026)")]
-    routes = [("A", "labels\nreused for\ntraining"), ("B", "labels and\ninputs from\none source"), ("C", "truth from\nmethods'\noutputs"), ("D", "evaluated\npairs added\nto lists")]
+    routes = [("A", "labels\nreused for\ntraining"), ("B", "labels and\ninputs from\none source"), ("C", "truth from\nmethods'\noutputs"),
+              ("D_listed", "evaluated\npairs already\nin the list"), ("D_common", "one list\ngiven to\nall methods"), ("D_added", "evaluated\npairs added\nto lists")]
+    NR = len(routes)
     col = {"confirmed": C["verm"], "unresolved": C["lgrey"], "ruled_out": C["green"]}
+    FACT = {"D_listed", "D_common"}   # facts about the lists that are not themselves an addition of evaluated pairs
     for i, (p, _) in enumerate(papers):
         for j, (r, _) in enumerate(routes):
             s = L[(L.paper_id == p) & (L.exposure_route == r)].status; st = s.iloc[0] if len(s) else "not_assessed"
-            a.add_patch(plt.Rectangle((j, 2 - i), 0.94, 0.9, facecolor=col.get(st, "white"), edgecolor=C["lgrey"], lw=0.5))
-            a.text(j + 0.47, 2 - i + 0.45, st.replace("_", " "), ha="center", va="center", fontsize=6.3, color="white" if st == "confirmed" else C["black"])
-    a.set_xlim(0, 4); a.set_ylim(0, 3); a.set_xticks(np.arange(4) + 0.47, [r[1] for r in routes]); a.xaxis.tick_top()
+            a.add_patch(plt.Rectangle((j, 2 - i), 0.94, 0.9, facecolor=(C["blue"] if (r in FACT and st == "confirmed") else col.get(st, "white")), edgecolor=C["lgrey"], lw=0.5))
+            a.text(j + 0.47, 2 - i + 0.45, st.replace("_", " "), ha="center", va="center", fontsize=5.6, color="white" if st == "confirmed" else C["black"])
+    a.set_xlim(0, NR); a.set_ylim(0, 3); a.set_xticks(np.arange(NR) + 0.47, [r[1] for r in routes], fontsize=5.8); a.xaxis.tick_top()
     a.set_yticks(np.arange(3) + 0.45, [p[1] for p in papers][::-1]); a.tick_params(length=0)
     [a.spines[s].set_visible(False) for s in ("left", "bottom")]
     a.set_title("Could the evidence depend on the methods' inputs?", pad=34); label(a, "a", dx=-0.3, dy=1.28)
@@ -147,7 +156,7 @@ def fig3():
         a.plot([0, 1], [r.as_distributed, r.evaluated_pairs_added], color=C["blue"], lw=0.7, alpha=0.8, marker="o", ms=3, mec="white", mew=0.4)
     a.axhline(0.5, color=C["grey"], lw=0.6, ls=":")
     a.set_xticks([0, 1], ["list as\ndistributed", "evaluated pairs\nadded"]); a.set_xlim(-0.3, 1.3)
-    a.set_ylabel("AUROC (no transcription-factor term)"); a.set_title("Adding the evaluated pairs (13 lists)"); label(a, "b", dx=-0.3)
+    a.set_ylabel("AUROC (no transcription-factor term)"); a.set_title("Adding the evaluated\npairs (13 lists)"); label(a, "b", dx=-0.3)
     save(fig, 3)
 
 
@@ -289,6 +298,13 @@ def fig7():
     c_rows += [dict(component="transcription-factor term", case=f"{'added' if s_ else 'not added'} / {e}", gain_own=r.dN_median, gain_shared=r.dH) for r, s_, e in zip(tf.itertuples(), tf.supplemented, tf.eval_set)]
     c_rows += [dict(component="multimer rule (cytokine)", case=RES.get(res, res), gain_own=w.loc[("native", res), "d"], gain_shared=dH_cx) for res in w.loc["native"].index]
     c_df = pd.DataFrame(c_rows)
+    # Which cases estimate the effect of the component with the evaluation set held fixed?
+    c_df["comparison"] = "evaluation set fixed"
+    tfm = c_df.component == "transcription-factor term"
+    c_df.loc[tfm & c_df.case.str.startswith("not added"), "comparison"] = "shared list of 10 pairs"
+    c_df.loc[tfm & c_df.case.str.startswith("added"), "comparison"] = "lists identical after the addition"
+    c_df.loc[tfm & c_df.case.str.endswith("/ orig"), "comparison"] = c_df.loc[tfm & c_df.case.str.endswith("/ orig"), "comparison"] + "; evaluation set changes with the term"
+    c_df.loc[c_df.component == "multimer rule (cytokine)", "comparison"] = "shared-list gain zero by construction"
     src(a_df, "fig7_ab", index=False); src(st.reset_index(), "fig7_ab_stats", index=False); src(c_df, "fig7_c", index=False)
     fig, ax = plt.subplots(1, 3, figsize=(W, 78 * MM), layout="constrained")
     a = ax[0]; hs = []
@@ -312,10 +328,13 @@ def fig7():
     a.set_title("Distance between lists\n(12 lists; CellCall's own excluded)"); label(a, "b", dx=-0.3)
     a = ax[2]
     for g_, col, mk in [("CellChat trimean", C["blue"], "o"), ("transcription-factor term", C["orange"], "s"), ("multimer rule (cytokine)", C["green"], "D")]:
-        m_ = c_df.component == g_; a.scatter(c_df.gain_own[m_], c_df.gain_shared[m_], color=col, marker=mk, s=18, edgecolor="white", zorder=3, label=g_)
+        m_ = (c_df.component == g_) & (c_df.comparison == "evaluation set fixed"); o_ = (c_df.component == g_) & ~m_.reindex(c_df.index) & (c_df.component == g_)
+        if m_.any(): a.scatter(c_df.gain_own[m_], c_df.gain_shared[m_], color=col, marker=mk, s=18, edgecolor="white", zorder=3, label=g_)
+        if o_.any(): a.scatter(c_df.gain_own[o_], c_df.gain_shared[o_], facecolor="none", edgecolor=col, marker=mk, s=16, lw=0.8, zorder=3,
+                               label=("transcription-factor term (shared-list\ngain not interpretable)" if g_.startswith("transcription") else "multimer rule (zero by construction)"))
     lim = lims(c_df.gain_own, c_df.gain_shared); a.plot(lim, lim, ls="--", color=C["grey"], lw=0.6); a.axhline(0, color=C["lgrey"], lw=0.6); a.axvline(0, color=C["lgrey"], lw=0.6)
     a.set_xlim(lim); a.set_ylim(lim); a.set_xlabel("gain with each method's own list"); a.set_ylabel("gain with a shared list")
-    a.set_title("Component gains,\nall cases"); a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), fontsize=5.5, ncol=1); label(a, "c", dx=-0.3)
+    a.set_title("Component gains,\nall cases"); a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), fontsize=5.3, ncol=1, title="filled: both gains on a fixed evaluation set", title_fontsize=5.3); label(a, "c", dx=-0.3)
     save(fig, 7)
 
 

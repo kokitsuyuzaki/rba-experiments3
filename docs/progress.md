@@ -42,3 +42,10 @@
 3. scSDNE（B003）、ICELLNET（§8.2A）、合成実験（§8.2D）、scTensor 原著シミュレーションの再実行（§8.2C, oracle 選択を外した評価）。
 4. SP1 の置換対照、MX1 の細胞内共検出規則、CX1 のドナー×細胞数を揃えた対照。
 5. README・`docs/progress_table.md`・最終報告。
+
+## 2026-12-30 A013: 再監査・感度分析（基準 9bc8c54）
+- 共通リスト判定の読み直し（217 パネル、46 変更）、経路 D の分割、Giotto D1 → P、SpiderNet の ID 重複解消、Liu A3 の評価候補の感度分析、キー照合、Fig. 7c の区別。詳細は `docs/amendments.md` A013。
+- 主な値: 単一細胞層の記載なし 68/229 パネル・23/60 報、併記 3/60（構成は入れ替わり）。空間層の記載なし 107/187 パネル・33/52 報。直接率 24.4%（221/906）。Liu A3 の符号反転は六つの評価集合すべてで維持。
+- 点検: `docs/audits/recount_check_A013.md`（数値、AI エージェント）、`docs/audits/reader_check_A013.md`（初見読者、AI エージェント）。pytest 23 件、check_numbers 問題 0、seed_check `21 194 433`。
+- 未確認: 多くの論文で補足・比較コード未入手、TFActProfiler のラベルファイル非公開、CellChat 表示名の不一致は 26 対（依頼文の検算値は 27）。
+- push していない（明示の依頼待ち）。

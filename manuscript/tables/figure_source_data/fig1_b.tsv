@@ -1,8 +1,10 @@
 handling	scRNA	spatial
-Not stated in the material checked	60	97
-Shared list before running	83	27
-Native lists	70	10
+Not stated in the material checked	68	105
+Genes restricted; pair list not stated	0	2
+Shared list before running	67	20
+Native lists	70	11
 Mixed within panel	0	32
-Partly shared	11	14
-Native and shared side by side	3	5
-Restricted to common set afterwards	2	2
+Partly shared	9	11
+Shared for some methods; others not stated	11	1
+Native and shared side by side	4	5
+Restricted to common set afterwards	0	0

@@ -1,0 +1,19 @@
+panel	run	panel_rows	rows_with_key	selected_names	rows_matched_by_name	selected_keys	rows_matched_by_key	shared_rows_by_name	shared_rows_by_key	shared_rows_matched_by_name	shared_rows_matched_by_key	run_id	n_injected_keys	n_selected_names	n_selected_keys
+original_999	released_cc	999	803	294	201	296	201	153	154	77	78				
+original_999	released_scsr	999	803	985	243	990	243	153	154	100	101				
+original_999	cc_full	999	803	294	201	294	201	153	154	77	78	pilotA3_cc_native_triMean	1938.0	316.0	316.0
+original_999	cc_mono	999	803	171	120	171	120	153	154	77	78	pilotA3_cc_ccmono_triMean	1010.0	193.0	193.0
+original_999	cc_b	999	803	828	165	828	165	153	154	78	79	pilotA3_cc_scsrdb_triMean	3239.0	837.0	837.0
+original_999	cc_h	999	803	123	78	123	78	153	154	77	78	pilotA3_cc_common_triMean	569.0	128.0	128.0
+original_999	scsr_b	999	803	985	243	985	243	153	154	100	100	pilotA3_scsr_native	3239.0	1139.0	1139.0
+original_999	scsr_mono	999	803	249	224	249	224	153	154	100	100	pilotA3_scsr_ccmono	1010.0	303.0	303.0
+original_999	scsr_h	999	803	111	100	111	100	153	154	100	100	pilotA3_scsr_common	569.0	133.0	133.0
+recomputed_2099	released_cc	2099	1903	294	215	296	223	211	212	91	100				
+recomputed_2099	released_scsr	2099	1903	985	902	990	902	211	212	108	109				
+recomputed_2099	cc_full	2099	1903	294	215	294	223	211	212	91	100	pilotA3_cc_native_triMean	1938.0	316.0	316.0
+recomputed_2099	cc_mono	2099	1903	171	134	171	142	211	212	91	100	pilotA3_cc_ccmono_triMean	1010.0	193.0	193.0
+recomputed_2099	cc_b	2099	1903	828	664	828	664	211	212	100	101	pilotA3_cc_scsrdb_triMean	3239.0	837.0	837.0
+recomputed_2099	cc_h	2099	1903	123	92	123	100	211	212	91	100	pilotA3_cc_common_triMean	569.0	128.0	128.0
+recomputed_2099	scsr_b	2099	1903	985	902	985	902	211	212	108	108	pilotA3_scsr_native	3239.0	1139.0	1139.0
+recomputed_2099	scsr_mono	2099	1903	249	232	249	232	211	212	108	108	pilotA3_scsr_ccmono	1010.0	303.0	303.0
+recomputed_2099	scsr_h	2099	1903	111	108	111	108	211	212	108	108	pilotA3_scsr_common	569.0	133.0	133.0

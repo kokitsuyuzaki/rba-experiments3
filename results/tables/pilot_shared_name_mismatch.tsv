@@ -1,0 +1,27 @@
+interaction_name	displayed	raw	key	raw_name_in_original_999	displayed_name_in_original_999	raw_name_in_recomputed_2099	displayed_name_in_recomputed_2099	selected_by_cellchat_shared_run
+FGF15_FGFR1	FGF15 - FGFR1	FGF19 - FGFR1	FGF19>FGFR1	False	False	False	False	False
+FGF15_FGFR2	FGF15 - FGFR2	FGF19 - FGFR2	FGF19>FGFR2	False	False	False	False	False
+FGF15_FGFR3	FGF15 - FGFR3	FGF19 - FGFR3	FGF19>FGFR3	False	False	False	False	False
+FGF15_FGFR4	FGF15 - FGFR4	FGF19 - FGFR4	FGF19>FGFR4	False	False	False	False	False
+VEGFA_VEGFR1	VEGFA - VEGFR1	VEGFA - FLT1	VEGFA>FLT1	False	False	True	False	True
+VEGFA_VEGFR2	VEGFA - VEGFR2	VEGFA - KDR	VEGFA>KDR	False	False	True	False	True
+VEGFB_VEGFR1	VEGFB - VEGFR1	VEGFB - FLT1	VEGFB>FLT1	False	False	True	False	True
+VEGFC_VEGFR3	VEGFC - VEGFR3	VEGFC - FLT4	VEGFC>FLT4	False	False	True	False	True
+VEGFC_VEGFR2	VEGFC - VEGFR2	VEGFC - KDR	VEGFC>KDR	False	False	True	False	True
+VEGFD_VEGFR3	VEGFD - VEGFR3	VEGFD - FLT4	VEGFD>FLT4	False	False	False	False	False
+VEGFD_VEGFR2	VEGFD - VEGFR2	VEGFD - KDR	VEGFD>KDR	False	False	False	False	False
+PGF_VEGFR1	PGF - VEGFR1	PGF - FLT1	PGF>FLT1	False	False	True	False	True
+INS_INSSR	INS - INSSR	INS - INSR	INS>INSR	False	False	False	False	False
+FASL_FAS	FASL - FAS	FASLG - FAS	FASLG>FAS	False	False	False	False	False
+TNFSF10_TNFRSF10B	TNFSF10 - TNFRSF10B	TNFSF10 - TNFRSF10A	TNFSF10>TNFRSF10A	False	True	False	True	True
+AGT_AGTR1B	AGT - AGTR1B	AGT - AGTR1	AGT>AGTR1	False	False	True	False	True
+HC_C5AR1	HC - C5AR1	C5 - C5AR1	C5>C5AR1	False	False	True	False	False
+TAC2_TACR3	TAC2 - TACR3	TAC3 - TACR3	TAC3>TACR3	False	False	False	False	False
+PLG_F2R	PLG - F2RL3	PLG - F2R	PLG>F2R	False	False	False	False	False
+KITL_KIT	KITL - KIT	KITLG - KIT	KITLG>KIT	False	False	True	False	True
+FLT3L_FLT3	FLT3L - FLT3	FLT3LG - FLT3	FLT3LG>FLT3	False	False	False	False	False
+NTF5_NTRK2	NTF5 - NTRK2	NTF4 - NTRK2	NTF4>NTRK2	False	False	False	False	True
+GH_PRLR	GH - PRLR	GH1 - PRLR	GH1>PRLR	False	False	False	False	False
+FCER2A_CR2	FCER2A - CR2	FCER2 - CR2	FCER2>CR2	False	False	False	False	False
+CD48_CD244A	CD48 - CD244A	CD48 - CD244	CD48>CD244	False	False	False	False	False
+ICOSL_ICOS	ICOSL - ICOS	ICOSLG - ICOS	ICOSLG>ICOS	False	False	False	False	False

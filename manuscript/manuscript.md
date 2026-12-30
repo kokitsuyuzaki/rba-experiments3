@@ -18,11 +18,11 @@ ligand–receptor pairs. Benchmarks showing that new methods outperform earlier 
 three things at once: the list, the scoring algorithm and
 the evidence used to judge accuracy. We asked how much of the reported gains belongs to the algorithm.
 
-**Results.** Keeping each paper's data and evaluation, we audited published comparisons. Of 60 peer-reviewed papers comparing methods on single-cell data, 22 did not state, in the material checked, which list was
+**Results.** Keeping each paper's data and evaluation, we audited published comparisons. Of 60 peer-reviewed papers comparing methods on single-cell data, 23 did not state, in the material checked, which list was
 used; only 3 showed results with both each method's own list and a shared one. In reruns, the list explained two tools' reported lack of overlap, and a shared list
 reversed the difference between two others. A literature benchmark passed through three papers: its labels covered only pairs the first
 paper's methods had predicted, and the third paper's code added every evaluated pair to every list, which, in our reimplementation, alone raised the median area under the ROC curve from 0.62 to 0.73 on fixed labelled pairs. Of 906 claims that a
-component improves a method, 24.5% were tested by switching it off, all else fixed. In our tests, two such components did no better than matched controls.
+component improves a method, 24.4% were tested by switching it off, all else fixed. In our tests, two such components did no better than matched controls.
 
 **Conclusions.** Reported gains in cell–cell interaction inference often cannot be credited to the component they are attributed to. Comparisons should report results with each method's own and a shared list,
 and keep the evaluated pairs fixed.
@@ -85,21 +85,34 @@ literature search and screening gave 105 papers, of which 92 could be read in fu
 or abstract, so we also checked the full text of the 99 papers of the component analysis (Section 4) whose
 claims had been recorded as supported by comparison with other methods; 58 more were eligible. Of the 136
 eligible papers, the main analysis covers the 101 that were peer reviewed and whose published version was
-read in full; preprints (32), two papers coded only from a preprint and one abstract-only record
+read in full; 31 preprints and one other record, two papers coded only from a preprint and one abstract-only record
 are reported separately (Additional file 2). As fixed in the analysis plan, comparisons of methods that take
 single-cell expression as input and comparisons of methods that take spatial data as input form separate
 layers; a paper is counted in each layer in which it has a panel.
 
 We coded each comparison panel from the paper's own words, with a verbatim quote, and never inferred the list
-from a package default (Fig. 1). "Not stated" means not stated in the material we could check; for most of
-these panels the supplement had not been retrieved. In the single-cell layer (60 papers, 229 panels), the
-handling of the list was not stated in 60 panels (26%). A shared list was given before running in 83 panels
-and native lists were used in 70; 3 panels showed native and shared results side by side. At the paper level,
-22 of the 60 papers stated the handling in none of their panels. In 14 papers every panel used a list shared
-before running, in 5 more the stated panels did so and others were not stated, and in 1 the sharing included a
-restriction after running; 3 papers reported native and shared results for the same comparison. In the
-spatial layer (52 papers, 187 panels), the handling was not stated in 97 panels (52%) and in none of the
-panels of 29 papers; 1 paper reported native and shared results for the same comparison.
+from a package default (Fig. 1). Three things were kept apart: a restriction of the input genes, the list of
+candidate pairs each method received before inference, and the set of pairs on which outputs were scored
+afterwards. A panel counts as using a shared list only if the material states that the same list of pairs was
+given to every method. A restriction of the genes alone does not count, because each method can still pair those
+genes by its own list. "Not stated" means not stated in the material we could check. In the single-cell
+layer (60 papers, 229 panels), the list was not stated in 68 panels (30%). The same list was given to every
+method before running in 67 panels and native lists were used in 70. In 11 more panels a shared list was
+stated for some methods and nothing for the others; 8 panels were partly shared, and in 1 only one method
+received a merged list. Four panels showed native and shared results side by side. At the paper level, 23 of
+the 60 papers stated the list in none of their panels. In 12 papers every panel used a list shared before
+running, and in 6 more the stated panels did so and others were not stated; 3 papers reported native and shared
+results for the same comparison. In the spatial layer (52 papers, 187 panels), the list was not stated in 107
+panels (57%); 2 of these stated only a restriction of the genes. Thirty-three papers stated the list in none of
+their panels, and 1 paper reported native and shared results for the same comparison. In 32 spatial panels some
+methods received the shared list before running and the outputs of the others were restricted to it afterwards. Of the 175 panels without a stated list in
+the two layers, the supplement had been checked for 66 and not for 41; for 68 this was not recorded.
+
+These counts follow a second reading. All 217 panels first coded as shared, partly shared, restricted
+afterwards or side by side were reread against these three questions, and 46 were recoded, 26 of them to not
+stated. Most had a statement that covered another analysis, named only some of the methods, or concerned
+genes and not pairs. One paper first counted as showing native and shared results side by side had given a
+merged list to one method only, and two panels of other papers were found to show both.
 
 <!-- FIGURE 1 -->
 
@@ -161,7 +174,10 @@ measurability, and the scTensor simulation rerun of Section 1 is not a substitut
 **A difference between two methods that reverses with a shared list.** Liu et al. compared methods by a
 distance enrichment score: higher values mean that a method's predictions follow the expected spatial pattern
 in a matched spatial section, with short-range pairs between cell types that lie close together and
-long-range pairs between cell types that lie farther apart [@liu2022]. Their Methods state that
+long-range pairs between cell types that lie farther apart [@liu2022]. Candidate pairs are ranked by a
+distance ratio computed from the spatial section; the tenth with the smallest ratios is the short-range tail
+and the tenth with the largest the long-range tail, and a method is scored by how its predictions are
+enriched in the short tail for near cell types and in the long tail for far ones. Their Methods state that
 for most tools, SingleCellSignalR included, CellChat's database replaced the tool's own list, but the released SingleCellSignalR output was identical
 to a run with SingleCellSignalR's own list. We ran CellChat and SingleCellSignalR with each method's own
 list and with a shared set of 569 single-protein pairs present in both lists, on one intestinal sample.
@@ -170,13 +186,15 @@ holds 2,099 pairs: those in the CellChat table distributed by Liu et al., extend
 pairs, whose genes were detected in at least five spots and for which a distance ratio could be computed. With the shared list, given to both
 methods before running, CellChat scored 0.277 lower. The difference reversed sign.
 
-SingleCellSignalR cannot represent receptor complexes, so when it was given CellChat's list it received only
-the single-protein pairs. A difference can be split into a method part and a list part only when both methods receive identical
+SingleCellSignalR cannot represent receptor complexes, so in our runs CellChat's list was given to it as its
+1,010 single-protein pairs only. A difference can be split into a method part and a list part only when both methods receive identical
 input, so we also ran CellChat on that single-protein subset and split that comparison alone. With CellChat on
 its single-protein pairs and SingleCellSignalR on its own list, CellChat was ahead by 0.358 on the full panel.
 Within each list the two methods differed by 0.031 (both on CellChat's single-protein pairs) and by 0.008 (both
-on SingleCellSignalR's list). Their average, 0.019, is the method part, and the remaining 0.339 is the list
-part. These values hold for this sample, this panel and these two lists. CellChat's own score was 0.160 lower
+on SingleCellSignalR's list). In both, CellChat was ahead. Their average, 0.019, is the method part, and the remaining 0.339 is the
+list part. These values hold for this sample, this panel and these two lists. With identical input the
+difference between the methods was thus +0.031, +0.008 and, on the 569 shared pairs, −0.277: the method
+difference itself depended on the list. CellChat's own score was 0.160 lower
 with its complete list than with the single-protein subset, which is why the two starting differences (0.199
 and 0.358) are not the same; this change reflects everything that differs between the two lists and is not an
 estimate of the effect of handling complexes. With the 569 shared pairs given to both methods, CellChat was
@@ -193,6 +211,22 @@ al.'s original panel restricted to its 153 shared pairs, SingleCellSignalR was a
 panel uses ratios that we recomputed with the authors' functions, with one random seed, for that table
 extended with SingleCellSignalR's pairs. This is one sample, so we report point estimates only.
 
+The size of these differences, but not their direction, also depended on which pairs were scored. Of the 999
+names in the original panel, 196 are a ligand paired with a single subunit of a receptor complex. Neither
+method can output such a name, and none of the released predictions of the two methods carries one. We
+identified these names from the two lists alone, removed them, re-ranked the remaining 803 pairs and scored
+the same predictions again (a sensitivity analysis added after the results above). With native lists, CellChat's
+lead on the original panel fell from 0.281 to 0.243 when each tail again held a tenth of the pairs (80), and to
+0.143 when each tail kept its earlier size (99). With the shared list SingleCellSignalR stayed ahead (by 0.077,
+0.044 and 0.033). On the full panel the same 196 names were removed: the native difference was 0.199, 0.162 and
+0.176, and the shared-list difference −0.277, −0.235 and −0.407 (1,903 pairs remained). In the strict comparison the method part was
+0.019, 0.013 and 0.041 and the list part 0.339, 0.333 and 0.312 (each triple in the order: panel as built,
+tails of a tenth, tails of the earlier size). The reversal between native and shared lists therefore held on all
+six evaluation sets, while the native difference on the original panel fell by 13% or by half, depending on the
+tail size. Matching
+predictions to panel rows by a key that keeps direction and complex composition, in place of the displayed
+name, changed the full-panel values little (native 0.174, shared −0.285; Additional file 2).
+
 <!-- FIGURE 2 -->
 
 ### 3. One literature benchmark passed between three papers
@@ -202,20 +236,26 @@ benchmark, built for signalling from Sertoli cells to spermatogonial stem cells 
 the three papers that used it (Fig. 3). We asked in each paper whether the evidence could depend on the
 methods' inputs, in four ways: labels reused to train or tune a method; labels and inputs taken from the
 same source; a truth defined from the methods' own outputs; and evaluated pairs added to the methods'
-lists.
+lists. For the last we recorded three facts separately, because only the third is an addition: the evaluated
+pairs were already in the list a method used; one list was specified for all methods; the evaluated pairs
+were explicitly added to the lists.
 
 CellCall built the benchmark by searching the literature only for the pairs that at least one of five tools
 had predicted: 159 pairs, 79 of them judged supported [@cellcall2021]. Pairs that no tool predicted were
-never examined, so the truth was defined from the methods' outputs. All comparators were run with CellCall's
-own list. DeepCCI reported the same 159 pairs with identical labels and an identical CellCall column, and
-scored its own predictions and two new comparators only within this set [@deepcci2023]. TFActProfiler
-stated that lists lacking the curated interactions were supplemented [@tfactprofiler2026]. Its released
-code instead adds all evaluated pairs, supported or not, to all 13 lists, and scores list pairs absent from
-the label file as unsupported. Whether labels were reused for training could not be resolved for any of the
-three papers.
+never examined, so the truth was defined from the methods' outputs. The four comparators were run with
+CellCall's own 1,141 pairs, which contain all 159 evaluated pairs; we found no statement that pairs were added
+for the evaluation, and the comparison code was not released. DeepCCI reported the same 159 pairs with
+identical labels and an identical CellCall column, and scored its own predictions and two new comparators only
+within this set [@deepcci2023]. Its own list contains 153 of the 159 pairs. No list was specified for its
+comparators, and no addition is stated. TFActProfiler states that its
+evaluation follows the first paper's benchmark and that lists lacking the curated interactions were
+supplemented [@tfactprofiler2026]. Its released code adds every pair of its label file, supported or not, to
+all 13 lists, and scores list pairs absent from the label file as unsupported. This is the only explicit
+addition among the three. The label file itself was not released, so we could not confirm that it holds the
+same 159 pairs. Whether labels were reused for training could not be resolved for any of the three papers.
 
 To see how much the addition matters, we reimplemented the third paper's evaluation on the testis data
-packaged with CellCall, with the CellCall labels, 13 lists and a current signalling network. The reimplementation, the evaluation set of the released code and the fixed set
+packaged with CellCall, with the CellCall labels in place of the unreleased label file, 13 lists and a current signalling network. The reimplementation, the evaluation set of the released code and the fixed set
 of the 159 labelled pairs were specified before any result was computed; the set of 101 pairs with a path to a
 transcription factor was added when the analysis was first run. The released code does two separate things that can favour a list:
 it adds the evaluated pairs to every list, and it scores list pairs absent from the label file as
@@ -239,25 +279,26 @@ eligible papers that were peer reviewed and whose published version was read in 
 Seventy did not concern a component that could be switched off, and 7 could not be judged. That leaves 906
 claims (Fig. 4).
 
-Of these 906 claims, 222 (24.5%) were tested directly: the component was switched off, or replaced by its plain
+Of these 906 claims, 221 (24.4%) were tested directly: the component was switched off, or replaced by its plain
 alternative, with everything else fixed. Counting the 7 undeterminable claims as either all direct or all not
-direct gives bounds of 24.3% and 25.1%. Rereading the direct tests in the original papers moved 16 claims out
+direct gives bounds of 24.2% and 25.0%. Rereading the direct tests in the original papers moved 17 claims out
 of this class: 14 varied only the value of a parameter and 2 only repeated runs with different random seeds,
-so that no condition had the component switched off. One more was reported in a preprint but not in the
+so that no condition had the component switched off, and 1 changed the null model together with the component
+and was scored against the method's own output. One more was reported in a preprint but not in the
 published text and became undeterminable. Before this recheck the rate was 26.4%. When a claim was
 tested both directly and in a factorial design, it was counted once, as direct. Fifteen direct tests in eight
 papers also crossed the component with something else: with other components or settings (7 claims), with
 deliberately varied simulated data (4 claims), and, in one paper that predicts ligand–receptor pairs, with
 four labelled sets of pairs that serve as its training and test data (4 claims). None crossed the component
 with the list given to a method that infers interactions. The search for such designs among the direct tests
-without a flag used the recorded descriptions, so these counts are lower bounds. Another 432 claims (48%) were supported
+without a flag used the recorded descriptions, so these counts are lower bounds. Another 433 claims (48%) were supported
 only by comparison with other methods, by a case study, or by an ablation that changed something else at the
 same time, and for 252 (28%) we found no comparison at all. Only 16% were direct tests whose outcome measured
 the benefit claimed, and 10% were direct tests whose evidence was independent of the methods' inputs. Of the
 194 papers with at least one judgeable claim, 56% tested at least one claim directly and 0.5% tested all of
 them. The 57 eligible preprints gave the same direct rate (24% of 286 judgeable claims). For four peer-reviewed
 papers only a preprint could be read; they are reported separately (none of their 23 judgeable claims was
-tested directly), and including them gives 23.9%. The 20 eligible
+tested directly), and including them gives 23.8%. The 20 eligible
 papers available only as abstracts gave 59 claims, none of which could be judged.
 
 Direct tests were commoner for some kinds of component than others. Claims about transport, diffusion or
@@ -339,10 +380,14 @@ with a transcription-factor path). With the released evaluation set, the farther
 of pairs not shared, the larger the change in AUROC when CellCall's list was used instead (Spearman 0.62 for
 the 12 other lists); on the fixed sets this association was weak (0.24 and 0.28; Fig. 7b). These
 correlations describe one dataset and 13 lists. They show that coverage of the evaluated pairs shapes the
-score; they are not evidence that labels were reused for training. Across all cases in which we could measure
-a component's gain with both native and shared lists, the two gains often differed in sign or size (Fig. 7c).
-For the multimer rule in the cytokine experiment the shared-list gain is zero by construction: the 25 cytokines
-whose receptors all four lists share have only single-protein receptors there.
+score; they are not evidence that labels were reused for training. Fig. 7c collects all 14 cases in which
+a component's gain was computed with both native and shared lists. Only four of them compare the two gains
+with the evaluation set held fixed: the four evaluation sets for CellChat's trimean. In two of these four the
+gains differed in sign. The other ten are shown but do not support such a comparison. For the
+transcription-factor term the shared list holds only 10 pairs when nothing is added, and after the addition
+all lists give identical results; with the evaluation set of the released code the set of scored pairs also
+changes together with the term. For the multimer rule in the cytokine experiment the shared-list gain is zero
+by construction: the 25 cytokines whose receptors all four lists share have only single-protein receptors there.
 
 <!-- FIGURE 7 -->
 
@@ -400,8 +445,13 @@ its outcome attributable to the algorithm.
 - The recount of both literature populations, the resolution of duplicated papers, the cross-check that added 58
   comparison papers, the recheck of direct tests and of the versions read, and the display of the fixed evaluation
   sets in Fig. 7 were added after all results had been seen; no eligibility or evaluation rule was changed.
-- "Not stated" describes the material we could check. For 106 of the 157 panels of the two main layers coded as
-  not stated, the supplement had not been checked.
+- "Not stated" describes the material we could check. Of the 175 panels of the two main layers without a
+  stated list, the supplement had been checked for 66 and not for 41; for 68 it was not recorded.
+- The shared-list codes were reread after the first analysis, by AI agents with verbatim quotes; released
+  comparison code was opened for few papers, so a list handled in code but not described in the text is coded as
+  not stated.
+- The sensitivity analysis of the evaluation candidates on the intestinal sample was added after the results
+  had been seen, on one sample.
 - For four component papers and one comparison paper only a preprint could be read, and the panels of one more
   comparison paper were coded from a preprint and not checked against the published version; they are outside
   the main analysis. The published version of three others was checked from the publisher's web page without the
@@ -455,7 +505,9 @@ eligible to uncertain after rereading its full text (Additional file 1).
 
 **Coding.** For each comparison panel we coded the handling of the ligand–receptor list as native lists, a
 shared list given before running, native lists restricted afterwards to a common set, a mixture within one
-panel, partial harmonisation, native and shared results side by side, or not stated in the material checked. Every code required a
+panel, partial harmonisation, native and shared results side by side, or not stated in the material checked. A shared list requires a
+statement that the same list of pairs was given to every method; a restriction of the input genes, a shared
+list stated for only some methods and a merged list given to one method are coded separately. Every code required a
 verbatim quote; nothing was inferred from package defaults. Whether the supplement had been checked is
 recorded for each panel coded as not stated. For each component claim we coded the evidence as
 a direct ablation (the component switched off, everything else fixed), a factorial design (the component
@@ -468,7 +520,8 @@ classified by what the component was crossed with (the list, deliberately varied
 A comparison of parameter values or of repeated runs, with no condition in which the component is switched
 off or replaced, is not a direct test; all direct codes were screened for such cases and the candidates reread. For each evaluation we coded four ways in which the
 evidence could depend on the methods' inputs (labels reused for training or tuning; labels and inputs from
-the same source; truth defined from the methods' outputs; evaluated pairs added to the lists) as confirmed,
+the same source; truth defined from the methods' outputs; evaluated pairs added to the lists, recorded apart from
+prior listing in a database and from the use of one list for all methods) as confirmed,
 ruled out or unresolved, and never read an unresolved route as absent.
 
 **Reruns and reaggregation.** Original code was run from unmodified copies at the version current at

@@ -49,11 +49,29 @@ were peer reviewed with the published version read in full (main analysis); 32 w
 publication types (98 panels); 2 peer-reviewed papers were coded only from a preprint (7 panels); 1 was
 available only as an abstract (2 panels). The input of the compared methods was coded for every panel. In the
 main analysis the single-cell layer has 229 panels in 60 papers, the spatial layer 187 panels in 52 papers,
-5 panels use bulk input and 5 are unclear; 13 papers have panels in both main layers. For each panel coded
-as not stated we record whether the supplement had been checked (single-cell layer: not checked for 41 of
-60 such panels; spatial layer: 65 of 97). Paper classes separate a list shared before running in every panel
-(14 and 7 papers in the two layers), shared before running in the stated panels with other panels not
-stated (5 and 3), and sharing that includes a restriction after running (1 and 4).
+5 panels use bulk input and 5 are unclear; 13 papers have panels in both main layers. Paper classes separate a list shared before running in every panel (12 and 5 papers in the two layers), shared
+before running in the stated panels with other panels not stated (6 and 3), and sharing that includes a
+restriction after running or a mixture (0 and 2).
+
+**Second reading of the shared-list codes (post hoc).** Every panel of an eligible paper first coded as shared
+before running, restricted afterwards, mixed, partly shared or side by side (217 panels in 61 papers) was reread
+in the main text, Methods, legends and, where retrievable, the supplement and released code. Three items were
+recorded separately: whether the input genes were restricted; the list of candidate pairs each method received
+before inference; and the set of pairs on which outputs were scored afterwards. A panel is coded as shared before
+running only if the material states that the identical list of pairs was given to every compared method. A
+restriction of genes to those in a database is coded on its own (2 panels of one paper). A shared list stated
+for some methods with nothing stated for the others (13 panels in the main analysis) is kept apart from a partial
+harmonisation that is actually stated (20 panels), and from a merged list given to one method only (1 panel).
+Side-by-side reporting requires the same comparison once with each method's own list and once with the identical
+list for all methods. Insufficient material is coded as not stated, with what was missing. Forty-six panels
+changed (35 in the main analysis): 26 to not stated, 14 to shared for some methods only, 2 to gene restriction
+only, 2 to side by side, 1 to native, and 1 from side by side to a merged list on one side. In the
+single-cell layer three papers still report native and shared results for the same comparison, but one of the
+three first counted (a merged list given to one method) was replaced by another. For each panel without a
+stated list the scope of the material is recorded as supplement checked (66 panels in the two main layers), not
+checked (41) or not recorded at the first coding (68). Of the 105 records from screening, 92 were read in full
+and 13 only as abstracts; the eligible preprint stratum holds 31 preprints and one other record (component
+papers: 55 and 2).
 
 **Versions read (post hoc).** The publication type of a study and the version read are recorded separately.
 Seven component papers and three comparison papers (HoloNet, Spacia, interFLOW) tied to a peer-reviewed
@@ -111,7 +129,12 @@ STACCato, stMLnet, COMMOT, SVCA) and labelled sets of ligand–receptor pairs (4
 ligand–receptor pairs whose four sets are its training and test data). No claim crossed a component with the
 list given to an interaction-inference method. Because the screen used the recorded descriptions, further
 unflagged crossings with data cannot be excluded. With the codes as first assigned, the direct rate of the same
-papers was 26.4% (239 of 907); after the recheck it is 24.5% (222 of 906). The direct rate is
+papers was 26.4% (239 of 907); after this recheck it was 24.5% (222 of 906). In a later reading one more claim
+was recoded as confounded: Giotto's comparison of scoring with and without spatial neighbours changes the
+permutation null together with the restriction, and its outcome is how well the expression-only ranking recovers
+the top-ranked spatial pairs, that is, the method's own output. The final rate is 24.4% (221 of 906). Two claims
+of one paper that had received the same identifier in two coding batches were different claims and were given
+separate identifiers. The direct rate is
 (direct + factorial)/(direct + factorial + confounded + none). Its bounds
 add the undeterminable claims to the denominator only (lower) or to both numerator and denominator (upper).
 Two refinements count direct tests whose outcome measures the claimed benefit, and direct tests whose evidence
@@ -119,7 +142,13 @@ is independent of the methods' inputs. Components were grouped into 26 kinds (Fi
 
 **Dependence of evaluation evidence on the inputs (per evaluation).** Four routes: labels reused to train or
 tune a method; labels and inputs taken from the same source; a truth defined from the methods' own outputs;
-evaluated pairs added to the methods' lists. Each was coded as confirmed, ruled out or unresolved. Reported
+evaluated pairs added to the methods' lists. For the last route three facts are recorded as separate rows, because
+only the third is an addition: the evaluated pairs are contained in the list a method used; one list was specified
+for all compared methods; the evaluated pairs were explicitly added to the lists (text or code). A statement not
+found in the text is coded unresolved, not ruled out, when the comparison code was not released. Identity of a
+label set with that of an earlier paper is stated only where the files could be compared (DeepCCI and CellCall:
+159 of 159 pairs and labels; TFActProfiler: label file not released, not confirmed). Each was coded as confirmed,
+ruled out or unresolved. Reported
 ranges are [confirmed/n, (confirmed + unresolved)/n]; an unresolved route is never read as absent.
 
 ## S4. Reruns and software environments
@@ -171,6 +200,30 @@ restricted after running to the pairs whose key is in h: 153 and 211 pairs.
 Restricting a panel to h after running differs from running with h: CellChat limits the expression data to the
 genes in its list and smooths them over a protein-interaction network among those genes before scoring, so its
 score for a pair depends on the rest of the list, whereas SingleCellSignalR scores each pair on its own.
+
+Sensitivity to the evaluation candidates (post hoc). Predictions were kept fixed and only the evaluation set was
+changed. The scoring was first reproduced with an independent implementation: cell-type pairs are matched in both
+directions; 12 pairs are near and 3 far (the authors' three-cluster k-means and an exact split of the ordered distances
+into three groups with minimum within-group sum of squares give the same classes); the short tail is the pairs with
+the smallest distance ratio and the long tail those with the largest, ties broken by ascending P value; the released
+predictions (2,784 and 9,445 cell-type-pair-by-name entries) give −0.071 for CellChat and −0.352 for
+SingleCellSignalR, as stored. Names that neither method can output were then identified without using any
+prediction: panel names absent from both CellChat's displayed names (v1.0.0) and SingleCellSignalR's
+ligand–receptor names. There are 196 in the original panel. Each was regenerated from the CellChat table as a
+ligand paired with one subunit of a receptor complex; 39 have more than one possible parent complex and all
+parents are recorded. None occurs in the released predictions of either method. Eleven of them lie in the short
+tail and 16 in the long tail of the original panel (99 pairs each). After removing them the remaining 803 pairs
+were re-ranked, and two tail sizes are reported separately: a tenth of the remaining pairs (80), and the size
+before removal (99). The recomputed full panel contains the same 196 names (1,903 pairs remain; tails of 190 or
+209). Within each comparison the same evaluation set is used for both methods and all lists (Additional file 2).
+
+Matching of predictions to panel rows. The original code matches by displayed name. For 26 of the 569 shared
+pairs CellChat's displayed name differs from the gene names (for example VEGFA - VEGFR1 for VEGFA and FLT1), so a
+panel row named by genes cannot be matched by a CellChat prediction, and conversely. We therefore also matched by
+a key that keeps direction and complex composition (ligand>receptor subunits) and report both. The number of pairs
+given to a method (read one key per line: 1,938, 1,010, 3,239 and 569) is kept apart from the number of panel
+rows matched at evaluation; on the full panel CellChat with the shared list matched 92 rows by name and 100 by
+key, and SingleCellSignalR 108 by either.
 
 **Proximity experiment.** Data: spatial section A3 of Liu et al. (434 spots, 7 cell types; the dominant type
 labels each spot) and 461 single-protein pairs from CellChatDB v1. The section was split at the median x

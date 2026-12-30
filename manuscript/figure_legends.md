@@ -12,15 +12,20 @@ Okabe-Ito colour-blind-safe palette, supplemented by hatching and distinct marke
 
 Figure 1 | How published comparisons of cell–cell interaction methods handle the ligand–receptor list.
 (a) Selection of papers that compare at least two ligand–receptor-based methods on the same task: search
-records, records screened by title and abstract, papers whose full text was checked (those found by screening,
-and component papers recorded as compared with other methods, checked afterwards), eligible papers, and the
+records, records screened by title and abstract, papers found by screening and read in full or only as abstracts,
+component papers recorded as compared with other methods and checked afterwards in full text, eligible papers, and the
 eligible papers that were peer reviewed and whose published version was read in full (main analysis; log
 scale). (b) Handling of the list in the comparison panels of the main analysis, coded from a verbatim quote,
 separately for comparisons of methods that take single-cell expression as input (229 panels, 60 papers) and
 of methods that take spatial data as input (187 panels, 52 papers); a paper is counted in each layer in which
-it has a panel. "Not stated" means not stated in the material that could be checked; for 106 of these 157
-panels the supplement was not checked. (c) Papers classified from their panels within each layer. A list
-shared before running is separated from sharing that includes a restriction after running. Five bulk-input and
+it has a panel. A shared list means that the material states the same list of pairs for every method; a
+restriction of genes alone, and a shared list stated for only some of the methods, are shown separately.
+"Not stated" means not stated in the material that could be checked; of these 175 panels the supplement was
+checked for 66, not checked for 41 and not recorded for 68. (c) Papers classified from their panels within
+each layer. A list shared before running is separated from sharing that includes a restriction after running or a mixture.
+"Partly shared": the material states a shared list for some methods and their own list for the others, or, in
+one panel, a merged list for one method. "Mixed within panel": some methods received the shared list before
+running and the outputs of the others were restricted to it afterwards. Five bulk-input and
 five unclear panels, preprints, two papers coded only from preprints and one abstract-only record are tabulated in
 Additional file 2.
 
@@ -49,11 +54,14 @@ selected in 3 of the 20 runs. The probability 0.22 comes from a simulation in wh
 ## Figure 3
 
 Figure 3 | A literature benchmark of signalling from Sertoli cells to spermatogonial stem cells, traced
-through the three papers that used it. (a) Four ways in which the evaluation evidence could depend on
+through the three papers that used it. (a) Ways in which the evaluation evidence could depend on
 what the methods were given, coded for each paper as confirmed, unresolved or not assessed from the text,
-supplements and released code. (b) Area under the ROC curve (AUROC) of the ligand–receptor score without
+supplements and released code. The last three columns are separate facts (blue marks a fact that is not
+itself a dependence): the evaluated pairs were already in
+the list used; one list was given to all methods; the evaluated pairs were explicitly added to the lists. Only
+the last is an addition. The label file of the third paper was not released. (b) Area under the ROC curve (AUROC) of the ligand–receptor score without
 the transcription-factor term for each of 13 lists, with each list as distributed and after adding all
-159 evaluated pairs to it, as the released code of the third paper does; lines join the same list. The
+159 evaluated pairs of the first paper to it, as the released code of the third paper does with its own label file; lines join the same list. The
 dotted line marks chance (0.5). Evaluation set as in the released code, in which each list is scored on its
 own pairs joined to the labels (467 to 3,288 pairs); results on fixed sets of pairs are in Fig. 7a.
 Reimplementation on the 366-cell testis subset packaged with CellCall.
@@ -123,6 +131,10 @@ on the same three evaluation sets; CellCall's own list, the reference point, is 
 the legend; each describes one dataset and is not evidence that labels were reused for training. (c) Gain from
 a component with each method's own list against the gain with a shared list, for every case in which both
 could be measured: CellChat's trimean (evaluation panels), the transcription-factor term (evaluation designs)
-and the multimer rule in the cytokine experiment (lists). The multimer rule has zero gain with the shared list by
-construction, because the 25 cytokines whose receptors all four lists share have single-protein receptors only.
+and the multimer rule in the cytokine experiment (lists). Filled symbols (trimean) compare the two gains on a fixed evaluation set. Open symbols do not support such a
+comparison. For the transcription-factor term the shared list has only 10 pairs without the addition, all lists
+give identical results after it, and with the evaluation set of the released code the set of scored pairs
+changes together with the term. The multimer rule has zero gain with the shared list by construction, because
+the 25 cytokines whose receptors all four lists share have single-protein receptors only (four points, two
+visible because they coincide).
 Axis ranges cover all points.

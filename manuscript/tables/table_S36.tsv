@@ -1,0 +1,9 @@
+panel	eval_set	n_pairs	tail_k	n_excluded	excluded_in_short_tail	excluded_in_long_tail	n_near_celltype_pairs	n_far_celltype_pairs
+original_999	all pairs	999	99	0	0	0	12	3
+original_999	outputable pairs, tail 10%	803	80	196	11	16	12	3
+original_999	outputable pairs, tail size fixed	803	99	196	11	16	12	3
+original_999	shared pairs (after running)	153	15	846	0	0	12	3
+recomputed_2099	all pairs	2099	209	0	0	0	12	3
+recomputed_2099	outputable pairs, tail 10%	1903	190	196	11	17	12	3
+recomputed_2099	outputable pairs, tail size fixed	1903	209	196	11	17	12	3
+recomputed_2099	shared pairs (after running)	211	21	1888	0	0	12	3

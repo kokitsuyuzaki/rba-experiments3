@@ -37,3 +37,39 @@ Panel file columns: pmid, panel_id, methods_compared, n_methods, dataset, task, 
 db_setting_std, db_setting_evidence, common_db_name, claim_type, proposer_in_truth, reported_numbers, notes,
 input_modality. Allowed values of evaluation_type / claim_type / proposer_in_truth: as used in
 `results/tables/ledger/ft_between_panels.tsv`.
+
+## Shared-list re-audit (2026-12-30, post hoc; amendment A013)
+
+Scope: every panel of an eligible comparison paper whose `db_setting_std` is not `N_native` or `unknown`
+(queue files `results/tables/ledger/recheck2/shared_queue_<n>.tsv`). For each panel, from the main text, Methods,
+legends, supplement and released code, record three things separately:
+
+1. `gene_set_restriction`: were the input genes (expression matrix) restricted to a gene set? `yes` / `no` / `not_stated`.
+   Restricting genes to those in a database is NOT the same as giving the same ligand-receptor pair list.
+2. `candidate_lr_pre`: the candidate ligand-receptor PAIR list each method received before inference:
+   `same_all` (the materials state that the identical pair list was given to every compared method),
+   `same_some_rest_own` (stated: some methods received the shared list and the others their own),
+   `same_some_rest_not_stated` (shared list stated for some methods; nothing stated for the others),
+   `one_side_superset` (one method received a union/superset, the other kept its own list),
+   `own_all` (each its own), `not_stated`.
+3. `eval_set_post`: the set of pairs on which outputs were scored after running:
+   `restricted_common` (outputs restricted to a common set afterwards), `fixed_external` (a fixed external truth set),
+   `per_method` (each method on its own outputs), `not_stated`, `not_applicable`.
+
+`per_method_inputs`: `method=list` for every method in the panel, `?` where not stated.
+`db_setting_strict` (decide from 1-3 only, never from the previous code or from package defaults):
+`H_pre` only if `candidate_lr_pre = same_all`; `P_post` if own lists and `restricted_common`; `mixed_H_and_P`;
+`partial_some_native` only if `same_some_rest_own` is actually stated; `shared_some_rest_unknown` for
+`same_some_rest_not_stated`; `N_and_H_side_by_side` only if the same comparison is reported once with each method's own
+list and once with the identical pair list for all methods (a union given to one side only does not qualify, unless the
+materials show the union equals the other method's list); `gene_restriction_only` if only a gene restriction is stated;
+`N_native`; `unknown` if the materials checked are insufficient (list what is missing).
+Every row needs `evidence_location`, a verbatim `evidence_quote` (<= 60 words; verify it is a substring of the source after
+whitespace normalisation), `strict_reason` (one sentence), `sources_checked` (main / supplement / code, and what could not
+be retrieved) and `changed` (`same` / `changed` relative to `db_setting_std`).
+Output columns, tab-separated: pmid, panel_id, methods_compared, db_setting_std, per_method_inputs, gene_set_restriction,
+candidate_lr_pre, eval_set_post, db_setting_strict, strict_reason, evidence_location, evidence_quote, sources_checked,
+supp_checked_now, changed.
+Addendum (2026-12-30): `one_side_superset` is also allowed as `db_setting_strict` (one method received a union or
+superset list, the other kept its own; the lists are not identical). It was missing from the list above and was needed
+for one panel. In paper-level classes it is grouped with partial harmonisation, never with side-by-side reporting.

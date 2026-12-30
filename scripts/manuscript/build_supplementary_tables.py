@@ -12,9 +12,9 @@ R = Path(__file__).resolve().parents[2]; T = R / "results/tables"; M = R / "manu
 TABLES = [
     ("S1", "main_audit_table.tsv", "Lead cases: claim, comparison, handling of the list, dependence of evidence, provenance, finding"),
     ("S2", "ledger/ft_between_papers_resolved.tsv", "Papers comparing methods: eligibility, origin (search and screening, or cross-check from the component papers), publication type, version read, stratum"),
-    ("S3", "ledger/ft_between_panels_resolved.tsv", "Comparison panels of eligible papers: handling of the list with verbatim quote, inference input, whether the supplement was checked for panels not stated, stratum"),
+    ("S3", "ledger/ft_between_panels_resolved.tsv", "Comparison panels of eligible papers: handling of the list (after the second reading), per-method inputs, gene restriction, candidate pair list before inference, evaluation set after running, quotes, inference input, scope of material for panels without a stated list, stratum"),
     ("S4", "collation_panels.tsv", "Collated comparison panels of nine papers"),
-    ("S5", "leakage_ledger.tsv", "Dependence of evaluation evidence on the inputs, per evaluation"),
+    ("S5", "leakage_ledger.tsv", "Dependence of evaluation evidence on the inputs, per evaluation; for evaluated pairs, prior listing (D_listed), one list for all methods (D_common) and explicit addition (D_added) are separate rows"),
     ("S6", "ledger/ft_feature_papers_resolved.tsv", "Papers proposing components: eligibility, access and analysis stratum (duplicates resolved; see S24)"),
     ("S7", "ledger/ft_feature_claims_resolved.tsv", "Component claims: evidence code, kind of component, quotes, stratum (duplicates resolved; see S24)"),
     ("S8", "ablation_rates.tsv", "Rates of direct tests with bounds: main analysis (peer-reviewed, published version read in full), other strata, sensitivity analyses, codes before the recheck; by kind of component (main)"),
@@ -41,6 +41,15 @@ TABLES = [
     ("S29", "ledger/recheck/version_check.tsv", "Published versions checked for records first read as preprints; records read as author manuscripts or abstracts (post hoc)"),
     ("S30", "pilot_input_keys.tsv", "Intestinal sample: ligand-receptor keys actually given to the two methods, per list"),
     ("S31", "pilot_panel_definitions.tsv", "Intestinal sample: sizes of the lists and definitions of the evaluation panels"),
+    ("S32", "between_reaudit_changes.tsv", "Comparison panels recoded at the second reading of the shared-list codes (post hoc)"),
+    ("S33", "ledger/recheck2/leakage_routeD_audit.tsv", "Literature benchmark of three papers: prior listing, common list, explicit addition, reuse for training and label identity, with quotes (post hoc)"),
+    ("S34", "pilot_evalset_gaps.tsv", "Intestinal sample, predictions fixed and evaluation set varied: differences between methods and lists per evaluation set, by name and by key matching (post hoc)"),
+    ("S35", "pilot_evalset_scores.tsv", "Intestinal sample: distance enrichment score of every saved run on every evaluation set"),
+    ("S36", "pilot_evalset_sets.tsv", "Intestinal sample: evaluation sets, tail sizes and excluded names per tail"),
+    ("S37", "pilot_evalset_excluded.tsv", "Intestinal sample: panel names that neither method can output, with all parent complexes"),
+    ("S38", "pilot_evalset_matching.tsv", "Intestinal sample: pairs given to each run and panel rows matched at evaluation, by name and by key"),
+    ("S39", "pilot_shared_name_mismatch.tsv", "Shared list: pairs whose CellChat displayed name differs from the gene names"),
+    ("S40", "pilot_evalset_summary.tsv", "Intestinal sample: counts behind the evaluation-set analysis"),
 ]
 rows = []
 for tid, f, desc in TABLES:
