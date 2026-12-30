@@ -31,3 +31,17 @@ Conventions: `db_condition` ∈ {R,N,P,H,X,T,L}; `ablation_evidence` ∈ {D1,D2,
 - `pilot_keys_*.tsv`: 腸管試料。評価側キーを独立に作った採点（scores, gaps, sets）、同名異構成（name_vs_composition）、除外行と親複合体（excluded）、複数キーをもつ表示名（ambiguous）、一致行数（matching）、件数（summary）。
 - `between_scope_recheck_changes.tsv`: 三度目の確認で変更した 23 パネル。パネル表の追加列: `scope_rechecked`, `db_setting_before_scope_recheck`, `supp_read`, `code_read`, `injected_pairs_identity`, `truth_independent_of_outputs`, `eval_set_fixed_across_methods`, `fig_specific_script`, `run_conditions`, `side_by_side_evidence`。
 - `ledger/recheck3/`: `scope_audit_*.tsv`（範囲の確認）、`side_by_side_evidence.tsv`、`version_groups.tsv`（`study_id`, `group_type`）、`version_claim_concordance.tsv`、`version_counts.tsv`、`label_listing_by_definition.tsv` / `label_listing_pairs.tsv`。論文表・主張表の追加列: `study_id`, `version_role`。
+
+## A015（追加検証）で加えた表と列
+- `tx1_resource_coverage_key.tsv`: 包含を二方向に分けた。`n_label_contains_list_entry`（リストの項目がラベル付き対の一部。旧 `n_labelled_subunit_containment`）、`n_list_entry_contains_label`（ラベル付き対がリストの項目の一部。DeepCCI の 153 と同じ向き）、`coverage_list_entry_contains_label`。主結果は `n_labelled_key`（同じ構成）。
+- `tx1_output_join.tsv`: リストごとに、追加前の出力行、追加後にも存在しスコアが一致した行、新規行、新規行のうちラベル付き対、追加後のスコアを元の収載対に絞ったときの AUROC と追加前の AUROC。
+- `tx1_absent_pairs.tsv`: 159 対それぞれの選択手法、送り手・受け手での発現割合、追加後の出力の有無、落ちた段階。
+- `tx1_evalset_posthoc.tsv` / `tx1_evalset_posthoc_lists.tsv`: 出力を固定し採点する対だけを変えた事後解析（集合ごとの陽陰数、13 リストの中央値、増減件数、出力の有無だけの AUROC）。集合は独立な反復ではない。
+- `tx1_evalset_overlap.tsv`: TF 経路のある 101 対と 1 手法のみ選択の 101 対の重なり。
+- `tx1_coverage_correlation_containment.tsv`: 含有を包含で数えたときの含有率と AUROC の Spearman。
+- `pilot_keys_trimean.tsv`: CellChat の trimean と mean（固有・共通リスト）を、評価集合ごとに表示名とキーの両方で採点した値と改善、キーと表示名の差。`pilot_keys_scores.tsv` / `pilot_keys_matching.tsv` に `cc_full_mean`、`cc_h_mean` の行が加わった。
+- `between_counts.tsv`: `n_studies` は集計対象ごとに決める（その集計に含まれる記録の `study_id` の種類数）。`n_records_not_representative_here` はその集計で代表にならない記録の数。`n_panels_one_record_per_study` は代表記録のパネル数。
+- `ledger/ft_between_papers_resolved.tsv`: `supp_checked` を `supp_checked_first_reading`（初回の記録）に改名し、`supp_checked_final` と `supp_checked_final_source`（どの段階で確定したか）を加えた。
+- `db_setting_std` の `H_pre`: 論文または公開資料に「同じリストを全手法に与えた」と記載があることを表す。実際に投入された対の一致は `injected_pairs_identity` に別に記録する。
+- `recheck4_before_after.tsv`: 今回の確認の前後の値と、値の種類（原著の再現、再実装、事後解析）。
+- `scripts/checks/RBA3_a55f8bf_check.py`: 依頼に添付された独立検算スクリプト（標準ライブラリのみ）。`tests/test_recheck4.py` が表との一致を確かめる。

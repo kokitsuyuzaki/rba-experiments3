@@ -5,6 +5,8 @@ original_999	none	10%	999	99	cc_full	-0.07124418777309068	-0.08824865015741556	1
 original_999	none	10%	999	99	cc_mono	0.0782151872895831	0.0742995290432772	15
 original_999	none	10%	999	99	cc_b	-0.3178495566710116	-0.3178495566710116	15
 original_999	none	10%	999	99	cc_h	-0.494367866092638	-0.494134043547468	15
+original_999	none	10%	999	99	cc_full_mean	-0.1458990171631273	-0.15062494761646755	15
+original_999	none	10%	999	99	cc_h_mean	-0.43444114130884776	-0.43444114130884776	15
 original_999	none	10%	999	99	scsr_b	-0.35196328148056205	-0.35196328148056205	15
 original_999	none	10%	999	99	scsr_mono	-0.06290363138288155	-0.06290363138288155	15
 original_999	none	10%	999	99	scsr_h	-0.4168933276848075	-0.4168933276848075	15
@@ -14,6 +16,8 @@ original_999	name_not_in_either_list	10%	803	80	cc_full	-0.17506933635747998	-0.
 original_999	name_not_in_either_list	10%	803	80	cc_mono	0.002510636178213869	-0.00145440111216301	15
 original_999	name_not_in_either_list	10%	803	80	cc_b	-0.38550203966669444	-0.38550203966669444	15
 original_999	name_not_in_either_list	10%	803	80	cc_h	-0.5240698792598723	-0.5214373551689491	15
+original_999	name_not_in_either_list	10%	803	80	cc_full_mean	-0.19758826223908083	-0.2042036245321495	15
+original_999	name_not_in_either_list	10%	803	80	cc_h_mean	-0.4336048816500079	-0.4336048816500079	15
 original_999	name_not_in_either_list	10%	803	80	scsr_b	-0.418349263934365	-0.418349263934365	15
 original_999	name_not_in_either_list	10%	803	80	scsr_mono	-0.16058437067686795	-0.16058437067686795	15
 original_999	name_not_in_either_list	10%	803	80	scsr_h	-0.47989234798969144	-0.47989234798969144	15
@@ -23,6 +27,8 @@ original_999	name_not_in_either_list	unreduced size	803	99	cc_full	-0.1249707896
 original_999	name_not_in_either_list	unreduced size	803	99	cc_mono	0.13659514120440666	0.1363750805216304	15
 original_999	name_not_in_either_list	unreduced size	803	99	cc_b	-0.2535318584679817	-0.2535318584679817	15
 original_999	name_not_in_either_list	unreduced size	803	99	cc_h	-0.3783555369283769	-0.37865567878707973	15
+original_999	name_not_in_either_list	unreduced size	803	99	cc_full_mean	-0.22869387173590727	-0.23214572550960275	15
+original_999	name_not_in_either_list	unreduced size	803	99	cc_h_mean	-0.35277362008434154	-0.35277362008434154	15
 original_999	name_not_in_either_list	unreduced size	803	99	scsr_b	-0.267518656412047	-0.267518656412047	15
 original_999	name_not_in_either_list	unreduced size	803	99	scsr_mono	-0.012133080544221343	-0.012133080544221343	15
 original_999	name_not_in_either_list	unreduced size	803	99	scsr_h	-0.34556273392714515	-0.34556273392714515	15
@@ -32,6 +38,8 @@ original_999	key_not_in_either_list	10%	795	79	cc_full	-0.18685666589587166	-0.1
 original_999	key_not_in_either_list	10%	795	79	cc_mono	0.043514725649584786	0.03954221271452932	15
 original_999	key_not_in_either_list	10%	795	79	cc_b	-0.38983602288643554	-0.38983602288643554	15
 original_999	key_not_in_either_list	10%	795	79	cc_h	-0.5288061472719865	-0.5260722493296854	15
+original_999	key_not_in_either_list	10%	795	79	cc_full_mean	-0.19522880619968597	-0.19966287034666952	15
+original_999	key_not_in_either_list	10%	795	79	cc_h_mean	-0.5008773098420397	-0.5008773098420397	15
 original_999	key_not_in_either_list	10%	795	79	scsr_b	-0.42281756478570526	-0.42281756478570526	15
 original_999	key_not_in_either_list	10%	795	79	scsr_mono	-0.11391000581651745	-0.11391000581651745	15
 original_999	key_not_in_either_list	10%	795	79	scsr_h	-0.48425734876513	-0.48425734876513	15
@@ -41,6 +49,8 @@ original_999	key_not_in_either_list	unreduced size	795	99	cc_full	-0.13930551098
 original_999	key_not_in_either_list	unreduced size	795	99	cc_mono	0.13874692651852996	0.13851871078069694	15
 original_999	key_not_in_either_list	unreduced size	795	99	cc_b	-0.25131271901615915	-0.25131271901615915	15
 original_999	key_not_in_either_list	unreduced size	795	99	cc_h	-0.37627899325171	-0.37658646138864244	15
+original_999	key_not_in_either_list	unreduced size	795	99	cc_full_mean	-0.227943060067029	-0.23016127893523725	15
+original_999	key_not_in_either_list	unreduced size	795	99	cc_h_mean	-0.3506602857519955	-0.3506602857519955	15
 original_999	key_not_in_either_list	unreduced size	795	99	scsr_b	-0.2652281150959771	-0.2652281150959771	15
 original_999	key_not_in_either_list	unreduced size	795	99	scsr_mono	-0.009980945543795266	-0.009980945543795266	15
 original_999	key_not_in_either_list	unreduced size	795	99	scsr_h	-0.34346455720797997	-0.34346455720797997	15
@@ -50,6 +60,8 @@ original_999	restricted_to_shared_by_name	10%	153	15	cc_full	0.04285652373867289
 original_999	restricted_to_shared_by_name	10%	153	15	cc_mono	0.016360797242946392	0.016360797242946392	15
 original_999	restricted_to_shared_by_name	10%	153	15	cc_b	-0.1301425597778113	-0.1301425597778113	15
 original_999	restricted_to_shared_by_name	10%	153	15	cc_h	-0.0011202346235179683	-0.0011202346235179683	15
+original_999	restricted_to_shared_by_name	10%	153	15	cc_full_mean	-0.151783507891811	-0.151783507891811	15
+original_999	restricted_to_shared_by_name	10%	153	15	cc_h_mean	-0.151783507891811	-0.151783507891811	15
 original_999	restricted_to_shared_by_name	10%	153	15	scsr_b	0.241549757151493	0.241549757151493	15
 original_999	restricted_to_shared_by_name	10%	153	15	scsr_mono	0.241549757151493	0.241549757151493	15
 original_999	restricted_to_shared_by_name	10%	153	15	scsr_h	0.241549757151493	0.241549757151493	15
@@ -59,6 +71,8 @@ original_999	restricted_to_shared_by_key	10%	153	15	cc_full	0.04285652373867289	
 original_999	restricted_to_shared_by_key	10%	153	15	cc_mono	0.016360797242946392	0.016360797242946392	15
 original_999	restricted_to_shared_by_key	10%	153	15	cc_b	-0.1301425597778113	-0.1301425597778113	15
 original_999	restricted_to_shared_by_key	10%	153	15	cc_h	-0.0011202346235179683	-0.0011202346235179683	15
+original_999	restricted_to_shared_by_key	10%	153	15	cc_full_mean	-0.151783507891811	-0.151783507891811	15
+original_999	restricted_to_shared_by_key	10%	153	15	cc_h_mean	-0.151783507891811	-0.151783507891811	15
 original_999	restricted_to_shared_by_key	10%	153	15	scsr_b	0.241549757151493	0.241549757151493	15
 original_999	restricted_to_shared_by_key	10%	153	15	scsr_mono	0.241549757151493	0.241549757151493	15
 original_999	restricted_to_shared_by_key	10%	153	15	scsr_h	0.241549757151493	0.241549757151493	15
@@ -68,6 +82,8 @@ recomputed_2099	none	10%	2099	209	cc_full	-0.010970100928081834	-0.0528234517366
 recomputed_2099	none	10%	2099	209	cc_mono	0.1487526759524931	0.13566021840777417	15
 recomputed_2099	none	10%	2099	209	cc_b	-0.20156962499689018	-0.20156962499689018	15
 recomputed_2099	none	10%	2099	209	cc_h	-0.37699497897045103	-0.3850338747612669	15
+recomputed_2099	none	10%	2099	209	cc_full_mean	-0.0458847117291247	-0.07370039552165501	15
+recomputed_2099	none	10%	2099	209	cc_h_mean	-0.2801548107408825	-0.31236926343719923	15
 recomputed_2099	none	10%	2099	209	scsr_b	-0.20957722716058588	-0.20957722716058588	15
 recomputed_2099	none	10%	2099	209	scsr_mono	0.11780256767749786	0.11780256767749786	15
 recomputed_2099	none	10%	2099	209	scsr_h	-0.10012804103141543	-0.10012804103141543	15
@@ -77,6 +93,8 @@ recomputed_2099	name_not_in_either_list	10%	1903	190	cc_full	-0.0484117229927066
 recomputed_2099	name_not_in_either_list	10%	1903	190	cc_mono	0.13567904194115118	0.12094244059493496	15
 recomputed_2099	name_not_in_either_list	10%	1903	190	cc_b	-0.2066166740449246	-0.2066166740449246	15
 recomputed_2099	name_not_in_either_list	10%	1903	190	cc_h	-0.39874457484513115	-0.40869226017582544	15
+recomputed_2099	name_not_in_either_list	10%	1903	190	cc_full_mean	-0.08885997914500113	-0.09329507996224963	15
+recomputed_2099	name_not_in_either_list	10%	1903	190	cc_h_mean	-0.23451640600343365	-0.31643358627981627	15
 recomputed_2099	name_not_in_either_list	10%	1903	190	scsr_b	-0.21035093114885228	-0.21035093114885228	15
 recomputed_2099	name_not_in_either_list	10%	1903	190	scsr_mono	0.11366918658286602	0.11366918658286602	15
 recomputed_2099	name_not_in_either_list	10%	1903	190	scsr_h	-0.16345888455887034	-0.16345888455887034	15
@@ -86,6 +104,8 @@ recomputed_2099	name_not_in_either_list	unreduced size	1903	209	cc_full	-0.00216
 recomputed_2099	name_not_in_either_list	unreduced size	1903	209	cc_mono	0.1750228043592868	0.16181928674892046	15
 recomputed_2099	name_not_in_either_list	unreduced size	1903	209	cc_b	-0.16778979544730852	-0.16778979544730852	15
 recomputed_2099	name_not_in_either_list	unreduced size	1903	209	cc_h	-0.278430801352581	-0.32692693527825606	15
+recomputed_2099	name_not_in_either_list	unreduced size	1903	209	cc_full_mean	-0.03727707724054448	-0.03998235165989033	15
+recomputed_2099	name_not_in_either_list	unreduced size	1903	209	cc_h_mean	-0.1334818609862569	-0.18247604227813458	15
 recomputed_2099	name_not_in_either_list	unreduced size	1903	209	scsr_b	-0.17797205811005457	-0.17797205811005457	15
 recomputed_2099	name_not_in_either_list	unreduced size	1903	209	scsr_mono	0.10365372629637468	0.10365372629637468	15
 recomputed_2099	name_not_in_either_list	unreduced size	1903	209	scsr_h	0.12853189934229908	0.12853189934229908	15
@@ -95,6 +115,8 @@ recomputed_2099	key_not_in_either_list	10%	1895	189	cc_full	-0.066157501483477	-
 recomputed_2099	key_not_in_either_list	10%	1895	189	cc_mono	0.1351198110584905	0.12024257786601446	15
 recomputed_2099	key_not_in_either_list	10%	1895	189	cc_b	-0.20774222206903117	-0.20774222206903117	15
 recomputed_2099	key_not_in_either_list	10%	1895	189	cc_h	-0.3999845869190238	-0.4102399812099304	15
+recomputed_2099	key_not_in_either_list	10%	1895	189	cc_full_mean	-0.07205898640966134	-0.0761185267908996	15
+recomputed_2099	key_not_in_either_list	10%	1895	189	cc_h_mean	-0.2804368692558806	-0.3180464201468478	15
 recomputed_2099	key_not_in_either_list	10%	1895	189	scsr_b	-0.21119395656660192	-0.21119395656660192	15
 recomputed_2099	key_not_in_either_list	10%	1895	189	scsr_mono	0.11190576034074123	0.11190576034074123	15
 recomputed_2099	key_not_in_either_list	10%	1895	189	scsr_h	-0.16494519828298698	-0.16494519828298698	15
@@ -104,6 +126,8 @@ recomputed_2099	key_not_in_either_list	unreduced size	1895	209	cc_full	-0.015914
 recomputed_2099	key_not_in_either_list	unreduced size	1895	209	cc_mono	0.17601067154833555	0.16280547593669653	15
 recomputed_2099	key_not_in_either_list	unreduced size	1895	209	cc_b	-0.16656585815480868	-0.16656585815480868	15
 recomputed_2099	key_not_in_either_list	unreduced size	1895	209	cc_h	-0.2774590362006204	-0.32595676700738313	15
+recomputed_2099	key_not_in_either_list	unreduced size	1895	209	cc_full_mean	-0.037555410490360465	-0.03889961281478204	15
+recomputed_2099	key_not_in_either_list	unreduced size	1895	209	cc_h_mean	-0.13250209930987902	-0.18149628060175665	15
 recomputed_2099	key_not_in_either_list	unreduced size	1895	209	scsr_b	-0.17823259051526866	-0.17823259051526866	15
 recomputed_2099	key_not_in_either_list	unreduced size	1895	209	scsr_mono	0.10463667282991027	0.10463667282991027	15
 recomputed_2099	key_not_in_either_list	unreduced size	1895	209	scsr_h	0.12950676605065992	0.12950676605065992	15
@@ -113,6 +137,8 @@ recomputed_2099	restricted_to_shared_by_name	10%	211	21	cc_full	-0.2742214923087
 recomputed_2099	restricted_to_shared_by_name	10%	211	21	cc_mono	-0.2816670431125309	-0.2816670431125309	15
 recomputed_2099	restricted_to_shared_by_name	10%	211	21	cc_b	-0.2799149748336713	-0.2799149748336713	15
 recomputed_2099	restricted_to_shared_by_name	10%	211	21	cc_h	-0.2816670431125309	-0.2816670431125309	15
+recomputed_2099	restricted_to_shared_by_name	10%	211	21	cc_full_mean	-0.2635648137207794	-0.2635648137207794	15
+recomputed_2099	restricted_to_shared_by_name	10%	211	21	cc_h_mean	-0.25764322034275033	-0.25764322034275033	15
 recomputed_2099	restricted_to_shared_by_name	10%	211	21	scsr_b	-0.40522888841930216	-0.40522888841930216	15
 recomputed_2099	restricted_to_shared_by_name	10%	211	21	scsr_mono	-0.40522888841930216	-0.40522888841930216	15
 recomputed_2099	restricted_to_shared_by_name	10%	211	21	scsr_h	-0.40522888841930216	-0.40522888841930216	15
@@ -122,6 +148,8 @@ recomputed_2099	restricted_to_shared_by_key	10%	211	21	cc_full	-0.27422149230876
 recomputed_2099	restricted_to_shared_by_key	10%	211	21	cc_mono	-0.2816670431125309	-0.2816670431125309	15
 recomputed_2099	restricted_to_shared_by_key	10%	211	21	cc_b	-0.2799149748336713	-0.2799149748336713	15
 recomputed_2099	restricted_to_shared_by_key	10%	211	21	cc_h	-0.2816670431125309	-0.2816670431125309	15
+recomputed_2099	restricted_to_shared_by_key	10%	211	21	cc_full_mean	-0.2635648137207794	-0.2635648137207794	15
+recomputed_2099	restricted_to_shared_by_key	10%	211	21	cc_h_mean	-0.25764322034275033	-0.25764322034275033	15
 recomputed_2099	restricted_to_shared_by_key	10%	211	21	scsr_b	-0.40522888841930216	-0.40522888841930216	15
 recomputed_2099	restricted_to_shared_by_key	10%	211	21	scsr_mono	-0.40522888841930216	-0.40522888841930216	15
 recomputed_2099	restricted_to_shared_by_key	10%	211	21	scsr_h	-0.40522888841930216	-0.40522888841930216	15

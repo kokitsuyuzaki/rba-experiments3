@@ -36,10 +36,11 @@ ks = {r: {S.pair_key(l, rc) for l, rc in zip(g.ligand, g.receptor)} for r, g in 
 ss = {r: set(g.ligand + "-" + g.receptor) for r, g in L.groupby("resource")}
 old = pd.read_csv(T / "tx1_resource_coverage.tsv", sep="\t").set_index("resource"); cov = []
 for r in old.index:
-    inkey = lab.key.isin(ks[r]); instr = lab.lr.isin(ss[r]); sub = lab.key.map(lambda q: any(S.contains_subunits(q, x) for x in ks[r]))
+    inkey = lab.key.isin(ks[r]); instr = lab.lr.isin(ss[r]); sub = lab.key.map(lambda q: any(S.label_contains_entry(q, x) for x in ks[r])); sup = lab.key.map(lambda q: any(S.entry_contains_label(q, x) for x in ks[r]))
     cov.append(dict(resource=r, n_pairs=len(ks[r]), jaccard_distance_to_cellcall=1 - len(ks[r] & ks["cellcall"]) / len(ks[r] | ks["cellcall"]),
                     labelled_coverage=inkey.mean(), positive_coverage=inkey[lab.pos].mean(), negative_coverage=inkey[~lab.pos].mean(),
-                    n_labelled_exact_string=int(instr.sum()), n_labelled_key=int(inkey.sum()), n_labelled_subunit_containment=int(sub.sum())))
+                    n_labelled_exact_string=int(instr.sum()), n_labelled_key=int(inkey.sum()), n_label_contains_list_entry=int(sub.sum()), n_list_entry_contains_label=int(sup.sum()),
+                    coverage_list_entry_contains_label=sup.mean()))
 cov = pd.DataFrame(cov); cov.to_csv(T / "tx1_resource_coverage_key.tsv", sep="\t", index=False)
 assert np.allclose(cov.n_labelled_exact_string / 159, old.labelled_coverage.values)
 
@@ -74,4 +75,4 @@ pd.DataFrame(cr).to_csv(T / "tx1_coverage_correlation.tsv", sep="\t", index=Fals
 with pd.option_context("display.width", 250, "display.max_columns", 30):
     print(pd.DataFrame(out).round(4).to_string(index=False)); print(pd.DataFrame(cr).round(3).to_string(index=False))
     f = pd.DataFrame(rows); print(f[(f.score_col == "lrscore") & (f.tf_net == "TFActProfiler")].round(4).to_string(index=False))
-    print(cov[["resource", "n_labelled_exact_string", "n_labelled_key", "n_labelled_subunit_containment"]].to_string(index=False))
+    print(cov[["resource", "n_labelled_exact_string", "n_labelled_key", "n_label_contains_list_entry", "n_list_entry_contains_label"]].to_string(index=False))

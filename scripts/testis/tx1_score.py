@@ -41,10 +41,20 @@ def liana_form(x):
     return "_".join(p for p in SEP.split(str(x).strip()) if p)
 
 
-def contains_subunits(label_key, list_key):
-    """Subunit containment (the looser rule used for the DeepCCI count): same direction, every subunit of the list entry
-    is among the label's subunits on that side (so a label 'WNT3 > FZD3+LRP5' is 'listed' if 'WNT3 > FZD3' is)."""
+def label_contains_entry(label_key, list_key):
+    """Containment, direction 1: same ligand/receptor sides, every subunit of the LIST ENTRY is among the LABEL's subunits
+    on that side (a label 'WNT3 > FZD3+LRP5' counts as listed if the list holds 'WNT3 > FZD3'). The entry is a part of the label."""
     return set(list_key[0]) <= set(label_key[0]) and set(list_key[1]) <= set(label_key[1])
+
+
+def entry_contains_label(label_key, list_key):
+    """Containment, direction 2: every subunit of the LABEL is among the LIST ENTRY's subunits on that side (a label
+    'TGFB1 > TGFBR1' counts as listed if the list holds 'TGFB1 > TGFBR1+TGFBR2'). The label is a part of the entry.
+    This is the direction of the count of 153 for the DeepCCI list."""
+    return set(label_key[0]) <= set(list_key[0]) and set(label_key[1]) <= set(list_key[1])
+
+
+contains_subunits = label_contains_entry      # earlier name, kept for the saved tests
 
 
 def softmax(x):

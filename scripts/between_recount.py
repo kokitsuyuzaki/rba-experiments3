@@ -56,7 +56,7 @@ def stratum(r):
 P["stratum"] = P.apply(stratum, axis=1)
 # A014: versions of one study (records are kept; a study is counted once within a stratum)
 import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-from versions import study_roles
+from versions import study_roles, representatives
 _vr = study_roles("comparison", P.drop_duplicates("pmid").set_index("pmid").stratum)
 P["study_id"] = P.pmid.map(_vr.study_id); P["version_role"] = P.pmid.map(_vr.version_role)
 assert unver <= set(P[P.stratum.isin(["published_unverified", "preprint_or_other"])].pmid), unver
@@ -136,11 +136,30 @@ def cls(s):
     if s <= HS: return "shared_post_or_mixed"
     if s <= NS: return "native_or_partial"
     return "native_and_shared_panels"
+# supplement check per paper: the first reading and the state after the later passes are separate columns
+def _final(g):
+    third = set(g.supp_read.dropna()); second = set(g.loc[g.reaudited & ~g.scope_rechecked, "supp_checked_now"].dropna())
+    if "yes" in third: return "yes", "third pass (supplement and code)"
+    if third & {"none_exists", "not_applicable"}: return "no_supplement_exists", "third pass (supplement and code)"
+    if "yes" in second: return "yes", "second reading"
+    if "partial" in second: return "partial", "second reading"
+    if "not_retrievable" in third or "not_retrievable" in second: return "not_retrievable", "third pass (supplement and code)" if "not_retrievable" in third else "second reading"
+    return None, None
+_f = {pm: _final(g) for pm, g in Q.groupby("pmid")}
+P = P.rename(columns={"supp_checked": "supp_checked_first_reading"})
+P["supp_checked_final"] = [(_f.get(pm, (None, None))[0] or a) for pm, a in zip(P.pmid, P.supp_checked_first_reading)]
+P["supp_checked_final_source"] = [(_f.get(pm, (None, None))[1] or ("first reading" if isinstance(a, str) else None)) for pm, a in zip(P.pmid, P.supp_checked_first_reading)]
+_t = P[P.pmid.isin(Q[Q.scope_rechecked & (Q.supp_read == "yes")].pmid)]
+print("third pass read the supplement of", len(_t), "papers; first-reading status:", _t.supp_checked_first_reading.value_counts().to_dict(), "| final:", _t.supp_checked_final.value_counts().to_dict())
+assert (_t.supp_checked_final == "yes").all()
+from overrides import apply as _ov
+_n0 = Q.db_setting_std.copy(); Q = _ov(Q, "panels", "pmid", "panel_id"); assert (Q.db_setting_std == _n0).all()   # the list codes are not touched
 P.to_csv(f"{R}/ledger/ft_between_papers_resolved.tsv", sep="\t", index=False)
 Q.to_csv(f"{R}/ledger/ft_between_panels_resolved.tsv", sep="\t", index=False)
 E[["pmid", "layer", "version_class", "stratum", "origin"]].to_csv(f"{R}/ledger/ft_between_papers_strata.tsv", sep="\t", index=False)
 
 rows, pcs = [], []
+_META = P.drop_duplicates("pmid").set_index("pmid")[["study_id", "version_role", "stratum"]].copy()
 for st in ["main", "published_unverified", "preprint_or_other", "abstract_only", "all_eligible"]:
     qs = Q if st == "all_eligible" else Q[Q.stratum == st]
     for ly in ["scRNA", "spatial", "bulk", "unclear", "all_layers"]:
@@ -150,9 +169,14 @@ for st in ["main", "published_unverified", "preprint_or_other", "abstract_only",
             if not len(q): continue
             pc = q.groupby("pmid").db_setting_std.apply(cls)
             r = dict(stratum=st, input_layer=ly, origin=og, n_papers=q.pmid.nunique(), n_panels=len(q))
-            _role = P.drop_duplicates("pmid").set_index("pmid").version_role.reindex(q.pmid.unique())
-            r["n_studies"] = int((_role != "earlier_version_same_stratum").sum()); r["n_records_with_version_in_higher_stratum"] = int((_role == "version_in_higher_stratum").sum())
-            r["n_panels_one_record_per_study"] = int((q.pmid.map(_role) != "earlier_version_same_stratum").sum())
+            # study and representative version are decided for THIS aggregate: one record per study_id among the records in q,
+            # the one in the highest stratum, and within a stratum the latest version. Within one stratum this equals
+            # "records minus earlier versions"; across strata it also removes the versions that have a record in a higher stratum.
+            _m = _META.reindex(q.pmid.unique()); r["n_studies"], _rep = representatives(_META, q.pmid)
+            r["n_records_not_representative_here"] = int(len(_m) - len(_rep))
+            r["n_records_with_version_in_higher_stratum"] = int((_m.version_role == "version_in_higher_stratum").sum())
+            r["n_panels_one_record_per_study"] = int(q.pmid.isin(_rep).sum())
+            if st != "all_eligible" and ly == "all_layers" and og == "all": assert r["n_studies"] == int((_m.version_role != "earlier_version_same_stratum").sum())
             for k in ["unknown", "gene_restriction_only", "H_pre", "N_native", "mixed_H_and_P", "partial_some_native", "shared_some_rest_unknown", "one_side_superset", "N_and_H_side_by_side", "P_post"]: r[f"panels_{k}"] = int((q.db_setting_std == k).sum())
             nl = q[q.db_setting_std.isin(NOLIST)]; r["panels_no_list_stated"] = len(nl)
             for k in ["checked_main_and_supp", "no_supplement_exists", "supp_not_checked", "supp_check_not_recorded", "abstract_only"]: r[f"no_list_{k}"] = int((nl.unknown_scope == k).sum())

@@ -1,0 +1,160 @@
+pair	literature_supported	selected_by	n_methods	n_lists_holding_pair	output_after_addition	ligand_fraction_sender	receptor_fraction_receiver	receptor_cells_receiver	n_receiver_cells	stage
+DLL3-NOTCH1	True	CellChat|CellPhoneDB|CellCall	3	11	True	0.32558139534883723	0.41509433962264153	66	159	passes the expression filter
+CTF1-IL6ST	True	CellChat|iTALK|CellPhoneDB|CellCall	4	7	True	0.3488372093023256	0.8742138364779874	139	159	passes the expression filter
+CTF1-LIFR	True	CellChat|iTALK|CellPhoneDB|CellCall	4	7	True	0.3488372093023256	0.5723270440251572	91	159	passes the expression filter
+EFNB2-EPHB4	True	CellChat|iTALK|CellPhoneDB|CellCall	4	10	True	0.7209302325581395	0.7358490566037735	117	159	passes the expression filter
+EFNB2-EPHB6	True	CellChat|iTALK|CellPhoneDB|CellCall	4	8	True	0.7209302325581395	0.39622641509433965	63	159	passes the expression filter
+FGF1-FGFR1	True	CellChat|iTALK|CellPhoneDB|CellCall	4	11	True	0.5581395348837209	0.6163522012578616	98	159	passes the expression filter
+FGF1-FGFR3	True	CellChat|iTALK|CellPhoneDB|CellCall	4	9	True	0.5581395348837209	0.8679245283018868	138	159	passes the expression filter
+FGF1-FGFR2	True	CellChat|iTALK|CellPhoneDB|CellCall	4	9	True	0.5581395348837209	0.5786163522012578	92	159	passes the expression filter
+AMH-BMPR1B	True	CellChat|iTALK|CellPhoneDB|CellCall	4	3	True	0.8372093023255814	0.7484276729559748	119	159	passes the expression filter
+IL13-IL4R	False	CellChat|CellPhoneDB|CellCall	3	8	True	0.6976744186046512	0.39622641509433965	63	159	passes the expression filter
+IL13-IL13RA1	False	CellChat|CellPhoneDB|CellCall	3	9	True	0.6976744186046512	0.8616352201257862	137	159	passes the expression filter
+INHBB-ACVR1B	True	CellChat|iTALK|CellPhoneDB|CellCall	4	7	True	0.813953488372093	0.6540880503144654	104	159	passes the expression filter
+INHBB-ACVR2A	True	CellChat|iTALK|CellPhoneDB|CellCall	4	7	True	0.813953488372093	0.6540880503144654	104	159	passes the expression filter
+INHBB-ACVR2B	True	CellChat|iTALK|CellPhoneDB|CellCall	4	7	True	0.813953488372093	0.6792452830188679	108	159	passes the expression filter
+MFNG-NOTCH1	False	CellChat|iTALK|CellPhoneDB|CellCall	4	7	True	0.2558139534883721	0.41509433962264153	66	159	passes the expression filter
+MFNG-NOTCH2	False	CellChat|CellPhoneDB|CellCall	3	6	True	0.2558139534883721	0.41509433962264153	66	159	passes the expression filter
+KITLG-KIT	True	CellChat|iTALK|CellPhoneDB|CellCall	4	12	True	0.813953488372093	0.5408805031446541	86	159	passes the expression filter
+BMP8B-BMPR1A	True	CellChat|iTALK|CellPhoneDB|CellCall	4	5	True	0.32558139534883723	0.49056603773584906	78	159	passes the expression filter
+BMP8B-BMPR1B	True	CellChat|iTALK|CellPhoneDB|CellCall	4	5	True	0.32558139534883723	0.7484276729559748	119	159	passes the expression filter
+BMP8B-BMPR2	True	CellChat|CellPhoneDB|CellCall	3	5	True	0.32558139534883723	0.5031446540880503	80	159	passes the expression filter
+ADAM17-NOTCH1	True	CellChat|iTALK|CellPhoneDB|CellCall	4	8	True	0.6976744186046512	0.41509433962264153	66	159	passes the expression filter
+WNT3-FZD3,LRP5	True	CellChat|CellPhoneDB|CellCall	3	3	True	0.2558139534883721	0.29559748427672955	47	159	passes the expression filter
+WNT3-FZD7	True	CellChat|CellPhoneDB|CellCall	3	7	True	0.2558139534883721	0.3333333333333333	53	159	passes the expression filter
+WNT5A-LRP6	True	CellChat|CellPhoneDB|CellCall	3	4	True	0.4418604651162791	0.4968553459119497	79	159	passes the expression filter
+WNT5A-LRP5	True	CellChat|CellPhoneDB|CellCall	3	7	True	0.4418604651162791	0.29559748427672955	47	159	passes the expression filter
+WNT5A-FZD3	True	CellChat|CellPhoneDB|CellCall	3	8	True	0.4418604651162791	0.7421383647798742	118	159	passes the expression filter
+WNT5A-FZD7	True	CellChat|iTALK|CellPhoneDB|CellCall	4	10	True	0.4418604651162791	0.3333333333333333	53	159	passes the expression filter
+WNT6-LRP5	True	CellChat|CellPhoneDB|CellCall	3	2	True	0.3488372093023256	0.29559748427672955	47	159	passes the expression filter
+WNT6-FZD3,LRP5	True	CellChat|CellPhoneDB|CellCall	3	3	True	0.3488372093023256	0.29559748427672955	47	159	passes the expression filter
+WNT6-FZD7	True	CellChat|CellPhoneDB|CellCall	3	2	True	0.3488372093023256	0.3333333333333333	53	159	passes the expression filter
+LFNG-NOTCH1	True	CellChat|iTALK|CellPhoneDB|CellCall	4	1	True	0.37209302325581395	0.41509433962264153	66	159	passes the expression filter
+LFNG-NOTCH2	True	CellChat|CellPhoneDB|CellCall	3	1	True	0.37209302325581395	0.41509433962264153	66	159	passes the expression filter
+SERPINF1-LRP6	False	CellChat|iTALK|CellPhoneDB|CellCall	4	1	True	0.9069767441860465	0.4968553459119497	79	159	passes the expression filter
+JAG1-NOTCH1	True	iTALK|CellPhoneDB|CellCall	3	12	True	0.2558139534883721	0.41509433962264153	66	159	passes the expression filter
+EFNB1-EPHB4	True	iTALK|CellPhoneDB|CellCall	3	10	True	0.5581395348837209	0.7358490566037735	117	159	passes the expression filter
+EFNB1-EPHB6	True	iTALK|CellPhoneDB|CellCall	3	9	True	0.5581395348837209	0.39622641509433965	63	159	passes the expression filter
+IL1A-IL1R1	True	iTALK|CellPhoneDB|CellCall	3	7	True	0.7209302325581395	0.2641509433962264	42	159	passes the expression filter
+IL1B-IL1R1	True	iTALK|CellPhoneDB|CellCall	3	8	True	0.32558139534883723	0.2641509433962264	42	159	passes the expression filter
+JAG1-NOTCH2	True	CellPhoneDB|CellCall	2	11	True	0.2558139534883721	0.41509433962264153	66	159	passes the expression filter
+VEGFA-FLT1	True	CellPhoneDB|CellCall	2	11	True	0.627906976744186	0.46540880503144655	74	159	passes the expression filter
+VEGFB-FLT1	True	CellPhoneDB|CellCall	2	10	True	0.4883720930232558	0.46540880503144655	74	159	passes the expression filter
+WNT3-LRP6	True	CellPhoneDB|CellCall	2	6	True	0.2558139534883721	0.4968553459119497	79	159	passes the expression filter
+WNT3-FZD3,LRP6	True	CellPhoneDB|CellCall	2	4	True	0.2558139534883721	0.4968553459119497	79	159	passes the expression filter
+WNT6-LRP6	True	CellPhoneDB|CellCall	2	2	True	0.3488372093023256	0.4968553459119497	79	159	passes the expression filter
+WNT6-FZD3,LRP6	True	CellPhoneDB|CellCall	2	4	True	0.3488372093023256	0.4968553459119497	79	159	passes the expression filter
+DLL3-NOTCH2	True	CellCall	1	10	True	0.32558139534883723	0.41509433962264153	66	159	passes the expression filter
+IL13-IL13RA2	False	CellCall	1	9	True	0.6976744186046512	0.710691823899371	113	159	passes the expression filter
+CLDN11-CLDN11	True	CellChat|CellPhoneDB	2	0	True	0.9534883720930233	0.2641509433962264	42	159	passes the expression filter
+NECTIN1-NECTIN3	True	CellChat|CellPhoneDB	2	4	True	0.32558139534883723	0.8113207547169812	129	159	passes the expression filter
+NECTIN2-NECTIN3	True	CellChat	1	3	True	0.8604651162790697	0.8113207547169812	129	159	passes the expression filter
+JAM2-F11R	True	CellChat|CellPhoneDB	2	4	True	0.8604651162790697	0.2641509433962264	42	159	passes the expression filter
+JAM2-JAM2	True	CellChat|CellPhoneDB	2	0	True	0.8604651162790697	0.25157232704402516	40	159	passes the expression filter
+JAM2-JAM3	False	CellChat|iTALK|CellPhoneDB	3	4	True	0.8604651162790697	0.4779874213836478	76	159	passes the expression filter
+JAM3-F11R	False	CellChat|CellPhoneDB	2	3	True	0.8837209302325582	0.2641509433962264	42	159	passes the expression filter
+JAM3-JAM2	False	CellChat|CellPhoneDB	2	3	True	0.8837209302325582	0.25157232704402516	40	159	passes the expression filter
+JAM3-JAM3	False	CellChat|iTALK|CellPhoneDB	3	0	True	0.8837209302325582	0.4779874213836478	76	159	passes the expression filter
+INHBB-ACVR1C	True	SingleCellSignalR|iTALK	2	7	True	0.813953488372093	0.11949685534591195	19	159	passes the expression filter
+VEGFA-KDR	True	SingleCellSignalR|iTALK	2	11	True	0.627906976744186	0.14465408805031446	23	159	passes the expression filter
+EFNB2-EPHB3	False	SingleCellSignalR|iTALK	2	9	True	0.7209302325581395	0.06289308176100629	10	159	passes the expression filter
+VEGFB-KDR	False	SingleCellSignalR	1	2	True	0.4883720930232558	0.14465408805031446	23	159	passes the expression filter
+EFNB1-EPHB3	False	SingleCellSignalR|iTALK	2	11	True	0.5581395348837209	0.06289308176100629	10	159	passes the expression filter
+CXCL8-CXCR1	False	SingleCellSignalR	1	11	False	0.37209302325581395	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+EFNA1-EPHA8	False	SingleCellSignalR	1	10	True	0.06976744186046512	0.16352201257861634	26	159	passes the expression filter
+CLDN3-CLDN5	True	SingleCellSignalR	1	1	True	0.23255813953488372	0.06918238993710692	11	159	passes the expression filter
+CGA-LHCGR	True	SingleCellSignalR	1	10	True	0.023255813953488372	0.03773584905660377	6	159	passes the expression filter
+WNT5A-FZD5	True	SingleCellSignalR	1	11	True	0.4418604651162791	0.10062893081761007	16	159	passes the expression filter
+EFNA4-EPHA8	False	SingleCellSignalR	1	10	True	0.11627906976744186	0.16352201257861634	26	159	passes the expression filter
+CXCL2-CXCR1	False	SingleCellSignalR	1	9	False	0.23255813953488372	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+WNT5A-FZD10	False	SingleCellSignalR	1	3	True	0.4418604651162791	0.0440251572327044	7	159	passes the expression filter
+CCL2-CCR4	False	SingleCellSignalR|iTALK	2	6	True	0.5116279069767442	0.025157232704402517	4	159	passes the expression filter
+DCN-MET	True	SingleCellSignalR	1	7	True	0.37209302325581395	0.05660377358490566	9	159	passes the expression filter
+OXT-OXTR	True	SingleCellSignalR	1	12	True	0.11627906976744186	0.031446540880503145	5	159	passes the expression filter
+PDGFC-KDR	False	SingleCellSignalR	1	7	True	0.20930232558139536	0.14465408805031446	23	159	passes the expression filter
+AGT-AGTR1	False	SingleCellSignalR	1	10	True	0.23255813953488372	0.0880503144654088	14	159	passes the expression filter
+POMC-MC2R	True	SingleCellSignalR	1	10	True	0.7906976744186046	0.031446540880503145	5	159	passes the expression filter
+CXCL8-CXCR2	False	SingleCellSignalR	1	11	False	0.37209302325581395	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+WNT3-FZD5	True	SingleCellSignalR	1	5	True	0.2558139534883721	0.10062893081761007	16	159	passes the expression filter
+WNT5B-FZD5	True	SingleCellSignalR	1	2	True	0.13953488372093023	0.10062893081761007	16	159	passes the expression filter
+RLN2-RXFP1	True	SingleCellSignalR	1	10	True	0.2558139534883721	0.07547169811320754	12	159	passes the expression filter
+INHBA-ACVR1C	True	SingleCellSignalR	1	3	True	0.13953488372093023	0.11949685534591195	19	159	passes the expression filter
+CXCL3-CXCR1	False	SingleCellSignalR	1	9	False	0.18604651162790697	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+CXCL1-CXCR1	False	SingleCellSignalR	1	9	False	0.11627906976744186	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+IL7-IL2RG	False	SingleCellSignalR	1	7	True	0.4418604651162791	0.0440251572327044	7	159	passes the expression filter
+EFNA3-EPHA8	False	SingleCellSignalR	1	10	True	0.09302325581395349	0.16352201257861634	26	159	passes the expression filter
+WNT5B-FZD10	False	SingleCellSignalR	1	2	True	0.13953488372093023	0.0440251572327044	7	159	passes the expression filter
+WNT10A-FZD5	False	SingleCellSignalR	1	2	True	0.13953488372093023	0.10062893081761007	16	159	passes the expression filter
+CXCL2-CXCR2	False	SingleCellSignalR	1	12	False	0.23255813953488372	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+EFNA5-EPHA8	False	SingleCellSignalR	1	11	True	0.06976744186046512	0.16352201257861634	26	159	passes the expression filter
+CCL3L1-CCR3	False	SingleCellSignalR	1	8	False	0.13953488372093023	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+RLN1-RXFP1	True	SingleCellSignalR	1	10	True	0.046511627906976744	0.07547169811320754	12	159	passes the expression filter
+IL13-IL2RG	False	SingleCellSignalR	1	5	True	0.6976744186046512	0.0440251572327044	7	159	passes the expression filter
+NODAL-ACVR1C	True	SingleCellSignalR	1	7	True	0.046511627906976744	0.11949685534591195	19	159	passes the expression filter
+CCL4-CCR3	False	SingleCellSignalR	1	7	False	0.20930232558139536	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+VEGFC-KDR	False	SingleCellSignalR	1	10	True	0.06976744186046512	0.14465408805031446	23	159	passes the expression filter
+WNT7A-FZD5	True	SingleCellSignalR	1	8	True	0.16279069767441862	0.10062893081761007	16	159	passes the expression filter
+CXCL12-CCR4	True	SingleCellSignalR	1	6	True	0.20930232558139536	0.025157232704402517	4	159	passes the expression filter
+CXCL3-CXCR2	False	SingleCellSignalR	1	11	False	0.18604651162790697	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+CXCL1-CXCR2	False	SingleCellSignalR	1	11	False	0.11627906976744186	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+HGF-MET	True	SingleCellSignalR	1	12	True	0.23255813953488372	0.05660377358490566	9	159	passes the expression filter
+EFNB3-EPHB3	False	SingleCellSignalR	1	9	True	0.16279069767441862	0.06289308176100629	10	159	passes the expression filter
+WNT7A-FZD10	False	SingleCellSignalR	1	6	True	0.16279069767441862	0.0440251572327044	7	159	passes the expression filter
+WNT2-FZD5	True	SingleCellSignalR	1	5	True	0.09302325581395349	0.10062893081761007	16	159	passes the expression filter
+CCL2-CCR3	False	SingleCellSignalR	1	8	False	0.5116279069767442	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+KNG1-BDKRB2	False	SingleCellSignalR	1	10	True	0.023255813953488372	0.012578616352201259	2	159	passes the expression filter
+CCL3-CCR4	False	SingleCellSignalR	1	6	True	0.046511627906976744	0.025157232704402517	4	159	passes the expression filter
+CCL5-CCR4	False	SingleCellSignalR	1	10	True	0.046511627906976744	0.025157232704402517	4	159	passes the expression filter
+CCL22-CCR4	False	SingleCellSignalR	1	12	True	0.046511627906976744	0.025157232704402517	4	159	passes the expression filter
+WNT11-FZD5	True	SingleCellSignalR	1	3	True	0.023255813953488372	0.10062893081761007	16	159	passes the expression filter
+IL15-IL2RB	False	SingleCellSignalR	1	7	True	0.09302325581395349	0.03773584905660377	6	159	passes the expression filter
+EDA-EDAR	False	SingleCellSignalR	1	13	True	0.13953488372093023	0.0440251572327044	7	159	passes the expression filter
+WNT11-FZD10	True	SingleCellSignalR	1	3	True	0.023255813953488372	0.0440251572327044	7	159	passes the expression filter
+GHRL-PTGER3	False	SingleCellSignalR	1	4	True	0.023255813953488372	0.06289308176100629	10	159	passes the expression filter
+WNT9A-FZD10	False	SingleCellSignalR	1	2	True	0.046511627906976744	0.0440251572327044	7	159	passes the expression filter
+CCL28-CCR3	False	SingleCellSignalR	1	11	False	0.32558139534883723	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+WNT8A-FZD5	True	SingleCellSignalR	1	2	True	0.023255813953488372	0.10062893081761007	16	159	passes the expression filter
+CLDN18-CLDN19	False	SingleCellSignalR	1	1	False	0.13953488372093023	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+CXCL9-CCR3	False	SingleCellSignalR	1	9	False	0.09302325581395349	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+IL21-IL2RG	False	SingleCellSignalR	1	7	True	0.09302325581395349	0.0440251572327044	7	159	passes the expression filter
+IL15-IL2RG	False	SingleCellSignalR	1	8	True	0.09302325581395349	0.0440251572327044	7	159	passes the expression filter
+TNFSF10-TNFRSF10A	True	SingleCellSignalR	1	12	True	0.09302325581395349	0.018867924528301886	3	159	passes the expression filter
+CCL8-CCR3	False	SingleCellSignalR	1	9	False	0.16279069767441862	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+CCL3-CCR3	False	SingleCellSignalR	1	8	False	0.046511627906976744	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+CCL5-CCR3	False	SingleCellSignalR	1	12	False	0.046511627906976744	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+CCL18-CCR3	False	SingleCellSignalR	1	6	False	0.13953488372093023	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+CXCL10-CCR3	False	SingleCellSignalR	1	9	False	0.046511627906976744	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+CLDN16-CLDN19	False	SingleCellSignalR	1	2	False	0.046511627906976744	0.006289308176100629	1	159	receptor expressed in fewer than 1% of receiver cells
+CGA-ADCYAP1R1	False	iTALK	1	4	True	0.023255813953488372	0.1509433962264151	24	159	passes the expression filter
+GDF7-BMPR1A	False	iTALK	1	6	True	0.023255813953488372	0.49056603773584906	78	159	passes the expression filter
+HBEGF-EGFR	False	iTALK	1	9	True	0.5116279069767442	0.20125786163522014	32	159	passes the expression filter
+HBEGF-ERBB4	False	iTALK	1	10	True	0.5116279069767442	0.13836477987421383	22	159	passes the expression filter
+EDN1-EDNRA	True	iTALK	1	12	True	0.5116279069767442	0.16981132075471697	27	159	passes the expression filter
+EFNB1-EPHB2	True	iTALK	1	12	True	0.5581395348837209	0.20754716981132076	33	159	passes the expression filter
+EFNB2-EPHB2	True	iTALK	1	9	True	0.7209302325581395	0.20754716981132076	33	159	passes the expression filter
+FGF1-EGFR	False	iTALK	1	6	True	0.5581395348837209	0.20125786163522014	32	159	passes the expression filter
+FGF7-FGFR1	False	iTALK	1	10	True	0.06976744186046512	0.6163522012578616	98	159	passes the expression filter
+FGF7-FGFR3	False	iTALK	1	8	True	0.06976744186046512	0.8679245283018868	138	159	passes the expression filter
+FGF7-FGFR2	False	iTALK	1	9	True	0.06976744186046512	0.5786163522012578	92	159	passes the expression filter
+GAS6-AXL	True	iTALK	1	12	True	0.9534883720930233	0.16981132075471697	27	159	passes the expression filter
+FGF20-FGFR1	False	iTALK	1	7	True	0.046511627906976744	0.6163522012578616	98	159	passes the expression filter
+FGF20-FGFR3	False	iTALK	1	7	True	0.046511627906976744	0.8679245283018868	138	159	passes the expression filter
+FGF20-FGFR2	False	iTALK	1	7	True	0.046511627906976744	0.5786163522012578	92	159	passes the expression filter
+FGF22-FGFR1	False	iTALK	1	5	True	0.09302325581395349	0.6163522012578616	98	159	passes the expression filter
+FGF22-FGFR2	False	iTALK	1	9	True	0.09302325581395349	0.5786163522012578	92	159	passes the expression filter
+DLL1-NOTCH1	True	iTALK	1	11	True	0.18604651162790697	0.41509433962264153	66	159	passes the expression filter
+IL1A-IL1RAP	True	iTALK	1	7	True	0.7209302325581395	0.11320754716981132	18	159	passes the expression filter
+IL1B-IL1RAP	True	iTALK	1	7	True	0.32558139534883723	0.11320754716981132	18	159	passes the expression filter
+INHBB-ACVR1	True	iTALK	1	6	True	0.813953488372093	0.24528301886792453	39	159	passes the expression filter
+IL20-IL20RA	False	iTALK	1	6	True	0.023255813953488372	0.25157232704402516	40	159	passes the expression filter
+NECTIN2-NECTIN4	True	iTALK	1	2	True	0.8604651162790697	0.08176100628930817	13	159	passes the expression filter
+CCL2-CCR5	False	iTALK	1	8	True	0.5116279069767442	0.025157232704402517	4	159	passes the expression filter
+CCL2-CCR10	False	iTALK	1	8	True	0.5116279069767442	0.03773584905660377	6	159	passes the expression filter
+BMP6-BMPR1A	True	iTALK	1	7	True	0.023255813953488372	0.49056603773584906	78	159	passes the expression filter
+BMP6-BMPR1B	True	iTALK	1	7	True	0.023255813953488372	0.7484276729559748	119	159	passes the expression filter
+TSHB-ADCYAP1R1	False	iTALK	1	4	True	0.023255813953488372	0.1509433962264151	24	159	passes the expression filter
+VEGFA-EGFR	False	iTALK	1	6	True	0.627906976744186	0.20125786163522014	32	159	passes the expression filter
+WNT5B-FZD7	False	iTALK	1	2	True	0.13953488372093023	0.3333333333333333	53	159	passes the expression filter
+KITLG-EGFR	False	iTALK	1	1	True	0.813953488372093	0.20125786163522014	32	159	passes the expression filter
+VEGFA-PDGFRA	False	iTALK	1	1	True	0.627906976744186	0.20125786163522014	32	159	passes the expression filter
+F11R-JAM3	False	CellPhoneDB	1	2	True	0.6046511627906976	0.4779874213836478	76	159	passes the expression filter

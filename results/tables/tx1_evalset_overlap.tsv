@@ -1,0 +1,2 @@
+set_a	n_a	set_b	n_b	n_both	n_a_only	n_b_only	identical	supported_a	supported_b
+pairs with a path to a transcription factor	101	pairs selected by exactly one method	101	57	44	44	False	63	33

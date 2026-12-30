@@ -51,7 +51,37 @@ want.update({
     "testis TF change before addition, 101": f"{abs(s4.loc[('fixed101', 'not added'), 'dTF_median']):.3f}",
     "testis TF change after addition, 101": f"{abs(s4.loc[('fixed101', 'added'), 'dTF_median']):.3f}",
 })
-stale = ["24.5% were", "222 (24.5%)", "222 件", "23 did not state", "うち 23 報", "68 panels", "107 panels", "175 panels", "175 パネル", "0.62 to 0.73", "0.62 から 0.73", "+0.077 to", "0.174", "3,288", "691 pairs", "691 対", "14 cases", "14 事例", "truth defined from", "83 panels", "939", "930 claims", "930 件", "1,018", "1,008", "0.180", "25.9%", "25.7%", "26.2%", "63 peer", "63 報", "342", "199 eligible", "199 報"]
+_J = pd.read_csv(T / "tx1_output_join.tsv", sep="\t"); _E = pd.read_csv(T / "tx1_evalset_posthoc.tsv", sep="\t").set_index("evaluation_set")
+_tr = pd.read_csv(T / "pilot_keys_trimean.tsv", sep="\t"); _tr = _tr[(_tr.exclusion == "none") & (_tr.matching == "key")].set_index("panel")
+_bc = pd.read_csv(T / "between_counts.tsv", sep="\t"); _bc = _bc[(_bc.stratum == "all_eligible") & (_bc.input_layer == "all_layers") & (_bc.origin == "all")].iloc[0]
+_cc = pd.read_csv(T / "tx1_coverage_correlation_containment.tsv", sep="\t"); _cc = _cc[_cc.coverage_definition == "label is part of the list entry"].set_index("eval_set")
+_cv = pd.read_csv(T / "tx1_resource_coverage_key.tsv", sep="\t").set_index("resource")
+want.update({
+    "testis rows with identical score": f(_J.rows_score_identical.sum()), "testis new rows": f(_J.rows_new_after.sum()),
+    "testis pairs with output after addition": f(_J.labelled_with_output_after.iloc[0]),
+    "testis output-indicator AUROC": f"{_E.loc['all 159 labelled pairs', 'auc_output_indicator_after']:.3f}",
+    "testis without SingleCellSignalR, after": f"{_E.loc['union of the other four methods (without SingleCellSignalR)', 'auc_after_median']:.2f}",
+    "testis at least two methods, after": f"{_E.loc['selected by at least 2 of the five methods', 'auc_after_median']:.2f}",
+    "testis at least three methods, after": f"{_E.loc['selected by at least 3 of the five methods', 'auc_after_median']:.2f}",
+    "comparison studies, all strata": f(_bc.n_studies),
+    "trimean own-list score change from matching, full panel": f"{abs(_tr.loc['recomputed_2099', 'own_trimean_key_minus_name']):.3f}",
+    "trimean own-list gain by key, original panel": f"{_tr.loc['original_999', 'gain_own_list']:.3f}", "trimean own-list gain by key, full panel": f"{_tr.loc['recomputed_2099', 'gain_own_list']:.3f}",
+    "trimean shared-list gain by key, full panel": f"{abs(_tr.loc['recomputed_2099', 'gain_shared_list']):.3f}",
+    "coverage correlation by containment, released-code set": f"{_cc.loc['orig', 'spearman_coverage_auc']:.2f}", "coverage correlation by containment, 101 pairs": f"{_cc.loc['fixed_path', 'spearman_coverage_auc']:.2f}",
+    "CellChatDB labelled pairs by containment": f(_cv.loc["cellchatdb", "n_list_entry_contains_label"]),
+})
+_ga = pd.read_csv(T / "grail_ablation_arms.tsv", sep="\t"); _ga = _ga[_ga.epoch_kind == "selected_by_released_rule"].groupby("arm").auroc_input_as_run
+_gb = pd.read_csv(T / "grail_benchmark_arms.tsv", sep="\t"); _gbm = lambda ti, v: _gb[_gb.training_input.str.startswith(ti) & (_gb.variant == v)].auroc
+_gr = pd.read_csv(T / "grail_baseline_rescoring.tsv", sep="\t"); _gr = _gr[_gr.metric == "AUROC"].set_index(_gr[_gr.metric == "AUROC"].baseline.str.split("-").str[0])
+want.update({
+    "code audit: ablation script, label as edge type": f"{_ga.mean()['released_dual_edges']:.2f}", "code audit: ablation script, one edge type": f"{_ga.mean()['released_spatial_only']:.2f}",
+    "code audit: ablation script, all-zero input": f"{_ga.mean()['retrain_zero_input']:.2f}", "code audit: ablation script, label, maximum": f"{_ga.max()['released_dual_edges']:.2f}",
+    "code audit: benchmark script, as released": f"{_gbm('edge type = label', 'input_as_run').mean():.2f}", "code audit: benchmark script, all-zero input": f"{_gbm('edge type all zeros', 'input_as_run').mean():.2f}",
+    "code audit: benchmark script, zeros at inference": f"{_gbm('edge type = label', 'input_zeros').mean():.2f}",
+    "code audit: CellChat-style rule with own gene names": f"{_gr.loc['cellchat', 'rerun_test_sample_own_gene_names']:.2f}",
+    "code audit: CellPhoneDB-style rule as released": f"{_gr.loc['cellphonedb', 'released_file_value']:.2f}",
+})
+stale = ["all lists give identical results; with", "追加をした後はすべてのリストが同一の結果になる", "24.5% were", "222 (24.5%)", "222 件", "23 did not state", "うち 23 報", "68 panels", "107 panels", "175 panels", "175 パネル", "0.62 to 0.73", "0.62 から 0.73", "+0.077 to", "0.174", "3,288", "691 pairs", "691 対", "14 cases", "14 事例", "truth defined from", "83 panels", "939", "930 claims", "930 件", "1,018", "1,008", "0.180", "25.9%", "25.7%", "26.2%", "63 peer", "63 報", "342", "199 eligible", "199 報"]
 def text_of(p):
     if p.suffix == ".docx": return subprocess.run(["/data/conda/envs/rba3-doc/bin/pandoc", str(p), "-t", "plain", "--wrap=none"], capture_output=True, text=True, check=True).stdout
     return p.read_text()

@@ -17,7 +17,8 @@ Named conditions (the A013 name-based results are kept and reproduced):
   tail       10% of the evaluation set | size of the unreduced panel
   panel      original_999 | recomputed_2099 ; plus the panels restricted afterwards to shared pairs (by name / by key)
 Outputs (results/tables): pilot_keys_scores.tsv, pilot_keys_gaps.tsv, pilot_keys_sets.tsv, pilot_keys_name_vs_composition.tsv,
-  pilot_keys_excluded.tsv, pilot_keys_ambiguous.tsv, pilot_keys_matching.tsv, pilot_keys_summary.tsv
+  pilot_keys_excluded.tsv, pilot_keys_ambiguous.tsv, pilot_keys_matching.tsv, pilot_keys_summary.tsv,
+  pilot_keys_trimean.tsv (CellChat trimean vs mean under the same matching and exclusion rules)
 Run: python -I scripts/pilot/evalset_keys.py   (RBA3_REPO / RBA3_DATA_ROOT override the locations)
 """
 import contextlib, io, os, pickle, sys
@@ -29,6 +30,9 @@ from evalset_sensitivity import es, tails, des, three_groups, RUN  # scoring fun
 
 Z = DATA / "raw/liu2022_zenodo/extract/laputaliu-CCI_evaluation-8630647"
 A3 = Z / "example_data/ST_A3_GSM4797918"; RUNS = DATA / "runs"; DB = DATA / "processed/db"
+# the two CellChat runs with the mean as group summary (same lists as cc_full and cc_h), added so that the trimean-vs-mean
+# comparison is scored with the same matching and exclusion rules as everything else
+RUN_ALL = dict(RUN, cc_full_mean="pilotA3_cc_native_mean", cc_h_mean="pilotA3_cc_common_mean")
 
 
 def mk(lig, rec):
@@ -88,10 +92,10 @@ def main():
                                         in_released_predictions=any(n in v for v in released["cc"].values())))
     pn_["released_scsr"] = {k: set(v) for k, v in released["scr"].items()}
     pk_["released_scsr"] = {k: {mk(*i.split(" - ")) for i in v} for k, v in released["scr"].items()}
-    for tag, tab in [("cc_full", cc), ("cc_mono", cc[cc.is_monomer]), ("cc_b", sc), ("cc_h", h)]:
+    for tag, tab in [("cc_full", cc), ("cc_mono", cc[cc.is_monomer]), ("cc_b", sc), ("cc_h", h), ("cc_full_mean", cc), ("cc_h_mean", h)]:
         m = tab.groupby("interaction_name").key.agg(lambda s: sorted(set(s)))
         assert (m.map(len) == 1).all(), tag
-        x = pd.read_csv(RUNS / RUN[tag] / "cellchat_long.tsv", sep="\t"); x = x[x.pval < 0.05].copy()
+        x = pd.read_csv(RUNS / RUN_ALL[tag] / "cellchat_long.tsv", sep="\t"); x = x[x.pval < 0.05].copy()
         x["ip"] = x.interaction_name_2.str.strip(); x["key"] = x.interaction_name.map(m.map(lambda v: v[0])); assert x.key.notna().all(), tag
         x["ctp"] = x.sender + "|" + x.receiver
         pn_[tag] = {k: set(x[x.ctp.isin([k, "|".join(k.split("|")[::-1])])].ip) for k in ct_keys}
@@ -165,6 +169,29 @@ def main():
             gap.append(r)
     G = pd.DataFrame(gap)
 
+    # CellChat trimean vs mean, own list (N) and shared list (H), on every evaluation set and under both matchings
+    tri = []
+    for (pn, exn, tl), g in S.groupby(["panel", "exclusion", "tail"], sort=False):
+        for mt in ["name", "key"]:
+            v = g.set_index("run")[f"DES_{mt}"]
+            r = dict(panel=pn, exclusion=exn, tail=tl, n_pairs=int(g.n_pairs.iloc[0]), tail_k=int(g.tail_k.iloc[0]), matching=mt,
+                     own_trimean=v["cc_full"], own_mean=v["cc_full_mean"], shared_trimean=v["cc_h"], shared_mean=v["cc_h_mean"])
+            r["gain_own_list"] = r["own_trimean"] - r["own_mean"]; r["gain_shared_list"] = r["shared_trimean"] - r["shared_mean"]
+            r["shared_minus_own"] = r["gain_shared_list"] - r["gain_own_list"]
+            r["sign_differs"] = bool(np.sign(r["gain_own_list"]) != np.sign(r["gain_shared_list"]))
+            tri.append(r)
+    TR = pd.DataFrame(tri)
+    kn = TR.pivot_table(index=["panel", "exclusion", "tail"], columns="matching", values=["own_trimean", "own_mean", "shared_trimean", "shared_mean", "gain_own_list", "gain_shared_list"], sort=False)
+    for c in ["own_trimean", "own_mean", "shared_trimean", "shared_mean", "gain_own_list", "gain_shared_list"]:
+        TR[f"{c}_key_minus_name"] = [kn.loc[(a, b, c_), (c, "key")] - kn.loc[(a, b, c_), (c, "name")] for a, b, c_ in zip(TR.panel, TR.exclusion, TR["tail"])]
+    TR.to_csv(T / "pilot_keys_trimean.tsv", sep="\t", index=False)
+    # the name-matched rows reproduce the earlier trimean table
+    pf = pd.read_csv(T / "pilot_db_feature.tsv", sep="\t").set_index("panel")
+    for old_p, (pn, exn) in {"liu999": ("original_999", "none"), "common_h": ("original_999", "restricted_to_shared_by_name"),
+                             "union": ("recomputed_2099", "none"), "union_h": ("recomputed_2099", "restricted_to_shared_by_name")}.items():
+        n = TR[(TR.panel == pn) & (TR.exclusion == exn) & (TR["tail"] == "10%") & (TR.matching == "name")].iloc[0]
+        assert abs(n.gain_own_list - pf.dN[old_p]) < 1e-12 and abs(n.gain_shared_list - pf.dH[old_p]) < 1e-12, old_p
+
     # reproduce the A013 name-based table
     old = pd.read_csv(T / "pilot_evalset_gaps.tsv", sep="\t"); old = old[old.matching == "name"]
     mp = {"all pairs": ("none", "10%"), "outputable pairs, tail 10%": ("name_not_in_either_list", "10%"),
@@ -209,6 +236,7 @@ def main():
         print(summ.to_string(index=False))
         print(G[["panel", "exclusion", "tail", "n_pairs", "tail_k", "matching", "released_gap", "native_gap_full", "shared_gap", "strict_native_gap",
                  "strict_method_part", "strict_list_part", "sign_reversal_native_to_shared"]].to_string(index=False))
+        print(TR[["panel", "exclusion", "tail", "matching", "own_trimean", "own_mean", "shared_trimean", "shared_mean", "gain_own_list", "gain_shared_list", "sign_differs", "own_trimean_key_minus_name"]].to_string(index=False))
         print(e9[e9.excluded_by_name & (e9.n_parent_complexes_by_genes == 0)].name.tolist())
 
 

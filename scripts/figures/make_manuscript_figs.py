@@ -303,8 +303,9 @@ def fig7():
     c_df["comparison"] = "evaluation set fixed"
     tfm = c_df.component == "transcription-factor term"
     c_df.loc[tfm & c_df.case.str.startswith("not added"), "comparison"] = "shared list of 10 pairs"
-    c_df.loc[tfm & c_df.case.str.startswith("added"), "comparison"] = "lists identical after the addition"
+    c_df.loc[tfm & c_df.case.str.startswith("added"), "comparison"] = "lists identical after the addition (fixed set)"
     c_df.loc[tfm & c_df.case.str.endswith("/ orig"), "comparison"] = c_df.loc[tfm & c_df.case.str.endswith("/ orig"), "comparison"] + "; evaluation set changes with the term"
+    c_df.loc[tfm & (c_df.case == "added / orig"), "comparison"] = "gains differ after the addition; evaluation set changes with the term"
     c_df.loc[c_df.component == "multimer rule (cytokine)", "comparison"] = "shared-list gain zero by construction"
     src(a_df, "fig7_ab", index=False); src(st.reset_index(), "fig7_ab_stats", index=False); src(c_df, "fig7_c", index=False)
     fig, ax = plt.subplots(1, 3, figsize=(W, 78 * MM), layout="constrained")

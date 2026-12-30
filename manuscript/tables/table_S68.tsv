@@ -1,0 +1,44 @@
+code_path	step	file	line	quote	shows	commit	quote_verified_at_line
+edge-type ablation script	label rule	ablation_study.py	877	lig_expr = graph.x[source_cells, lig_idx] > 0.1	ligand column of the source spot above 0.1	b876f4c	True
+edge-type ablation script	label rule	ablation_study.py	878	rec_expr = graph.x[target_cells, rec_idx] > 0.1	receptor column of the target spot above 0.1	b876f4c	True
+edge-type ablation script	label rule	ablation_study.py	881	lr_labels[lr_mask] = 1.0	inside the loop over database pairs: an edge becomes positive if at least one pair meets the condition; the label is per spot-spot edge, not per ligand-receptor pair	b876f4c	True
+edge-type ablation script	label copied to input	ablation_study.py	884	graph.edge_type = (lr_labels > 0.5).long()	binary label copied into the edge type	b876f4c	True
+edge-type ablation script	label kept as target	ablation_study.py	886	graph.lr_labels = lr_labels	the same array is the target	b876f4c	True
+edge-type ablation script	graph edges	ablation_study.py	854	graph = graph_builder.build_from_dataset(ds)	graph built without an lr_edges argument: only k-nearest-neighbour spatial edges exist; the two settings differ in the edge type values, not in the edge set	b876f4c	True
+edge-type ablation script	settings	ablation_study.py	231	{'name': 'spatial_only', 'n_edge_types': 1},	setting with one edge type	b876f4c	True
+edge-type ablation script	settings	ablation_study.py	232	{'name': 'dual_edges', 'n_edge_types': 2},  # baseline	setting with two edge types	b876f4c	True
+edge-type ablation script	input at training	ablation_study.py	419	batch.edge_type = batch.edge_type.clamp(0, n_edge_types - 1)	with one edge type every value becomes 0; with two the labels are left as they are	b876f4c	True
+edge-type ablation script	input at validation	ablation_study.py	632	batch.edge_type = batch.edge_type.clamp(0, n_edge_types - 1)	same at validation	b876f4c	True
+edge-type ablation script	forward at validation	ablation_study.py	634	outputs = model(batch, run_inverse=False)	the batch holding edge_type is passed to the model	b876f4c	True
+edge-type ablation script	target at validation	ablation_study.py	640	all_lr_targets.append(batch.lr_labels.cpu())	scored against lr_labels	b876f4c	True
+edge-type ablation script	loss target	ablation_study.py	571	lr_targets = batch.lr_labels	training loss uses the same labels	b876f4c	True
+edge-type ablation script	files	ablation_study.py	838	for f in h5ad_files[:3]:	three files are loaded	b876f4c	True
+edge-type ablation script	split	ablation_study.py	900	val_graphs = all_graphs[-1:]	last loaded file is the validation graph; no separate test graph	b876f4c	True
+edge-type ablation script	epoch selection	ablation_study.py	476	if val_metrics.get('val_loss', float('inf')) < best_val_loss:	reported metrics are those of the epoch with the lowest validation reconstruction loss on the same graph	b876f4c	True
+model (all paths)	model reads edge type	src/grail_heart/models/grail_heart.py	255	edge_type = data.edge_type if hasattr(data, 'edge_type') else None	forward reads data.edge_type	b876f4c	True
+model (all paths)	passed to attention stack	src/grail_heart/models/grail_heart.py	269	z_gat = self.gat(z, edge_index, edge_type, edge_weight)	edge type goes into the graph attention stack	b876f4c	True
+model (all paths)	passed to each layer	src/grail_heart/models/gat_layers.py	401	x = layer(x, edge_index, edge_type, edge_weight)	every layer receives it	b876f4c	True
+model (all paths)	attention parameters per type	src/grail_heart/models/gat_layers.py	62	self.att_src = nn.Parameter(torch.Tensor(n_edge_types, heads, out_channels))	one attention vector per edge type	b876f4c	True
+model (all paths)	attention indexed by edge type	src/grail_heart/models/gat_layers.py	181	att_src = self.att_src[edge_type]  # [E, H, C]	attention coefficients depend on the edge type of each edge	b876f4c	True
+model (all paths)	attention indexed by edge type	src/grail_heart/models/gat_layers.py	182	att_dst = self.att_dst[edge_type]  # [E, H, C]	same for the target side	b876f4c	True
+model (all paths)	self loops	src/grail_heart/models/gat_layers.py	161	loop_type = torch.zeros(num_nodes, dtype=torch.long, device=edge_type.device)	added self loops get type 0	b876f4c	True
+benchmark script	files	benchmark_comparison.py	830	for f in h5ad_files[:4]:  # Limit for benchmark speed	four files are loaded (three in the ablation script)	b876f4c	True
+benchmark script	gene names kept from first sample	benchmark_comparison.py	847	gene_names = ds.gene_names	"under ""if gene_names is None"": only the first sample's gene names are kept"	b876f4c	True
+benchmark script	label uses each sample's own columns	benchmark_comparison.py	853	gene_to_idx = {g: idx for idx, g in enumerate(ds.gene_names)}	labels are built with the current sample's gene order	b876f4c	True
+benchmark script	label rule	benchmark_comparison.py	873	lr_labels[lr_mask] = 1.0	same rule as in the ablation script	b876f4c	True
+benchmark script	label copied to input	benchmark_comparison.py	876	graph.edge_type = (lr_labels > 0.5).long()	binary label copied into the edge type	b876f4c	True
+benchmark script	label kept as target	benchmark_comparison.py	877	graph.lr_labels = lr_labels	the same array is the target	b876f4c	True
+benchmark script	graph edges	benchmark_comparison.py	849	graph = graph_builder.build_from_dataset(ds)	same: spatial edges only	b876f4c	True
+benchmark script	proposed model has edge types	benchmark_comparison.py	753	n_edge_types=model_config.get('n_edge_types', 2),	the proposed model is built with two edge types; lines 225-478 (MLP, GCN, GraphSAGE, single-task GAT classes) contain no reference to edge_type	b876f4c	True
+benchmark script	split	benchmark_comparison.py	891	test_graphs = all_graphs[-1:]	last loaded file is the test graph	b876f4c	True
+benchmark script	forward at test (proposed model)	benchmark_comparison.py	612	outputs = model(batch, run_inverse=False)	the proposed model receives the batch holding edge_type	b876f4c	True
+benchmark script	target at test	benchmark_comparison.py	630	all_lr_targets.append(batch.lr_labels.cpu().numpy() if torch.is_tensor(batch.lr_labels) else batch.lr_labels)	scored against lr_labels	b876f4c	True
+benchmark script	baselines get first sample's names	benchmark_comparison.py	601	outputs = model.predict(batch, gene_names)	expression-rule baselines index the test sample's columns with the first sample's gene names	b876f4c	True
+benchmark script	baseline column lookup	benchmark_comparison.py	102	gene_to_idx = {g: i for i, g in enumerate(gene_names)}	column positions come from the gene names passed in	b876f4c	True
+benchmark script	same pair table for both baselines	benchmark_comparison.py	721	model = CellPhoneDBBaseline(lr_pairs_df)	the pair table used for the labels is also the baselines' pair table	b876f4c	True
+final-model training script	label rule and input	train.py	196	edge_type[lr_mask] = 1	edge type set from the expression condition (threshold 0.0)	b876f4c	True
+final-model training script	input	train.py	199	graph.edge_type = edge_type	stored as model input	b876f4c	True
+final-model training script	target derived from input	src/grail_heart/training/trainer.py	305	targets['lr_targets'] = (data.edge_type == 1).float()	the target is computed from the input edge type itself	b876f4c	True
+final-model training script	forward at validation/test	src/grail_heart/training/trainer.py	248	outputs = self.model(data, run_inverse=self.use_inverse_modelling)	model receives the same data object	b876f4c	True
+final-model training script	split	train.py	211	indices = torch.randperm(n_graphs).tolist()	whole graphs are split at random (70/15/15 of the number of graphs)	b876f4c	True
+final-model training script	test metrics	train.py	443	test_metrics = trainer.validate(test_loader)	written to test_metrics.yaml with keys named val_*	b876f4c	True

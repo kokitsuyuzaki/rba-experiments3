@@ -26,6 +26,7 @@ been seen when it was made.
 | Recount and clarification (2026-12-29) | Duplicated papers resolved claim by claim; main analyses limited to peer-reviewed full texts as in the plan; scTensor values summarised in the unit of the original figure and checked with the original evaluation code; strict two-method decomposition with identical input; fixed evaluation sets added to Fig. 7 | **all results seen (post hoc)**; no eligibility or evaluation rule was changed to fit the results |
 | Second reading and sensitivity analyses (2026-12-30) | Second reading of the shared-list codes; separate facts for evaluated pairs in a list, one list for all methods and explicit addition; evaluation-set sensitivity on the intestinal sample; fixed evaluation sets shown in Fig. 7 | **all results seen (post hoc)** |
 | Third pass and corrections (2026-12-30) | Supplements and code of papers stating the list in no panel; reported versus demonstrated sharing; versions of one study; independent keys for matching on the intestinal sample; testis scoring corrected (pairs without output tied at one floor, matching by gene composition, pairs added in the method's notation), with the first-run values kept | **all results seen, including target values supplied by an external check (post hoc)** |
+| Fourth check (2026-12-30) | What the rise after the addition in the testis reimplementation consists of (join of outputs, pairs without output, alternative sets of scored pairs); containment counted in both directions; CellChat mean runs scored with the independent keys; studies counted per aggregate; first and final supplement check in separate columns; released code of one further comparison read and run for the route from evaluation labels to model input | **all results seen, including target values supplied by an external check (post hoc)** |
 
 For the scTensor rerun, alternative evaluations (one-to-one matching of patterns, and choosing patterns
 without the truth) were specified and partly computed, then withdrawn. scTensor returns several patterns,
@@ -107,7 +108,13 @@ comparison records and 14 component records of the preprint strata are earlier v
 peer-reviewed stratum. Direct rate of the component preprint stratum: 24.1% (69 of 286) for all records, 24.6%
 (69 of 281) with one record per study, 24.0% (49 of 204) without the 14 earlier versions. No two records of the
 main analysis are versions of one study. Distinct articles on one method (protocols, successors, extensions) are
-separate studies.
+separate studies. The number of studies is computed for each aggregate being counted: one record per study among
+the records of that aggregate, the one in the highest stratum present and, within a stratum, the latest version.
+Within one stratum this removes earlier versions only; over all strata it also removes records that have a
+version in a higher stratum, so the 136 eligible comparison records are 126 studies (studies per stratum: main 101, coded from a preprint 2, preprints and other 31 studies from 32 records, abstract
+only 1; these sum to 135, and 9 studies are counted in two strata, which leaves 126). Whether the supplement was checked is recorded per paper in two columns, the first reading and the
+state after the later passes: for the 25 papers whose supplement was read in the third pass, the first reading
+had recorded no for 10 and nothing for 15.
 
 **Versions read (post hoc).** The publication type of a study and the version read are recorded separately.
 Seven component papers and three comparison papers (HoloNet, Spacia, interFLOW) tied to a peer-reviewed
@@ -143,7 +150,9 @@ uncertain are reported separately and are not pooled with the eligible papers.
 
 **Handling of the ligand–receptor list (per comparison panel).** Native lists; a shared list given to all
 methods before running; native lists restricted afterwards to a common set; a mixture of these within one
-panel; partial harmonisation (some methods native); native and shared results side by side; not stated.
+panel; partial harmonisation (some methods native); native and shared results side by side; not stated. "Shared
+before running" is a code for what the paper or its released material states. That the pairs actually given to
+the methods were identical is recorded separately, and only where input files or code could be inspected.
 
 **Evidence for a component claim (per claim).** Direct ablation (the component switched off with everything
 else fixed); factorial (the component crossed with the list or the data); confounded (comparison with other
@@ -185,7 +194,11 @@ found in the text is coded unresolved, not ruled out, when the comparison code w
 label set with that of an earlier paper is stated only where the files could be compared (DeepCCI and CellCall: 159 of 159 pairs and labels; TFActProfiler: label file not released, not confirmed).
 Whether an evaluated pair is "in a list" is counted in two ways: an entry with the same direction and the same
 subunits on each side (DeepCCI's list: 106 of 159), or an entry with the same ligand whose receptor subunits
-include those of the pair (153 of 159; 47 pairs are present only in this looser sense). CellCall's list contains
+include those of the pair (153 of 159; 47 pairs are present only in this looser sense). Containment has two
+directions, which are tabulated separately: the labelled pair is part of a list entry (as in the count of 153),
+or a list entry is part of the labelled pair. For the 13 lists of the testis reimplementation the first changes
+the count in 5 lists (CellChatDB 76 to 112, the consensus list 90 to 140, ICELLNET 31 to 60, Cellinker 83 to 115,
+CellPhoneDB 48 to 73) and the second in 6 lists by one pair each; all main results use the same composition. CellCall's list contains
 all 159 under either definition. Each was coded as confirmed,
 ruled out or unresolved. Reported
 ranges are [confirmed/n, (confirmed + unresolved)/n]; an unresolved route is never read as absent.
@@ -240,7 +253,42 @@ at the first run and is the same under every condition. The difference is taken 
 median over the 13 lists; the 10 common pairs are summarised separately. Correlations across the 13 lists (coverage of the labelled pairs
 against AUROC; Jaccard distance from CellCall's list against the absolute AUROC difference from CellCall's
 list, 12 lists) are Spearman coefficients computed for each evaluation set without adding pairs; they describe
-one dataset.
+one dataset. With coverage counted by containment (labelled pair part of a list entry) the coverage coefficients
+were 0.65, 0.65 and 0.47 for the three evaluation sets (same composition: 0.91, 0.89, 0.71).
+
+What the rise after the addition consists of (post hoc). Base condition: no transcription-factor term, the
+ligand–receptor score, matching by composition, pairs without output tied at the floor, 159 labelled pairs. The
+saved outputs of the 13 lists without the addition and after the addition in LIANA's notation were joined by
+direction and composition. All 19,047 rows before the addition are present afterwards with identical scores;
+870 rows are new and all are labelled pairs. The scores of the labelled pairs after the addition are the same in
+the 13 lists, and restricted to the pairs a list originally held they equal that list's scores before the
+addition, so the AUROC before the addition is reproduced exactly. Under this scoring method a pair's score did
+not depend on the rest of the list in this sample; this is not a general property of ligand–receptor methods
+(CellChat on the intestinal sample is a counter-example). After the addition 139 labelled pairs have output. The other 20 are all
+unsupported and were selected in the original benchmark by SingleCellSignalR only; their receptors are CCR3 (10
+pairs), CXCR1 (4), CXCR2 (4) and CLDN19 (2), each detected in 1 of the 159 receiving cells (0.6%), below the
+expression filter of 1% used in the runs; ligands and receptors of all 159 pairs are present in the data, and the
+filter alone reproduces which pairs have output. The output indicator gives an AUROC of 0.625. Alternative sets
+of scored pairs, outputs fixed (median over 13 lists before and after the addition; lists rising, falling, equal):
+
+| Scored pairs | Supported / unsupported | Median AUROC | Lists up / down / equal |
+|---|---|---|---|
+| all 159 labelled pairs | 79 / 80 | 0.637 → 0.767 | 13 / 0 / 0 |
+| 139 pairs with output after the addition (chosen from outputs) | 79 / 60 | 0.600 → 0.689 | 13 / 0 / 0 |
+| without CellChat's selections | 78 / 80 | 0.640 → 0.764 | 13 / 0 / 0 |
+| without SingleCellSignalR's selections | 59 / 35 | 0.645 → 0.721 | 13 / 0 / 0 |
+| without iTALK's selections | 68 / 59 | 0.645 → 0.797 | 13 / 0 / 0 |
+| without CellPhoneDB's selections | 79 / 79 | 0.635 → 0.773 | 13 / 0 / 0 |
+| without CellCall's selections | 78 / 79 | 0.631 → 0.770 | 13 / 0 / 0 |
+| selected by one method only (101 pairs) | 33 / 68 | 0.604 → 0.671 | 10 / 2 / 1 |
+| selected by at least two methods (58 pairs) | 46 / 12 | 0.591 → 0.534 | 2 / 11 / 0 |
+| selected by at least three methods (40 pairs) | 33 / 7 | 0.606 → 0.442 | 1 / 12 / 0 |
+| selected by at least four methods (19 pairs) | 17 / 2 | 0.765 → 0.529 | 0 / 11 / 2 |
+
+No pair was selected by all five methods. The selection columns are those of the original curated table. The
+sets are nested or overlapping and are not independent replicates; the set of 139 is chosen from the outputs.
+The 101 pairs selected by one method and the 101 pairs with a path to a transcription factor share 57 pairs.
+An independent script that uses only the standard library recomputes these values from the saved files.
 
 **Two methods and two lists on the intestinal sample.** CellChat v1.0.0 (trimean) and SingleCellSignalR were
 run on the single-cell data of sample A3 with CellChatDB v1.0.0 (CellChat only), the single-protein subset of
@@ -316,6 +364,14 @@ pairs are identified by name or by evaluation-side key. All conditions (native, 
 scored on each evaluation set of both panels with both matchings (Additional file 2); the order of the two methods
 reversed between native and shared lists on every whole-panel set and on neither restricted panel.
 
+CellChat trimean against mean under the same rules (post hoc). The two CellChat runs with the mean as group
+summary (own list and shared list) were first scored by displayed name only. They are now scored on every
+evaluation set with both matchings, like the other runs. On the full panel the own-list trimean score is −0.011 matched by name and −0.053 matched by key, a change of −0.042 from the matching alone, and the own-list mean score by −0.028, so the gain by key
+is +0.021 (name +0.035); with the shared list −0.073 (name −0.097). On the original panel: +0.062 (name +0.075)
+and −0.060 (name −0.060). Over the ten whole-panel evaluation sets the own-list gain by key ranges from +0.001 to
++0.096 and the shared-list gain from −0.144 to −0.025; on the four restricted panels the two gains have the same
+sign and do not depend on the matching. Figures 5a and 7c show the values matched by name.
+
 **Proximity experiment.** Data: spatial section A3 of Liu et al. (434 spots, 7 cell types; the dominant type
 labels each spot) and 461 single-protein pairs from CellChatDB v1. The section was split at the median x
 coordinate; predictions from one half were evaluated on the other in both directions. A pair of cell types
@@ -343,6 +399,79 @@ samples with at least 50 cells; (S2) the same cell-count floor, with each cell t
 cytokines subtracted first. In the shared-receptor scope, the 25 cytokines whose receptors all four lists contain
 have single-protein receptors only (SingleCellSignalR's list has no complexes), so the two multimer rules give
 identical scores there by construction.
+
+**Evaluation labels in a model's input: released code of GRAIL-Heart (post hoc).** Scope: the public repository at
+commit b876f4c. The identity of this code with the code run for the article is not established, and one item
+argues against it for one result file: at this commit the benchmark script builds a model of 1,470,343,025
+parameters, the released benchmark file records 1,469,618,033 (the sizes of the baselines agree).
+
+Route. In the ablation script, the benchmark script and the training script, a per-edge binary value is computed
+from the pair table and the expression of the two spots (ligand above 0.1 at the source and receptor above 0.1
+at the target for at least one pair; threshold 0 in the training script), stored as the target, and copied into
+the edge type. The model reads the edge type, and the attention layer indexes its parameters by it. In the
+ablation the one-type setting clamps the edge type to zero and the two-type setting leaves it; both use the same
+k = 6 spatial edges. Every quoted line is tabulated with file and line number and was checked by script against
+the read-only clone (Additional file 2).
+
+Checks before any model performance. On a 46-edge graph with both classes (29 positive), the evaluation labels
+were copied and fixed by hash, and the input was recorded just before the forward call and inside the attention
+layer. The edge type equalled the label for every edge in the two-type ablation setting, in the benchmark script
+and in the training path (identity 1.0), and was all zero in the one-type setting (identity 0.37, the share of
+negatives); edge order was the same on both sides. A diagnostic that uses the edge type alone as the score gives
+an AUROC of 1 when it equals the labels and 0.5 when it is all zero. This diagnostic verifies the route and is
+not a model performance.
+
+Reported and released values. The ablation table of the article agrees with the released file after rounding
+(AUROC 0.586148 and 0.861951; one R² value agrees only by truncation). In the benchmarking table the six
+comparator rows agree with the released benchmark file; the row of the proposed method (0.9425, 0.9999, 0.9994,
+0.9997) does not (the file has 0.9765) and equals the released test file of the final model (0.942547; its
+precision–recall area, 0.99999, agrees with the printed 0.9999 only by truncation). Accuracy,
+precision and recall of that file fit only one section (54,974 edges, 6 negative). The public checkpoint
+reproduces another released test file (0.8755 on that section) and gives 0.9425 on no section, so the weights of
+the published value were not identified. The ablation and benchmark scripts load three and four files; in both
+the last file is the evaluation section, and in the ablation it also selects the epoch.
+
+Reruns (labelled rerun; data: the six public Visium sections of the atlas used by the article, downloaded for
+this check; pair table: the authors' public cache of 22,234 pairs; one environment patch that fixes the file
+order). The released training and evaluation loops were called unchanged; evaluation labels were fixed by hash
+and only the edge-type input was changed. Two kinds of change are kept apart: retraining with the input blocked
+from the start, and changing the input at inference only with weights trained on the labels, which also measures
+a shift of the input distribution.
+
+| Script, evaluation section | Condition | Kind | AUROC, mean (range), seeds |
+|---|---|---|---|
+| Ablation; 63,688 edges, 96.8% positive | two edge types, edge type = label (as released) | as trained | 0.812 (0.675 to 0.892), 8 |
+| | one edge type (as released) | blocked from training | 0.698 (0.558 to 0.809), 8 |
+| | two edge types, all-zero input | blocked from training | 0.718 (0.622 to 0.796), 8 |
+| | two edge types, input permuted within section | blocked from training | 0.706 (0.597 to 0.779), 8 |
+| | label-trained weights, zeros at inference | inference only | 0.713 (0.577 to 0.787), 8 |
+| | label-trained weights, permuted at inference | inference only | 0.698 (0.600 to 0.773), 8 |
+| Benchmark; 45,568 edges, 302 negative | edge type = label (as released) | as trained | 0.945 (0.872 to 0.989), 4 |
+| | all-zero input | blocked from training | 0.646 (0.498 to 0.726), 4 |
+| | input permuted within section | blocked from training | 0.694, 1 |
+| | label-trained weights, zeros at inference | inference only | 0.629 (0.450 to 0.774), 4 |
+| | label-trained weights, permuted at inference | inference only | 0.584 (0.470 to 0.675), 4 |
+
+In the benchmark reruns the four neural baselines gave 0.841 (MLP), 0.840 (GraphSAGE), 0.830 (single-task GAT)
+and 0.806 (GCN), unchanged by the edge-type input. With the public checkpoint, inference only, the AUROC pooled
+over the six sections was 0.861 as released, 0.773 with zeros and 0.689 permuted; the sections on which that
+checkpoint was trained are not known. Seed 42 of the ablation rerun gave 0.621 and 0.883 against the released
+0.586 and 0.862; the reruns do not reproduce the released values to the second decimal. Not run: the 200-epoch
+training of the final model, cross-validation, the other ablation tables and the original CellPhoneDB and
+CellChat tools.
+
+Rule-based comparators. The benchmark script keeps the gene names of the first section and uses them to look up
+genes in every section, while the labels use each section's own columns. The test section shares 522 of 2,000
+gene names with the first section, and 6 columns hold the same gene. Our rerun as released reproduces the
+released values of the two rules to all digits (0.6241 and 0.4294); with the test section's own names they are
+1.000 and 0.772 (AUPRC 0.994 to 1.000 and 0.993 to 0.998).
+
+Ledger. Three facts are recorded separately for this panel: the pair table is one object for the labels and the
+two rules; the scored edges are fixed within the script but the published row of the proposed method comes from
+another run and section; the labels enter the input of the proposed model and not of the four neural baselines.
+The earlier code for the evaluation set (fixed, external) was replaced. The list code (shared before running, a
+statement of the released script) and the evidence codes of the component claims were not changed; for the claim
+on dual edge types the dependence is recorded in a separate column.
 
 ## S6. scTensor simulation rerun
 

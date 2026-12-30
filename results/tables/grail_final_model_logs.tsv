@@ -1,0 +1,3 @@
+log_folder	n_epochs_logged	first_epoch_index	last_epoch_index	first_training_step	last_training_step	validation_auroc_last	validation_auroc_max	epoch_of_max	validation_accuracy_last	provenance
+20260111_075716	84	0	83	1	337	0.9001470804214478	0.9456886053085327	79	0.9804158806800842	reaggregated (public event files of the final-model run)
+20260111_100108	125	0	124	321	817	0.9093884229660034	0.9433928728103638	9	0.9915108680725098	reaggregated (public event files of the final-model run)

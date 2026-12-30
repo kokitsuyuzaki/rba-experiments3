@@ -1,0 +1,27 @@
+name: rba3-grail
+# GRAIL-Heart (PMID 42656714) label-route audit: PyTorch + PyG + scanpy. GPU (CUDA 12.1 wheels).
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.4.1+cu121
+      - torch-geometric==2.6.1
+      - scanpy==1.10.3
+      - anndata==0.10.9
+      - numpy==1.26.4
+      - pandas==2.2.3
+      - scipy==1.13.1
+      - scikit-learn==1.5.2
+      - pyyaml==6.0.2
+      - omnipath==1.0.8
+      - h5py==3.11.0
+      - scikit-misc==0.5.1
+      - tensorboard==2.18.0
+      - tqdm
+      - matplotlib
+      - seaborn
+      - networkx
+      - pytest

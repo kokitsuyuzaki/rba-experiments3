@@ -86,15 +86,14 @@ claims had been recorded as supported by comparison with other methods; 58 more 
 eligible papers, the main analysis covers the 101 that were peer reviewed and whose published version was
 read in full; 31 preprints and one other record, two papers coded only from a preprint and one abstract-only record
 are reported separately (Additional file 2). Two of the 31 preprints are versions of one study, and 9 are earlier
-versions of peer-reviewed papers in the same table (8 of them in the main analysis); versions are kept as separate records and are not added across groups. As fixed in the analysis plan, comparisons of methods that take
+versions of peer-reviewed papers in the same table (8 of them in the main analysis); versions are kept as separate records and are not added across groups. Counted once per study, the 136 records are 126 studies. As fixed in the analysis plan, comparisons of methods that take
 single-cell expression as input and comparisons of methods that take spatial data as input form separate
 layers; a paper is counted in each layer in which it has a panel.
 
 We coded each comparison panel from the paper's own words, with a verbatim quote, and never inferred the list
 from a package default (Fig. 1). Three things were kept apart: a restriction of the input genes, the list of
 candidate pairs each method received before inference, and the set of pairs on which outputs were scored
-afterwards. A panel counts as using a shared list only if the material states that the same list of pairs was
-given to every method. A restriction of the genes alone does not count, because each method can still pair those
+afterwards. A panel counts as using a shared list only if the material states that the same list of pairs was given to every method. This code records what a paper or its released material states. Whether the pairs actually given to the methods were identical is a separate question, which we answer only where we could inspect the inputs. A restriction of the genes alone does not count, because each method can still pair those
 genes by its own list. "Not stated" means not stated in the material we could check. In the single-cell
 layer (60 papers, 229 panels), the list was not stated in 66 panels (29%). The same list was given to every
 method before running in 69 panels and native lists were used in 70. In 11 more panels a shared list was
@@ -222,9 +221,7 @@ panel uses ratios that we recomputed with the authors' functions, with one rando
 extended with SingleCellSignalR's pairs. This is one sample, so we report point estimates only.
 
 The size of these differences, but not their direction, also depended on which pairs were scored. Of the 999
-names in the original panel, 196 are a ligand paired with a single subunit of a receptor complex. Neither
-method can output such a name, and none of the released predictions of the two methods carries one. We
-identified these names from the two lists alone, removed them, re-ranked the remaining 803 pairs and scored
+names in the original panel, 196 are in neither method's list, so neither method can output them, and none of the released predictions of the two methods carries one. Each has the form of a ligand paired with one protein. For 192 of the 196 this protein could be traced by its gene to a subunit of a receptor complex that CellChat lists with that ligand; for the other four it could not, and they were removed all the same because the rule was membership in the lists. We identified these names from the two lists alone, removed them, re-ranked the remaining 803 pairs and scored
 the same predictions again (a sensitivity analysis added after the results above). With native lists, CellChat's
 lead on the original panel fell from 0.281 to 0.243 when each tail again held a tenth of the pairs (80), and to
 0.143 when each tail kept its earlier size (99). With the shared list SingleCellSignalR stayed ahead (by 0.077,
@@ -243,8 +240,7 @@ panel and with TNFRSF10A in CellChat), and 6 of them are among the released Cell
 built a key for each side from its own source, the genes used for the distance on the evaluation side and the
 genes each method received on the prediction side, keeping direction and complex composition. Matched by this
 key, CellChat's native lead on the original panel was 0.264 instead of 0.281, and 0.228 and 0.132 after the
-196 names were removed. When the removal was also defined by genes (204 rows whose composition is in neither
-list; 795 remain) the lead was 0.239 and 0.127. On the full panel, matching by key gave 0.157 with native lists
+196 names were removed. When the removal was also defined by genes (204 rows whose composition is in neither list, the 196 above and 8 more; 795 remain) the lead was 0.239 and 0.127. On the full panel, matching by key gave 0.157 with native lists
 and −0.285 with the shared list, and 0.345 = 0.013 + 0.332 for the strict comparison. Under both ways of
 matching, CellChat was ahead with native lists and behind with the shared list on every evaluation set that
 covered a whole panel; on the two panels restricted afterwards to shared pairs (153 and 211 rows under either
@@ -298,6 +294,60 @@ every predicted pair, and predictions were matched to labels by gene composition
 receptor complex that the label table and the method write differently). These two rules were corrected after
 the first run, which had given 0.62 and 0.73 on the 159 pairs (Section 5; Additional file 1).
 The rise was largest for lists that lacked the curated pairs.
+
+In this reimplementation the rise can be traced to which pairs a list allows the method to predict. We joined the outputs before and
+after the addition by direction and gene composition. All 19,047 output rows before the addition, summed over
+the 13 lists, were present afterwards with an identical score, and all 870 new rows were labelled pairs. After
+the addition the labelled pairs had the same scores in every list, and restricting these scores to the pairs a
+list had originally held reproduced that list's AUROC before the addition exactly, for all 13 lists. In this
+sample and under these conditions the addition therefore changed no score; it changed which labelled pairs
+received one. Of the 159 labelled pairs, 139 had a prediction after the addition. The other 20 were all
+labelled as unsupported, and all had been selected in the original benchmark by SingleCellSignalR alone. Their
+receptors (CCR3 in 10 pairs, CXCR1 and CXCR2 in 4 each, CLDN19 in 2) were each detected in 1 of the 159
+receiving cells (that there are 159 cells and 159 labelled pairs is a coincidence), below the 1% expression filter set in our runs. These 20 pairs therefore sit at the bottom of the ranking whatever the score. Knowing only whether a pair had a prediction already gives an AUROC of 0.625 after the addition, so part of the distance between chance and 0.77 reflects which pairs can be predicted at all, not how the predicted pairs are ordered. "Unsupported" means that the original curation found no
+supporting report; it does not establish that a pair is absent.
+
+We then kept the outputs fixed and varied only the pairs that were scored (analyses added after the results above had been seen; the sets overlap and are not independent replicates). After the addition every list has the same AUROC on a fixed set, so each comparison below is between the 13 values before the addition and one common value after it. On the 139 pairs with a prediction,
+a set chosen from the outputs, the median AUROC rose from 0.60 to 0.69. When each of the five original methods
+was left out in turn and the pairs selected by the other four were scored, the AUROC rose in all 13 lists in each of the five cases; without SingleCellSignalR (94 pairs, 59 supported and 35 unsupported) it rose from 0.64 to
+0.72. On the 58 pairs that at least two of the original methods had selected (46 supported, 12 unsupported),
+the AUROC fell in 11 lists and rose in 2 (median 0.59 before, 0.53 after). With at least three methods (40 pairs, 7
+unsupported) it fell from 0.61 to 0.44, and with at least four (19 pairs, 2 unsupported) from 0.76 to 0.53. These
+sets hold few unsupported pairs and score different pairs from the full set, so we report the change of sign as
+a sensitivity of the result to the evaluated pairs and not as a separate finding. The 101 pairs selected by one
+method only are not the 101 pairs with a path to a transcription factor; 57 pairs belong to both
+(Additional file 2).
+
+**Evaluation labels in a model's input.** Released code can show a dependence that the text of a paper does not.
+In the third pass of Section 1 we had read the comparison script of GRAIL-Heart, a graph neural network for
+spatial data [@grailheart2026]. We report here on the released code at one commit; whether it is the code that
+produced the published values is not established. The method classifies the edges between neighbouring spots.
+In the code, an edge is labelled positive if at least one ligand–receptor pair of the list is expressed above a
+threshold at its two spots. The label is therefore a property of an edge, not an external truth about a pair,
+and 97% to 99.99% of the edges of a section are positive. The same binary value is then given to the model as
+the type of the edge, at training and at evaluation, and the model uses a separate set of attention weights for each edge type. On
+a small graph and on whole sections, the edge type that reached the model equalled the label for every edge.
+The article's test of "dual edge types" compares this input with an edge type set to zero for all edges; the two settings use the same edges, so only this input differs. Its reported AUROC values (0.586 and 0.862) agree with a result file in the repository after rounding. This shows where the table comes from; it does not show that the code at this commit produced that file. Our reruns did not reproduce these two values (0.62 and 0.88 with the released seed), so the values below describe the released code and not the published table. This check was added after all other results had been seen.
+
+We reran the released scripts on the six public sections with the evaluation labels held fixed and only this
+input changed (30 epochs as released; AUROC as mean and range over seeds). In the script behind that test, the
+setting with the labels as edge type gave 0.81 (0.68 to 0.89; 8 seeds), the article's own control, a model with a single edge type, gave 0.70 (0.56 to 0.81), and a control that we added, the two-type model trained with the edge type set to zero for every edge, gave 0.72 (0.62 to 0.80). The setting with
+the labels was highest in all 8 seeds. In the released benchmark script, the proposed model gave 0.94 (0.87 to
+0.99; 4 seeds) as released and 0.65 (0.50 to 0.73) when trained with an all-zero edge type. That the first mean is close to the published 0.9425 is a coincidence: the published value does not come from this script, whose released result file holds 0.9765 for the proposed model (see below). The four neural
+baselines of the same runs, which do not read the edge type, gave 0.81 to 0.84. Setting the edge type to zero
+only at inference, with weights trained on the labels, gave 0.63; this value also reflects an input the model
+had never seen, and it is a different quantity from retraining. The test section has 302 negative edges among
+45,568, and the variation between seeds is large.
+
+We did not measure what the labels contribute to the published benchmark value. The published AUROC of the
+proposed method (0.9425) equals a result file of another run. The accuracy, precision and recall in that file are possible only for a different section, one with 6 negative edges, and the weights of that run are not released; the six comparator rows of the same table equal the benchmark
+result file. Two of the comparators are the authors' own approximations of CellPhoneDB and CellChat. The script
+looks up their genes by the column names of the first section, which differ from those of the test section.
+Run as released, the script reproduced the published values of these two comparators (0.62 and 0.43). When we changed it to look up the genes by the test section's own names, the values became 1.00 and 0.77. The first
+equals 1 because that score and the label are computed from the same expression values and the same pair table.
+For this panel the audit table therefore records three facts separately, in place of the earlier entry of a fixed, external evaluation set:
+one pair table serves all methods; the scored edges are fixed within the script but not across the rows of the
+published table; and the labels enter the input of the proposed model. Its list code in Section 1 (a list shared before running, as the script states) is unchanged (Additional files 1 and 2).
 
 <!-- FIGURE 3 -->
 
@@ -354,7 +404,15 @@ CellChat summarises each cell type's expression with Tukey's trimean, a robust a
 score with its own list (by 0.075 on the original panel and 0.035 on the full panel) and lowered it with the
 shared list (by 0.060 and 0.097). The sign of the gain therefore depended on the list. When the two panels were
 restricted to the shared pairs, the gains were +0.195 and +0.151 on the original panel and −0.011 and −0.024
-on the full panel; the restricted panels did not agree with each other either.
+on the full panel; the restricted panels did not agree with each other either. These values match predictions to
+the panel by displayed name, as the original code does. Matching by gene composition (Section 2) changed the scores of the run with the trimean and of the run with the mean: on the full panel the trimean score with CellChat's own list fell by 0.042 from the
+matching alone, more than the gain of 0.035 measured by name. We therefore scored the trimean and the mean runs
+again under the same matching and exclusion rules as in Section 2. By key, the gain with CellChat's own list was
++0.062 on the original panel and +0.021 on the full panel, and with the shared list −0.060 and −0.073. On all
+ten evaluation sets that cover a whole panel the gain was positive with CellChat's own list and negative with
+the shared list under both ways of matching, but by key the own-list gain was below 0.01 on three of them (as low as 0.001), and no margin had been fixed for this score, so on those sets we cannot say that the sign differs. On the panels restricted afterwards to shared pairs
+the two gains had the same sign. This concerns the change of one method's score with a component, which is a
+different question from the change in the order of two methods in Section 2.
 
 In the testis reimplementation of Section 3, the transcription-factor term did not raise the median AUROC on either
 fixed set of pairs. Compared on the same evaluated pairs, its median change over the 13 lists was −0.010 on the
@@ -418,14 +476,11 @@ lowest score, the association remained (0.89 on the 159 labelled pairs and 0.71 
 with a transcription-factor path). With the released evaluation set, the farther a list was from CellCall's own list, measured as the fraction
 of pairs not shared, the larger the change in AUROC when CellCall's list was used instead (Spearman 0.64 for
 the 12 other lists); on the fixed sets this association was weaker (0.53 and 0.28; Fig. 7b). These
-correlations describe one dataset and 13 lists. They show that coverage of the evaluated pairs shapes the
-score; they are not evidence that labels were reused for training. Fig. 7c collects all 13 cases in which
+correlations describe one dataset and 13 lists. Coverage here counts a labelled pair as present when a list holds an entry of the same composition, which is also how predictions were matched. When a labelled pair was also counted as present if it is part of a larger complex in the list, the count changed in 5 lists (for example from 76 to 112 for CellChat's database) and the coefficients between coverage and AUROC fell from 0.91, 0.89 and 0.71 to 0.65, 0.65 and 0.47 (released evaluation set, 159 pairs, 101 pairs). Counting instead a list entry that is part of a labelled pair changed 6 lists by one pair each and left the three coefficients as they were. The association is therefore strongest under the definition by which predictions are matched. With that qualification, the correlations indicate that coverage of the evaluated pairs is associated with the score; they are not evidence that labels were reused for training. Fig. 7c collects all 13 cases in which
 a component's gain was computed with both native and shared lists. Only four of them compare the two gains
 with the evaluation set held fixed: the four evaluation sets for CellChat's trimean. In two of these four the
 gains differed in sign. The other nine are shown but do not support such a comparison. For the
-transcription-factor term the shared list holds only 10 pairs when nothing is added, and after the addition
-all lists give identical results; with the evaluation set of the released code the set of scored pairs also
-changes together with the term. For the multimer rule in the cytokine experiment the shared-list gain is zero
+transcription-factor term the shared list holds only 10 pairs when nothing is added. After the addition all lists give identical results on a fixed set of pairs. With the evaluation set of the released code the two gains still differ after the addition: the median change from the term was −0.069 for the 13 lists and −0.131 for the list made of the 10 common pairs plus the added pairs. In that evaluation set the scored pairs change together with the term, so this difference cannot be credited to the list. For the multimer rule in the cytokine experiment the shared-list gain is zero
 by construction: the 25 cytokines whose receptors all four lists share have only single-protein receptors there.
 
 <!-- FIGURE 7 -->
@@ -435,8 +490,7 @@ by construction: the 25 cytokines whose receptors all four lists share have only
 Published comparisons of cell–cell interaction methods rarely separate the ligand–receptor list and the
 evaluation evidence from the algorithm. Where we could separate them, the conclusion changed or could no
 longer be interpreted: an absence of overlap between two tools came from the input data, the sign of a
-difference between two methods depended on the list, and a literature benchmark rewarded lists for
-containing the evaluated pairs. Claims that a specific component improves a method were tested by switching
+difference between two methods depended on the list, and, in our reimplementation of a literature benchmark, adding the evaluated pairs to every list raised the score on the labelled pairs without changing the score of any pair; the direction of this change depended on which labelled pairs were scored. In the released code of one further method the evaluation labels were also an input of the proposed model, although we could not link that code to the published values. Claims that a specific component improves a method were tested by switching
 that component off in about a quarter of cases, and in our own tests two such components added no more than
 a matched control.
 
@@ -499,13 +553,18 @@ its outcome attributable to the algorithm.
   after the results had been seen, on one sample.
 - In the testis reimplementation, the treatment of pairs without a prediction and the matching by gene
   composition were corrected after the first results had been seen; the earlier values are reported next to the
-  corrected ones.
+  corrected ones. The alternative sets of scored pairs were chosen after the results had been seen, overlap one
+  another, and in part hold few unsupported pairs; that the addition changed no score was shown for one
+  scoring method on one sample.
 - For four component papers and one comparison paper only a preprint could be read, and the panels of one more
   comparison paper were coded from a preprint and not checked against the published version; they are outside
   the main analysis. The published version of three others was checked from the publisher's web page without the
   supplement.
 - The full panel of the intestinal sample was built from a pair table that is not identical to the union of the
   lists given to the methods, and no equivalence margin had been fixed for the distance enrichment score.
+- The audit of labels entering a model's input concerns the released code of one method at one commit. The run
+  behind the published benchmark value could not be identified, the reruns used 4 or 8 seeds and the 30 epochs of the released comparison scripts, the test section has few negative
+  edges, and the 200-epoch training of the final model was not repeated.
 - Several original inputs could not be obtained, including large files missing from code repositories, cell
   annotations and label files, and one framework's comparison of 13 lists could not be recomputed because its
   evaluation data were unavailable.
@@ -525,7 +584,7 @@ See Additional file 1 for full detail; this section states what is necessary to 
 in a versioned plan before any result was computed. Each later addition was dated in the plan's revision
 history together with the results that had been seen when it was made; post hoc additions (sensitivity
 analyses, recounts, the second and third readings of how the lists were handled, the matching by gene composition
-on the intestinal sample and the correction of the scoring in the testis reimplementation) are labelled as such
+on the intestinal sample, the correction of the scoring in the testis reimplementation, and the analyses of what the rise in that reimplementation consists of, and the audit of the released code of GRAIL-Heart) are labelled as such
 in the text or listed in Additional file 1. The plan was not deposited with an external pre-registration service; we
 therefore describe it as pre-specified, not as a pre-registration.
 
@@ -578,7 +637,7 @@ originates), and never read an unresolved route as absent.
 **Reruns and reaggregation.** Original code was run from unmodified copies at the version current at
 publication, in isolated software environments, with every change needed to run it documented: CellChat
 v1.0.0; scTensor 1.0.12 with LRBase.Hsa.eg.db 1.1.0 and nnTensor 1.0.1; CellCall at commit c40f1e6; and
-SingleCellSignalR with the scoring function of the time. Each value is labelled as reported, read from a
+SingleCellSignalR with the scoring function of the time. GRAIL-Heart was run at commit b876f4c with the released training and evaluation procedures; the edge-type input was the only thing varied, apart from a fixed file order and, in one separate analysis, the gene names used by two comparators. Each value is labelled as reported, read from a
 figure, reaggregated from released data, rerun, or reimplemented.
 
 **Separating the list from the algorithm.** For two methods A and B and their lists a and b, let S(A, a)
@@ -604,7 +663,7 @@ transcription-factor term the same holds for an output whose receptor has no pat
 Outputs and labels are matched by a key that keeps direction and the composition of each side, and the
 evaluated pairs are added to a list in the method's own notation. The first version of the analysis matched by
 name, added the pairs as written in the label table, and applied the transcription-factor coefficient to pairs
-without output; its results are kept under a separate name (Additional files 1 and 2). These changes, the key
+without output; its results are kept under a separate name (Additional files 1 and 2). To see what the rise after the addition consists of, the saved outputs before and after the addition were joined by the same key, and the AUROC was recomputed with the outputs fixed on alternative sets of scored pairs: the pairs with a prediction after the addition, the pairs selected by four of the five original methods with each method left out in turn, and the pairs selected by at least two, three or four of them. These changes, the key
 matching for the intestinal sample and the third reading pass were made after the earlier results had been seen.
 
 **Targeted experiments.** The proximity and multimer experiments used the human intestinal sample A3 of Liu

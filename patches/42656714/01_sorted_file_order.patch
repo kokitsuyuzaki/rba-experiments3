@@ -1,0 +1,29 @@
+# Patch class: env
+# Purpose: make the order of the input files deterministic (alphabetical by file name).
+# Path.glob order depends on the file system; the released scripts take the first 3 (ablation) or
+# first 4 (benchmark) files and use the last of them for validation/test. Alphabetical order gives
+# AX, LA, LV(validation) and AX, LA, LV, RA(test). Whether the original run used this order is not
+# stated in the code; the released benchmark CSV is consistent with RA as test graph (see docs/audits).
+# Apply in the working copy: patch -p1 < 01_sorted_file_order.patch
+--- a/ablation_study.py	2026-12-30 07:28:03.908999701 +0000
++++ b/ablation_study.py	2026-12-30 07:28:03.954892944 +0000
+@@ -822,7 +822,7 @@
+     
+     # Find h5ad files
+     atlas_dir = data_dir / 'HeartCellAtlasv2'
+-    h5ad_files = list(atlas_dir.glob('visium*.h5ad'))
++    h5ad_files = sorted(atlas_dir.glob('visium*.h5ad'))  # audit patch (env): deterministic file order
+     print(f"Found {len(h5ad_files)} h5ad files")
+     
+     # Build graphs
+--- a/benchmark_comparison.py	2026-12-30 07:28:03.909317058 +0000
++++ b/benchmark_comparison.py	2026-12-30 07:28:03.955444106 +0000
+@@ -814,7 +814,7 @@
+     
+     # Find h5ad files
+     atlas_dir = data_dir / 'HeartCellAtlasv2'
+-    h5ad_files = list(atlas_dir.glob('visium*.h5ad'))
++    h5ad_files = sorted(atlas_dir.glob('visium*.h5ad'))  # audit patch (env): deterministic file order
+     print(f"Found {len(h5ad_files)} h5ad files")
+     
+     # Build graphs

@@ -1,0 +1,7 @@
+section	role_in_benchmark_script	n_genes	n_gene_names_shared_with_first_sample	n_columns_with_same_gene_as_first_sample	identical_order_to_first_sample	provenance
+AX	training (first sample; its gene names are kept)	2000	2000	2000	True	rerun (released preprocessing, public data)
+LA	training	2000	637	18	False	rerun (released preprocessing, public data)
+LV	training	2000	606	10	False	rerun (released preprocessing, public data)
+RA	test	2000	522	6	False	rerun (released preprocessing, public data)
+RV	not loaded	2000	637	2	False	rerun (released preprocessing, public data)
+SP	not loaded	2000	493	14	False	rerun (released preprocessing, public data)

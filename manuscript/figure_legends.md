@@ -142,8 +142,8 @@ a component with each method's own list against the gain with a shared list, for
 could be measured: CellChat's trimean (evaluation panels), the transcription-factor term (evaluation designs)
 and the multimer rule in the cytokine experiment (lists). Filled symbols (trimean) compare the two gains on a fixed evaluation set. Open symbols do not support such a
 comparison. For the transcription-factor term the shared list has only 10 pairs without the addition, all lists
-give identical results after it, and with the evaluation set of the released code the set of scored pairs
-changes together with the term. The multimer rule has zero gain with the shared list by construction, because
+give identical results after it on a fixed set of pairs, and with the evaluation set of the released code the
+two gains differ after the addition (−0.069 for the 13 lists, −0.131 for the list of the 10 common pairs plus the added pairs) and the set of scored pairs changes together with the term. The trimean values are matched by displayed name; the signs are the same when matched by gene composition. The multimer rule has zero gain with the shared list by construction, because
 the 25 cytokines whose receptors all four lists share have single-protein receptors only (four points, two
 visible because they coincide).
 Axis ranges cover all points.

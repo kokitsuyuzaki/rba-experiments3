@@ -110,6 +110,9 @@ _vr = study_roles("component", Pr.set_index("key").stratum)
 Pr["study_id"] = Pr.key.map(_vr.study_id); Pr["version_role"] = Pr.key.map(_vr.version_role)
 Cr["study_id"] = Cr.key.map(_vr.study_id); Cr["version_role"] = Cr.key.map(_vr.version_role)
 Pr["n_claims"] = Pr.key.map(_n).fillna(0).astype(int)   # recounted from the resolved claims, so that a renumbered claim is not lost
+from overrides import apply as _ov
+_e0 = Cr.evidence_code.copy(); Cr = _ov(Cr, "claims", "pmid", "claim_id"); assert (Cr.evidence_code == _e0).all()   # evidence codes are not touched
+Pr = _ov(Pr, "papers", "pmid", None)
 Pr.to_csv(f"{R}/ledger/ft_feature_papers_resolved.tsv", sep="\t", index=False)
 Cr.to_csv(f"{R}/ledger/ft_feature_claims_resolved.tsv", sep="\t", index=False)
 

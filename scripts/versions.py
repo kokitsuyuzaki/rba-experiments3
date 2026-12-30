@@ -28,3 +28,15 @@ def study_roles(side, strata):
                 late = y.sort_values("date").pmid.iloc[-1]
                 out.loc[[p for p in y.pmid if p != late], "version_role"] = "earlier_version_same_stratum"
     return out
+
+
+def representatives(meta, pmids):
+    """One record per study among the given records (the aggregate being counted).
+    meta: frame indexed by pmid with study_id, stratum, version_role. The representative of a study in an aggregate is its
+    record in the highest stratum present there; within a stratum, the one that is not an earlier version.
+    Returns (n_studies, index of representative pmids)."""
+    m = meta.reindex(pd.Index(pmids).unique()).copy()
+    m["_rank"] = m.stratum.map(ORDER).fillna(9); m["_early"] = (m.version_role == "earlier_version_same_stratum").astype(int)
+    rep = m.sort_values(["study_id", "_rank", "_early"]).drop_duplicates("study_id").index
+    assert len(rep) == m.study_id.nunique()
+    return int(m.study_id.nunique()), rep

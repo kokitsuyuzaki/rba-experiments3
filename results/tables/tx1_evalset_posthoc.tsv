@@ -1,0 +1,14 @@
+evaluation_set	chosen	n	supported	unsupported	auc_before_median	auc_after_median	paired_change_median	n_lists_up	n_lists_down	n_lists_equal	auc_output_indicator_after
+all 159 labelled pairs	reported set	159	79	80	0.6365506329113924	0.7670886075949367	0.13053797468354433	13.0	0.0	0.0	0.625
+pairs with output after addition	post hoc, from the outputs	139	79	60	0.599789029535865	0.6894514767932489	0.08966244725738393	13.0	0.0	0.0	0.5
+union of the other four methods (without CellChat)	post hoc, from the original selection columns	158	78	80	0.6403044871794872	0.7642628205128205	0.12395833333333328	13.0	0.0	0.0	0.625
+union of the other four methods (without SingleCellSignalR)	post hoc, from the original selection columns	94	59	35	0.6445520581113802	0.7205811138014527	0.07602905569007257	13.0	0.0	0.0	0.5
+union of the other four methods (without iTALK)	post hoc, from the original selection columns	127	68	59	0.6449401794616152	0.7966101694915254	0.15166999002991022	13.0	0.0	0.0	0.6694915254237288
+union of the other four methods (without CellPhoneDB)	post hoc, from the original selection columns	158	79	79	0.6351546226566256	0.7732735138599584	0.13811889120333276	13.0	0.0	0.0	0.6265822784810127
+union of the other four methods (without CellCall)	post hoc, from the original selection columns	157	78	79	0.630801687763713	0.7703667640376501	0.1395650762739371	13.0	0.0	0.0	0.6265822784810127
+selected by at least 1 of the five methods	post hoc, from the original selection columns	159	79	80	0.6365506329113924	0.7670886075949367	0.13053797468354433	13.0	0.0	0.0	0.625
+selected by at least 2 of the five methods	post hoc, from the original selection columns	58	46	12	0.5905797101449275	0.5344202898550725	-0.05615942028985499	2.0	11.0	0.0	0.5
+selected by at least 3 of the five methods	post hoc, from the original selection columns	40	33	7	0.6060606060606061	0.44155844155844154	-0.16450216450216454	1.0	12.0	0.0	0.5
+selected by at least 4 of the five methods	post hoc, from the original selection columns	19	17	2	0.7647058823529411	0.5294117647058824	-0.23529411764705876	0.0	11.0	2.0	0.5
+selected by at least 5 of the five methods	post hoc, from the original selection columns	0	0	0							
+selected by exactly one method	post hoc, from the original selection columns	101	33	68	0.6042780748663101	0.6711229946524064	0.0668449197860963	10.0	2.0	1.0	0.6470588235294118

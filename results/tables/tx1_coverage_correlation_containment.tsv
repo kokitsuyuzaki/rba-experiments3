@@ -1,0 +1,10 @@
+eval_set	coverage_definition	n_lists	n_lists_count_differs_from_main	spearman_coverage_auc
+orig	same composition (main analysis)	13	0	0.9050902647638
+orig	list entry is part of the label	13	6	0.9050902647638
+orig	label is part of the list entry	13	5	0.6519951147386644
+fixed159	same composition (main analysis)	13	0	0.888584059327378
+fixed159	list entry is part of the label	13	6	0.888584059327378
+fixed159	label is part of the list entry	13	5	0.6464930462598572
+fixed_path	same composition (main analysis)	13	0	0.7125178680055446
+fixed_path	list entry is part of the label	13	6	0.7125178680055446
+fixed_path	label is part of the list entry	13	5	0.4704268549380237
