@@ -45,3 +45,14 @@ Conventions: `db_condition` ∈ {R,N,P,H,X,T,L}; `ablation_evidence` ∈ {D1,D2,
 - `db_setting_std` の `H_pre`: 論文または公開資料に「同じリストを全手法に与えた」と記載があることを表す。実際に投入された対の一致は `injected_pairs_identity` に別に記録する。
 - `recheck4_before_after.tsv`: 今回の確認の前後の値と、値の種類（原著の再現、再実装、事後解析）。
 - `scripts/checks/RBA3_a55f8bf_check.py`: 依頼に添付された独立検算スクリプト（標準ライブラリのみ）。`tests/test_recheck4.py` が表との一致を確かめる。
+
+## A016 で加えた表と列
+- `tx1_k_only.tsv`: 原著の 5 手法の選択数 k ごとの支持あり・なしの対の数と、k だけを答えにした AUROC。
+- `tx1_pairwise_cells.tsv`: リスト × (支持あり側の k, 支持なし側の k) ごとの順位比較の数、追加前後の勝ち点、AUROC 差への寄与（6,320 で割った値）。
+- `tx1_pairwise_groups.tsv`: 四区分（複数 / 単独 × 複数 / 単独）と全体。`win_rate_*` は区分内の勝ち点 ÷ 比較数（全体では AUROC）。先頭に 13 リストの算術平均と、主解析の中央値（分解しない）の行。
+- `tx1_pairwise_same_k.tsv`: k が同じ対どうしの比較だけ（分母はその数 2,423）。
+- `ablation_rates.tsv` の行 `claims: all eligible, one record per study ...`: 対象の全層を、各研究の最上位の層の記録 1 件で数えた感度分析。
+- `grail2_all_positive_reference.tsv`: 切片ごとに、すべての辺を陽性と答える参照の指標（モデルは使わない）と、公開の最終モデルのテスト値ファイル。`auprc_average_precision` は scikit-learn の平均適合率。
+- `ledger/recheck4/code_audit_overrides.tsv` の新しい項目 `eval_set_identity_across_published_rows`（掲載表の行の間で採点した辺が同じかどうか。`not_confirmed`）。`eval_set_post` の値は `fixed_in_released_script`。
+- `ledger/recheck4/code_audit_overrides_history.tsv`: A015 時点の値（`value_fourth_check`）と現行の値（`value_current`）、変更の種類と理由。
+

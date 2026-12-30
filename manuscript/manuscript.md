@@ -324,47 +324,16 @@ the number of original methods that had selected each of the two pairs. This num
 evaluated pairs were chosen: used alone as a score, it already separates supported from unsupported pairs with
 an AUROC of 0.73. The analysis is therefore a diagnostic of the evaluation set, added after the results had been
 seen, and not a measure of prediction. Because a median cannot be split into parts, the split uses the mean over
-the 13 lists, which rose from 0.633 to 0.767 (+0.134; the median of the main analysis, 0.64 to 0.77, is unchanged).
+the 13 lists, which rose from 0.633 to 0.767 (+0.134). The main analysis still reports the median, 0.64 to 0.77; the mean is used only for this split.
 Comparisons of a supported pair selected by several methods with an unsupported pair selected by one method
 (3,128 comparisons) contributed +0.140. The reverse comparisons (396) contributed −0.019, those in which both
 pairs had been selected by several methods (552) −0.005, and those in which both had been selected by one method
 (2,244) +0.018; the four parts add up to the change of every list. When only the 2,423 comparisons between pairs
-selected by the same number of methods were scored, with that number as the denominator, the mean rose from
+selected by the same number of methods were scored, and the wins were divided by 2,423, the mean rose from
 0.615 to 0.657 (up in 9 lists, down in 4). This asks a different question from the 58-pair set above, which
 scores different pairs. Most of the rise thus came from comparisons between pairs that the original benchmark
 had selected in different ways, but a smaller rise remained among pairs selected equally often, so the way the
 pairs were selected does not account for all of it.
-
-**Evaluation labels in a model's input.** Released code can show a dependence that the text of a paper does not.
-In the third pass of Section 1 we had read the comparison script of GRAIL-Heart, a graph neural network for
-spatial data [@grailheart2026]. We report here on the released code at one commit; whether it is the code that
-produced the published values is not established. The method classifies the edges between neighbouring spots.
-In the code, an edge is labelled positive if at least one ligand–receptor pair of the list is expressed above a
-threshold at its two spots. The label is therefore a property of an edge, not an external truth about a pair,
-and 97% to 99.99% of the edges of a section are positive. The same binary value is then given to the model as
-the type of the edge, at training and at evaluation, and the model uses a separate set of attention weights for each edge type. On
-a small graph and on whole sections, the edge type that reached the model equalled the label for every edge.
-The article's test of "dual edge types" compares this input with an edge type set to zero for all edges; the two settings use the same edges, so only this input differs. Its reported AUROC values (0.586 and 0.862) agree with a result file in the repository after rounding. This shows where the table comes from; it does not show that the code at this commit produced that file. Our reruns did not reproduce these two values (0.62 and 0.88 with the released seed), so the values below describe the released code and not the published table. This check was added after all other results had been seen.
-
-We reran the released scripts on the six public sections with the evaluation labels held fixed and only this
-input changed (30 epochs as released; AUROC as mean and range over seeds). In the script behind that test, the
-setting with the labels as edge type gave 0.81 (0.68 to 0.89; 8 seeds), the article's own control, a model with a single edge type, gave 0.70 (0.56 to 0.81), and a control that we added, the two-type model trained with the edge type set to zero for every edge, gave 0.72 (0.62 to 0.80). The setting with
-the labels was highest in all 8 seeds. In the released benchmark script, the proposed model gave 0.94 (0.87 to
-0.99; 4 seeds) as released and 0.65 (0.50 to 0.73) when trained with an all-zero edge type. That the first mean is close to the published 0.9425 is a coincidence: the published value does not come from this script, whose released result file holds 0.9765 for the proposed model (see below). The four neural
-baselines of the same runs, which do not read the edge type, gave 0.81 to 0.84. Setting the edge type to zero
-only at inference, with weights trained on the labels, gave 0.63; this value also reflects an input the model
-had never seen, and it is a different quantity from retraining. The test section has 302 negative edges among
-45,568, and the variation between seeds is large.
-
-We did not measure what the labels contribute to the published benchmark value. The published AUROC of the
-proposed method (0.9425) equals a result file of another run. The accuracy, precision and recall in that file are possible only for a different section, one with 6 negative edges, and the weights of that run are not released; the six comparator rows of the same table equal the benchmark
-result file. Two of the comparators are the authors' own approximations of CellPhoneDB and CellChat. The script
-looks up their genes by the column names of the first section, which differ from those of the test section.
-Run as released, the script reproduced the published values of these two comparators (0.62 and 0.43). When we changed it to look up the genes by the test section's own names, the values became 1.00 and 0.77. The first
-equals 1 because that score and the label are computed from the same expression values and the same pair table.
-For this panel the audit table therefore records three facts separately, in place of the earlier entry of a fixed, external evaluation set:
-one pair table serves all methods; the scored edges are fixed within the script but not across the rows of the
-published table; and the labels enter the input of the proposed model. Its list code in Section 1 (a list shared before running, as the script states) is unchanged (Additional files 1 and 2).
 
 <!-- FIGURE 3 -->
 
@@ -375,7 +344,7 @@ such as a scoring rule, a multimer rule or a spatial term. The direct test of su
 component off and keeps everything else, including the list and the evaluated pairs, the same. We coded 336
 method papers for such claims (papers coded twice were merged claim by claim; Methods); 276 were
 eligible, 38 uncertain and 22 excluded. As for the comparison papers, the main analysis covers the 195
-eligible papers that were peer reviewed and whose published version was read in full. They made 983 claims.
+eligible papers that were peer reviewed and read in full. For 6 of them the text read was the author's accepted manuscript in PubMed Central, and for 3 a preprint had been read first and every code was then checked against the published version. The 195 papers made 983 claims.
 Seventy did not concern a component that could be switched off, and 7 could not be judged. That leaves 906
 claims (Fig. 4).
 
@@ -396,11 +365,11 @@ only by comparison with other methods, by a case study, or by an ablation that c
 same time, and for 252 (28%) we found no comparison at all. Only 16% were direct tests whose outcome measured
 the benefit claimed, and 10% were direct tests whose evidence was independent of the methods' inputs. Of the
 194 papers with at least one judgeable claim, 56% tested at least one claim directly and 0.5% tested all of
-them. The 57 eligible records outside the peer-reviewed layer (55 preprints and 2 other records) gave a similar direct rate (24.1% of 286 judgeable claims). One study has two preprint records, so these are 56 studies; with one record per study the rate was 24.6%. Fourteen records are
+them. The 57 eligible records that were not peer reviewed (55 preprints and 2 other records) gave a similar direct rate (24.1% of 286 judgeable claims). One study has two preprint records, so these are 56 studies; with one record per study the rate was 24.6%. Fourteen records are
 earlier versions of peer-reviewed papers (13 of them counted above); without them the rate was 24.0%. For four peer-reviewed
 papers only a preprint could be read; they are reported separately (none of their 23 judgeable claims was
 tested directly), and including them gives 23.8%. The 20 eligible
-papers available only as abstracts gave 59 claims, none of which could be judged. Over all eligible layers together, 290 of 1,215 judgeable claims in 276 records were tested directly (23.9%); counting each study once, by its record in the highest layer, 270 of 1,133 claims in 261 studies (23.8%). These two totals are sensitivity analyses and are not the main result (221 of 906).
+papers available only as abstracts gave 59 claims, none of which could be judged. Over all eligible strata together, 290 of 1,215 judgeable claims in 276 records were tested directly (23.9%); counting each study once, by its record in the highest-ranked stratum (Methods), 270 of 1,133 claims in 261 studies (23.8%). These two totals are sensitivity analyses and are not the main result (221 of 906).
 
 Direct tests were commoner for some kinds of component than others. Claims about transport, diffusion or
 competition (50%), graph or deep-learning models (44%) and cell-type specificity (33%) were tested directly most
@@ -500,12 +469,74 @@ by construction: the 25 cytokines whose receptors all four lists share have only
 
 <!-- FIGURE 7 -->
 
+### 8. A separate code audit: evaluation labels in a model's input
+
+The cases above concern the list and the evaluated pairs. Released code can also show a dependence that the
+text of a paper does not state. In the third pass of Section 1 we read the comparison script of GRAIL-Heart, a
+graph neural network for spatial data that classifies the edges between neighbouring spots
+[@grailheart2026]. Everything in this section was added after all other results had been seen, and it describes
+the released code at one commit. Whether this is the code that produced the published values is not
+established, and the reruns below did not reproduce the published values of the proposed method. The public data hold six heart sections, which we rebuilt into graphs with the released code.
+
+In the code, an edge is labelled positive if at least one ligand–receptor pair of the list is expressed above a
+threshold at its two spots. The label is therefore a property of an edge computed from the expression data, not
+an external truth about a pair, and 97% to 99.99% of the edges of a section are positive. The same binary value
+is given to the proposed model as the type of the edge, at training and at evaluation, and the model holds a
+separate set of attention weights for each type. On a small graph and on whole sections, the edge type that
+reached the model equalled the label for every edge. One list serves all methods in the script, so the panel
+keeps its code of Section 1 (a list shared before running): sharing the list does not prevent the labels from
+entering one method's input.
+
+We reran the two released scripts on the public sections with the evaluation labels held fixed (30 epochs as
+released; Fig. 8). The two scripts use different sections and are reported separately. The released ablation script, which corresponds to the article's comparison of one and two edge types, trains on two sections and reports the AUROC on a validation section (left ventricle). The same section selects the epoch, so these are validation values and not test values. The article's control there is a model with a single edge type; it has 2,304 fewer
+parameters than the two-type model, so that comparison changes the architecture as well as the input. We
+therefore added a control in which only the input differs: the same two-type model trained with the edge type
+set to zero for every edge. Over 8 seeds the mean AUROC was 0.81 (range 0.68 to 0.89) with the labels as edge
+type, 0.72 (0.62 to 0.80) with the all-zero input and 0.70 (0.56 to 0.81) for the single-type model; the
+setting with the labels was the highest in all 8 seeds. The benchmark script trains on three sections and reports the AUROC on a held-out test section (right atrium; 302 negative edges among 45,568). Over 4 seeds the mean AUROC of the proposed model was 0.94 (range 0.87 to 0.99) as released and 0.65 (0.50 to 0.73) when trained with the all-zero input. The four neural comparators of the same runs, which do not read the edge type, had means between 0.81 and 0.84 (single runs 0.79 to 0.88). In each of the 4 seeds the proposed model
+ranked first of the five neural models as released and last with the all-zero input, while the values of the comparators were equal in both conditions to four decimal places. Setting the edge type to zero only at
+inference, with weights trained on the labels, gave a mean of 0.63; this value also reflects an input the model had never
+seen and is a different quantity from retraining. Seeds are repeated trainings on the same sections, not
+biological replicates.
+
+These reruns have limits that we could not yet remove. The measurements we added to the released loops create
+one more data iterator per evaluation, which may change the sequence of random numbers used afterwards; a check
+of whether this alters the training runs was started and is not complete. Each section has its own 2,000
+selected genes, so a given input column holds different genes in different sections (the first training
+section and the test section share 522 gene names, 6 of them in the same column); the effect of this on the
+ranking of the models has not been measured. The released comparison scripts train for 30 epochs, and the
+200-epoch training of the final model was not repeated.
+
+The published values cannot be tied to these reruns. The two AUROC values of the published edge-type ablation (0.586 for one edge type and 0.862 for two) agree after rounding with a result file in the repository; our reruns with the released seed gave 0.62 and 0.88. In the published benchmark table the AUROC of the proposed method is 0.9425. The released
+test file of the final model holds 0.942547; the result file of the benchmark script holds 0.9765 for the
+proposed method, and the six comparator rows of the published table (four neural models and two rule-based scores, described below) agree with that file. How the published
+value was produced is therefore not established. If one of the six rebuilt sections was evaluated on all its
+edges, the accuracy, precision and recall in the final-model file are consistent with only one section, labelled SP in the data files (6 negative edges among 54,974), and the comparator values with the right-atrium section. We do
+not conclude from this that the rows of the published table were scored on different edges, and we did not
+measure how much of the published value depends on the label input; the published 0.9425 and the rerun value
+0.65 come from different sources and are not to be subtracted. Under the same assumption, a reference that
+calls every edge positive would reach an accuracy of 0.99989 and an F1 of 0.99995 on that section, above the
+0.99936 and 0.99968 in the file, whereas its AUROC would be 0.5 against 0.94 in the file; accuracy and F1 are
+uninformative at this class balance, and the AUROC is not explained by it.
+
+Two comparators in the benchmark script are the authors' own approximations of CellPhoneDB and CellChat, not
+the official tools. The script looks up their genes by the column names of the first section, which differ
+from those of the test section. Run as released, it reproduced the published values of the two approximations
+(0.62 and 0.43); with the test section's own names the values became 1.00 and 0.77. The first equals 1 because
+that score and the label are computed from the same expression values and the same pair table. These numbers
+say nothing about the performance of CellPhoneDB or CellChat. For this panel the audit table records, as
+separate entries, that one pair table serves all methods, that the scored edges are fixed inside the released
+script, that the identity of the scored edges across the rows of the published table is not confirmed, and
+that the labels enter the input of the proposed model (Additional files 1 and 2).
+
+<!-- FIGURE 8 -->
+
 ## Discussion
 
 Published comparisons of cell–cell interaction methods rarely separate the ligand–receptor list and the
 evaluation evidence from the algorithm. Where we could separate them, the conclusion changed or could no
 longer be interpreted: an absence of overlap between two tools came from the input data, the sign of a
-difference between two methods depended on the list, and, in our reimplementation of a literature benchmark, adding the evaluated pairs to every list raised the score on the labelled pairs without changing the score of any pair; the direction of this change depended on which labelled pairs were scored. In the released code of one further method the evaluation labels were also an input of the proposed model, although we could not link that code to the published values. Claims that a specific component improves a method were tested by switching
+difference between two methods depended on the list, and, in our reimplementation of a literature benchmark, adding the evaluated pairs to every list raised the score on the labelled pairs without changing the score of any pair; the direction of this change depended on which labelled pairs were scored. In a separate audit of the released code of one further method, the evaluation labels were also an input of the proposed model, and blocking this input lowered the model's rank in our reruns; we could not link that code to the published values. Claims that a specific component improves a method were tested by switching
 that component off in about a quarter of cases, and in our own tests two such components added no more than
 a matched control.
 
@@ -579,7 +610,7 @@ its outcome attributable to the algorithm.
   lists given to the methods, and no equivalence margin had been fixed for the distance enrichment score.
 - The audit of labels entering a model's input concerns the released code of one method at one commit. The run
   behind the published benchmark value could not be identified, the reruns used 4 or 8 seeds and the 30 epochs of the released comparison scripts, the test section has few negative
-  edges, and the 200-epoch training of the final model was not repeated.
+  edges, and the training of the final model (200 epochs in the released configuration) was not repeated. Whether the measurements added to the released loops changed the random-number sequence of training, and how the mismatch of gene columns between sections affects the ranking, were still being checked when this version was written (Section 8).
 - Several original inputs could not be obtained, including large files missing from code repositories, cell
   annotations and label files, and one framework's comparison of 13 lists could not be recomputed because its
   evaluation data were unavailable.
@@ -614,8 +645,7 @@ the publication type of each study and the version actually read as separate ite
 paper had been read as a preprint, we obtained the published version and checked every code against it (three
 papers); where the published version could not be obtained, or the
 comparison panels were not checked against it, the paper is reported separately (four component papers, two
-comparison papers). Preprints and published versions of the same method are separate records and
-are never summed across strata. Because the search for comparison papers depended on titles and abstracts, we
+comparison papers). Preprints and published versions of the same method are separate records. Records are grouped into strata by publication status and by the version read, ranked in this order: peer reviewed and read in full (the main analysis); peer reviewed but read only as a preprint; preprints and other publication types; abstracts only. The main analysis does not add counts across strata. Two sensitivity analyses do count all eligible strata of the component claims together, once with every record (276 records, 290 of 1,215 judgeable claims direct) and once with each study represented by its record in the highest-ranked stratum (261 studies, 270 of 1,133); the denominators are judgeable claims, and the main result remains 221 of 906. Because the search for comparison papers depended on titles and abstracts, we
 also checked, after the first analysis, the full text of every component paper whose claims had been recorded
 as supported by comparison with other methods and that was absent from the comparison population (99 papers);
 each was judged against the same eligibility definition, with a verbatim quote, and the panels of the eligible
@@ -652,7 +682,7 @@ originates), and never read an unresolved route as absent.
 **Reruns and reaggregation.** Original code was run from unmodified copies at the version current at
 publication, in isolated software environments, with every change needed to run it documented: CellChat
 v1.0.0; scTensor 1.0.12 with LRBase.Hsa.eg.db 1.1.0 and nnTensor 1.0.1; CellCall at commit c40f1e6; and
-SingleCellSignalR with the scoring function of the time. GRAIL-Heart was run at commit b876f4c with the released training and evaluation procedures; the edge-type input was the only thing varied, apart from a fixed file order and, in one separate analysis, the gene names used by two comparators. Each value is labelled as reported, read from a
+SingleCellSignalR with the scoring function of the time. GRAIL-Heart was run at commit b876f4c with the released training and evaluation procedures and a fixed file order. Between the two-type models that we compare, only the edge-type input was varied; the article's single-type control also differs in its number of parameters. In one separate analysis the gene names used by the two rule-based approximations were changed. Each value is labelled as reported, read from a
 figure, reaggregated from released data, rerun, or reimplemented.
 
 **Separating the list from the algorithm.** For two methods A and B and their lists a and b, let S(A, a)

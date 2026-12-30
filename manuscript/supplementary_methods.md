@@ -448,17 +448,13 @@ not a model performance.
 Reported and released values. The ablation table of the article agrees with the released file after rounding
 (AUROC 0.586148 and 0.861951; one R² value agrees only by truncation). In the benchmarking table the six
 comparator rows agree with the released benchmark file; the row of the proposed method (0.9425, 0.9999, 0.9994,
-0.9997) does not (the file has 0.9765) and equals the released test file of the final model (0.942547; its
-precision–recall area, 0.99999, agrees with the printed 0.9999 only by truncation). Accuracy,
-precision and recall of that file fit only one section (54,974 edges, 6 negative). The public checkpoint
-reproduces another released test file (0.8755 on that section) and gives 0.9425 on no section, so the weights of
-the published value were not identified. The ablation and benchmark scripts load three and four files; in both
+0.9997) does not (the file has 0.9765) and agrees after rounding with the released test file of the final model (0.942547; its precision–recall area, 0.99999, agrees with the printed 0.9999 only by truncation; this area is the step-wise average precision of scikit-learn, the function the released code calls). How the published value was produced is not established. If one of the six rebuilt sections was evaluated on all its edges, the accuracy, precision and recall of that file are consistent with one section only (SP; 54,974 edges, 6 negative), and the comparator rows with the right-atrium section; the run, the weights and the split are not identified, and we do not conclude that the rows of the published table were scored on different edges. Under that assumption a reference that calls every edge positive has accuracy 0.999891 and F1 0.999945 on SP, above the 0.999363 and 0.999682 of the file, an AUROC of 0.5 against 0.9425, and an average precision equal to the positive rate (0.999891) against 0.999993; the metrics are reported separately because accuracy and F1 carry no information at this class balance (Additional file 2). The public checkpoint reproduces another released test file (0.8755 on that section) and gives 0.9425 on no section. The ablation and benchmark scripts load three and four files; in both
 the last file is the evaluation section, and in the ablation it also selects the epoch.
 
 Reruns (labelled rerun; data: the six public Visium sections of the atlas used by the article, downloaded for
 this check; pair table: the authors' public cache of 22,234 pairs; one environment patch that fixes the file
 order). The released training and evaluation loops were called unchanged; evaluation labels were fixed by hash
-and only the edge-type input was changed. Two kinds of change are kept apart: retraining with the input blocked
+and only the edge-type input was changed. "Only the input" holds for the comparisons among two-type models; the article's one-type control has 2,304 fewer parameters (1,469,683,770 against 1,469,686,074). The ablation script trains on two sections and validates on a third (left ventricle), the benchmark script trains on three and tests on a fourth (right atrium); six sections were examined in all. Two kinds of change are kept apart: retraining with the input blocked
 from the start, and changing the input at inference only with weights trained on the labels, which also measures
 a shift of the input distribution.
 
@@ -482,18 +478,17 @@ over the six sections was 0.861 as released, 0.773 with zeros and 0.689 permuted
 checkpoint was trained are not known. Seed 42 of the ablation rerun gave 0.621 and 0.883 against the released
 0.586 and 0.862; the reruns do not reproduce the released values to the second decimal. Not run: the 200-epoch
 training of the final model, cross-validation, the other ablation tables and the original CellPhoneDB and
-CellChat tools.
+CellChat tools. In each of the four benchmark seeds the proposed model ranked first of the five neural models as released and fifth with the all-zero input; the comparator values are equal in the two conditions to four decimal places. Open at the time of writing (fifth check, in progress): the added measurements open one more data iterator per evaluation, which draws from the global random-number generator in the library version used, so that later training steps may differ from those of the unmodified code; and each section has its own 2,000 genes, so one input column holds different genes in different sections. Neither effect on the values above has been measured yet.
 
 Rule-based comparators. The benchmark script keeps the gene names of the first section and uses them to look up
 genes in every section, while the labels use each section's own columns. The test section shares 522 of 2,000
 gene names with the first section, and 6 columns hold the same gene. Our rerun as released reproduces the
 released values of the two rules to all digits (0.6241 and 0.4294); with the test section's own names they are
-1.000 and 0.772 (AUPRC 0.994 to 1.000 and 0.993 to 0.998).
+1.000 and 0.772 (AUPRC 0.994 to 1.000 and 0.993 to 0.998). These rules are the authors' approximations, not the official CellPhoneDB and CellChat tools.
 
-Ledger. Three facts are recorded separately for this panel: the pair table is one object for the labels and the
-two rules; the scored edges are fixed within the script but the published row of the proposed method comes from
-another run and section; the labels enter the input of the proposed model and not of the four neural baselines.
-The earlier code for the evaluation set (fixed, external) was replaced. The list code (shared before running, a
+Ledger. Four facts are recorded separately for this panel: the pair table is one object for the labels and the
+two rules; the scored edges are fixed within the released script; whether the rows of the published table were scored on the same edges is not confirmed (a separate entry); the labels enter the input of the proposed model and not of the four neural baselines.
+The earlier code for the evaluation set (fixed, external) was replaced; the wording of the fourth check, which stated that the published row came from another run and section, is kept in a history table and was withdrawn in the fifth. The list code (shared before running, a
 statement of the released script) and the evidence codes of the component claims were not changed; for the claim
 on dual edge types the dependence is recorded in a separate column.
 

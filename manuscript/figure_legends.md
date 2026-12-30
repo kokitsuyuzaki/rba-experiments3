@@ -147,3 +147,22 @@ two gains differ after the addition (−0.069 for the 13 lists, −0.131 for the
 the 25 cytokines whose receptors all four lists share have single-protein receptors only (four points, two
 visible because they coincide).
 Axis ranges cover all points.
+
+---
+
+## Figure 8
+
+Figure 8 | Evaluation labels in the input of a model: reruns of the released code of GRAIL-Heart at one commit
+(post hoc; the reruns did not reproduce the published values of the proposed method). The dotted line marks an AUROC of 0.5. The AUROC is computed on per-edge labels that the
+code derives from the expression data and the pair table, with the labels held fixed. Each point is one
+training run; horizontal bars are means; grey lines join runs with the same seed. Seeds are repeated trainings
+on the same sections, not biological replicates. (a) The released ablation script (training on two sections,
+validation on the left-ventricle section, 63,688 edges, 8 seeds). The article's control has one edge type and
+2,304 fewer parameters than the two-type model. In the three two-type conditions only the edge-type input
+differs: equal to the label as released, zero for every edge from training on, or permuted within each section
+from training on. (b) The released benchmark script (training on three sections, test on the right-atrium
+section, 45,568 edges of which 302 are negative, 4 seeds): the proposed model as released and trained with an
+all-zero edge type, and the four neural comparators of the same runs, which do not read the edge type. (c) Values
+for the proposed method that are not from our runs: the published benchmark table (0.9425), the released test
+file of the final model (0.942547) and the released result file of the benchmark script (0.9765). How the
+published value was produced is not established, and these values are not joined to the reruns.

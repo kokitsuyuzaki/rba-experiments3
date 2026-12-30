@@ -81,7 +81,22 @@ want.update({
     "code audit: CellChat-style rule with own gene names": f"{_gr.loc['cellchat', 'rerun_test_sample_own_gene_names']:.2f}",
     "code audit: CellPhoneDB-style rule as released": f"{_gr.loc['cellphonedb', 'released_file_value']:.2f}",
 })
-stale = ["all lists give identical results; with", "追加をした後はすべてのリストが同一の結果になる", "24.5% were", "222 (24.5%)", "222 件", "23 did not state", "うち 23 報", "68 panels", "107 panels", "175 panels", "175 パネル", "0.62 to 0.73", "0.62 から 0.73", "+0.077 to", "0.174", "3,288", "691 pairs", "691 対", "14 cases", "14 事例", "truth defined from", "83 panels", "939", "930 claims", "930 件", "1,018", "1,008", "0.180", "25.9%", "25.7%", "26.2%", "63 peer", "63 報", "342", "199 eligible", "199 報"]
+_pw = pd.read_csv(T / "tx1_pairwise_groups.tsv", sep="\t"); _pw = _pw[_pw.resource == "arithmetic mean of 13 lists"].set_index("group")
+_sk = pd.read_csv(T / "tx1_pairwise_same_k.tsv", sep="\t").iloc[0]; _ko = pd.read_csv(T / "tx1_k_only.tsv", sep="\t").auroc_of_k_alone_all_159.iloc[0]
+_ae = ar.loc["claims: all eligible (sensitivity)"]; _as = ar.loc["claims: all eligible, one record per study (the record in the highest stratum; sensitivity)"]
+_ap = pd.read_csv(T / "grail2_all_positive_reference.tsv", sep="\t").set_index("section")
+want.update({
+    "testis mean AUROC before (decomposition)": f"{_pw.loc['all comparisons', 'win_rate_before']:.3f}", "testis mean change": f"{_pw.loc['all comparisons', 'contribution_to_auroc_change']:.3f}",
+    "testis contribution several/one": f"{_pw.loc['supported: several methods; unsupported: one method', 'contribution_to_auroc_change']:.3f}",
+    "testis contribution one/several": f"{abs(_pw.loc['supported: one method; unsupported: several methods', 'contribution_to_auroc_change']):.3f}",
+    "testis contribution one/one": f"{_pw.loc['supported: one method; unsupported: one method', 'contribution_to_auroc_change']:.3f}",
+    "testis same-k comparisons": f(_sk.n_comparisons), "testis same-k before": f"{_sk.auroc_before:.3f}", "testis same-k after": f"{_sk.auroc_after:.3f}",
+    "testis AUROC of selection count alone": f"{_ko:.2f}",
+    "claims all layers, records": f(_ae.n_papers), "claims all layers, judgeable": f(_ae.K), "claims all layers, direct": f(_ae.D1 + _ae.D2),
+    "claims all layers per study, studies": f(_as.n_papers), "claims all layers per study, judgeable": f(_as.K), "claims all layers per study, direct": f(_as.D1 + _as.D2),
+    "all-positive accuracy on SP": f"{_ap.loc['SP', 'accuracy']:.5f}", "all-positive F1 on SP": f"{_ap.loc['SP', 'f1']:.5f}",
+})
+stale = ["is a coincidence: the published", "does not come from this script", "equals a result file of another run", "another run and section", "偶然である。後で述べる", "このスクリプトの出力ではなく", "published version was read in full. They made", "never summed across strata", "all lists give identical results; with", "追加をした後はすべてのリストが同一の結果になる", "24.5% were", "222 (24.5%)", "222 件", "23 did not state", "うち 23 報", "68 panels", "107 panels", "175 panels", "175 パネル", "0.62 to 0.73", "0.62 から 0.73", "+0.077 to", "0.174", "3,288", "691 pairs", "691 対", "14 cases", "14 事例", "truth defined from", "83 panels", "939", "930 claims", "930 件", "1,018", "1,008", "0.180", "25.9%", "25.7%", "26.2%", "63 peer", "63 報", "342", "199 eligible", "199 報"]
 def text_of(p):
     if p.suffix == ".docx": return subprocess.run(["/data/conda/envs/rba3-doc/bin/pandoc", str(p), "-t", "plain", "--wrap=none"], capture_output=True, text=True, check=True).stdout
     return p.read_text()

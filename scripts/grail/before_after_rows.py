@@ -11,10 +11,10 @@ g = lambda arm: a[a.arm == arm].auroc_input_as_run
 bb = lambda ti, v: b[(b.training_input.str.startswith(ti)) & (b.variant == v)].auroc
 NEW = "post hoc analysis (new), rerun"; REL = "reproduction of an original analysis (released file)"
 rows = [
-    ("GRAIL-Heart ledger", "evaluation set of the benchmarking panel", "fixed_external", "fixed in the released script, not across the published rows; labels are a per-edge expression rule", "ledger code corrected", "released code at one commit"),
+    ("GRAIL-Heart ledger", "evaluation set of the benchmarking panel", "fixed_external", "fixed in the released script (whether the published rows were scored on the same edges is not confirmed and is recorded separately); labels are a per-edge expression rule", "ledger code corrected", "released code at one commit"),
     ("GRAIL-Heart ledger", "evaluation labels in the model input", "not recorded", "yes for the proposed model; no for the four neural baselines", "new record", "identity rate 1.0 before the forward call"),
     ("GRAIL-Heart: reported vs released", "ablation AUROC, one / two edge types", "0.586 / 0.862 (article)", "0.586148 / 0.861951 (released file)", REL, ""),
-    ("GRAIL-Heart: reported vs released", "benchmark AUROC of the proposed method", "0.9425 (article)", "0.97653 (released benchmark file); 0.942547 (released final-model test file)", REL, "the published value agrees after rounding with the final-model file, not with the benchmark file; run, weights and split not identified"),
+    ("GRAIL-Heart: reported vs released", "benchmark AUROC of the proposed method", "0.9425 (article)", "0.97653 (released benchmark file); 0.942547 (released final-model test file)", "comparison of a reported value with released files (run not identified)", "the published value agrees after rounding with the final-model file, not with the benchmark file; run, weights and split not identified"),
     ("GRAIL-Heart: ablation script rerun", "AUROC with edge type = label (as released)", "not computed", mr(g("released_dual_edges")), NEW, "validation section 63,688 edges"),
     ("GRAIL-Heart: ablation script rerun", "AUROC, one edge type (as released)", "not computed", mr(g("released_spatial_only")), NEW, ""),
     ("GRAIL-Heart: ablation script rerun", "AUROC, two edge types retrained with all-zero input", "not computed", mr(g("retrain_zero_input")), NEW, "blocked from training"),

@@ -69,7 +69,7 @@ S67	Values before and after this check, with the kind of each value (reproductio
 S68	GRAIL-Heart, released code at one commit: route from the evaluation label to the model input, with file, line and quoted code	43	results/tables/grail_code_evidence.tsv
 S69	GRAIL-Heart: input and target just before the forward call on a small graph with both classes; diagnostic control (not a model performance)	4	results/tables/grail_minimal_check.tsv
 S70	GRAIL-Heart: values reported in the article against the released result files	49	results/tables/grail_reported_vs_released.tsv
-S71	GRAIL-Heart: what could and could not be identified about the runs behind the published values	16	results/tables/grail_run_identification.tsv
+S71	GRAIL-Heart: what is and is not consistent between the published values, the released files and the reruns (the origin of the published values is not identified)	16	results/tables/grail_run_identification.tsv
 S72	GRAIL-Heart, ablation script rerun: evaluation labels fixed, edge-type input varied at training or at inference only, per seed	64	results/tables/grail_ablation_arms.tsv
 S73	GRAIL-Heart, benchmark script rerun: the proposed model with the edge-type input as released, blocked from training, or changed at inference only, per seed	54	results/tables/grail_benchmark_arms.tsv
 S74	GRAIL-Heart, benchmark script rerun: all methods per seed and input condition	63	results/tables/grail_benchmark_rerun_all_methods.tsv
@@ -77,9 +77,10 @@ S75	GRAIL-Heart, public checkpoint: inference-only changes of the edge-type inpu
 S76	GRAIL-Heart benchmark script: gene names of the first section against the columns of each section	6	results/tables/grail_gene_order.tsv
 S77	GRAIL-Heart benchmark script: the two rule-based comparators scored with the first section's gene names (as released) and with the test section's own	8	results/tables/grail_baseline_rescoring.tsv
 S78	GRAIL-Heart: graphs built from the six sections (spots, edges, positive rate)	6	results/tables/grail_graphs.tsv
-S79	Ledger fields corrected after the code audit, with the scope of the evidence	21	results/tables/ledger/recheck4/code_audit_overrides.tsv
+S79	Ledger fields corrected after the code audit, with the scope of the evidence	23	results/tables/ledger/recheck4/code_audit_overrides.tsv
 S80	Testis reimplementation: labelled pairs by the number of original methods that selected them, and the AUROC of that number alone (diagnostic of the evaluation set, post hoc)	4	results/tables/tx1_k_only.tsv
 S81	Testis reimplementation: change of the AUROC after the addition split into four groups of rank comparisons, mean of 13 lists and per list (post hoc)	71	results/tables/tx1_pairwise_groups.tsv
 S82	Testis reimplementation: the same split per list and per number of original methods on each side	208	results/tables/tx1_pairwise_cells.tsv
 S83	Testis reimplementation: comparisons between pairs selected by the same number of original methods only	14	results/tables/tx1_pairwise_same_k.tsv
 S84	GRAIL-Heart: metrics of a reference that calls every edge positive, per rebuilt section, next to the released final-model test file	7	results/tables/grail2_all_positive_reference.tsv
+S85	Ledger corrections of the code audit: entries of the fourth check that were reworded or added in the fifth, with the reason	8	results/tables/ledger/recheck4/code_audit_overrides_history.tsv

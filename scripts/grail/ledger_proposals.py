@@ -58,10 +58,10 @@ def main():
         'candidate_lr_pre=same_all',
         'same table object in the released scripts: it builds the labels, is passed to the CellPhoneDB-style and CellChat-style rules, and (as labels / edge type) reaches the proposed model; the four neural baselines receive no pair list. Effective use differs: the two rules look up columns of the test section with the first section\'s gene names '
         f'({int(cp.n_pairs_matched_first_sample_names)} pairs matched by name against {int(cp.n_pairs_matched_own_names)} with the section\'s own names; RA shares 522 of 2,000 gene names with AX and 6 columns hold the same gene).',
-        'grail_code_evidence.tsv (benchmark script rows); grail_gene_order.tsv; grail_baseline_rescoring.tsv', 'code read and rerun; that this script produced the published comparator rows is supported by exact agreement of the two rule-based rows with the released file')
+        'grail_code_evidence.tsv (benchmark script rows); grail_gene_order.tsv; grail_baseline_rescoring.tsv', 'code read and rerun; the rerun reproduces the two rule-based rows of the released file exactly, and that file agrees with the published comparator rows after rounding')
     add('separate record', 'new columns', P17, '(ii) evaluated set fixed',
         'eval_set_post=fixed_external',
-        f'inside the benchmark script: yes, every method is scored on all {int(g.loc["RA", "n_edges"])} edges of one test section (RA; {int(g.loc["RA", "n_edges"] - g.loc["RA", "n_positive_thr0p1"])} negative). In the published table: no, the row of the proposed method (0.9425, 0.9999, 0.9994, 0.9997) equals the final-model test file, whose accuracy, precision and recall fit only the SP section '
+        f'inside the benchmark script: yes, every method is scored on all {int(g.loc["RA", "n_edges"])} edges of one test section (RA; {int(g.loc["RA", "n_edges"] - g.loc["RA", "n_positive_thr0p1"])} negative). Across the rows of the published table: not confirmed. The row of the proposed method (0.9425, 0.9999, 0.9994, 0.9997) agrees after rounding or truncation with the final-model test file; if one whole rebuilt section was evaluated, the accuracy, precision and recall of that file are consistent with the SP section only '
         f'({int(g.loc["SP", "n_edges"])} edges, {int(g.loc["SP", "n_edges"] - g.loc["SP", "n_positive_thr0"])} negative); the benchmark file has 0.9765 for the proposed method. The set is not external: labels are computed from the same pair table and the section\'s own expression.',
         'grail_reported_vs_released.tsv; grail_run_identification.tsv', 'reaggregated from released files and arithmetic on rerun edge counts; weights of the 0.9425 run not available')
     add('separate record', 'new columns', P17 + '; Table7 (claim 42656714-1)', '(iii) evaluation labels enter the model input',
@@ -73,13 +73,13 @@ def main():
     # --- panel table
     for table, keycol, file in ((PANELS, 'panel_id', 'ft_between_panels_resolved.tsv'), (SCOPE, 'panel_id', 'recheck3/scope_audit_2.tsv')):
         add('correction', table, P17, 'eval_set_post', current(file, keycol, P17, 'eval_set_post'),
-            'not fixed_external. Suggested: a value meaning "internal rule-derived labels; proposed-method row scored on a different section" (new value), or per_method with a note if the vocabulary stays closed',
+            'not fixed_external. Suggested: a value meaning "internal rule-derived labels; fixed inside the released script; identity across the published rows not confirmed" (new value), or per_method with a note if the vocabulary stays closed',
             'see record (ii)', 'as record (ii)')
         add('correction', table, P17, 'candidate_lr_pre', current(file, keycol, P17, 'candidate_lr_pre'),
-            'same_all can stay only in the nominal sense (one table object in the code); add the note of record (i) that the rule-based baselines apply it to mismatched columns and that the published proposed-method row comes from another run',
+            'same_all can stay only in the nominal sense (one table object in the code); add the note of record (i) that the rule-based baselines apply it to mismatched columns and that the origin of the published proposed-method row is not identified',
             'see record (i)', 'as record (i)')
         add('correction', table, P17, 'per_method_inputs', current(file, keycol, P17, 'per_method_inputs'),
-            'GRAIL-Heart=pair table enters as edge type, which equals the evaluation label, at training and test (published row from the final-model run);CellPhoneDB-style and CellChat-style rules (authors\' re-implementations)=same pair table, columns looked up with the first section\'s gene names;MLP, GCN, GraphSAGE, Single-Task GAT=no pair list and no edge type (trained on the same labels)',
+            'GRAIL-Heart=pair table enters as edge type, which equals the evaluation label, at training and test (published value agrees with the final-model test file; run not identified);CellPhoneDB-style and CellChat-style rules (authors\' re-implementations)=same pair table, columns looked up with the first section\'s gene names;MLP, GCN, GraphSAGE, Single-Task GAT=no pair list and no edge type (trained on the same labels)',
             'grail_code_evidence.tsv', 'code read; rerun')
     add('correction', PANELS, P17, 'ground_truth_source', current('ft_between_panels_resolved.tsv', 'panel_id', P17, 'ground_truth_source'),
         'per spot-spot edge of the k=6 spatial graph: positive if at least one pair of the OmniPath-derived table (22,234 pairs) has ligand > 0.1 in the source spot and receptor > 0.1 in the target spot among the section\'s 2,000 variable genes; not a per-pair external truth; '
@@ -88,13 +88,13 @@ def main():
     add('correction', PANELS, P17, 'evaluation_type', current('ft_between_panels_resolved.tsv', 'panel_id', P17, 'evaluation_type'),
         'not a literature-based truth; labels are generated by an expression rule from the shared pair table (use the vocabulary item for internally derived labels, or add one)', 'as above', 'code read')
     add('correction', PANELS, P17, 'reported_numbers', current('ft_between_panels_resolved.tsv', 'panel_id', P17, 'reported_numbers'),
-        'add: the GRAIL-Heart value 0.9425 equals the final-model test file (SP section); the released benchmark file gives 0.9765 for GRAIL-Heart on the RA section; comparator values agree with the benchmark file after rounding',
+        'add: the GRAIL-Heart value 0.9425 agrees after rounding with the final-model test file (consistent with SP only if one whole rebuilt section was evaluated); the released benchmark file gives 0.9765 for GRAIL-Heart (comparator rows consistent with RA); comparator values agree with the benchmark file after rounding',
         'grail_reported_vs_released.tsv', 'reaggregated')
     add('correction', PANELS, P17, 'dataset', current('ft_between_panels_resolved.tsv', 'panel_id', P17, 'dataset'),
-        'benchmark script: four sections of Heart Cell Atlas v2 Visium (train AX, LA, LV; test RA); proposed-method row of the published table: final-model run, test section SP',
+        'benchmark script: four sections of Heart Cell Atlas v2 Visium (train AX, LA, LV; test RA); proposed-method row of the published table: agrees with the final-model test file; run, weights and split not identified',
         'grail_run_identification.tsv', 'comparator rows consistent with RA (exact agreement of the rule-based rows); proposed-method row consistent with SP only under the assumption of one whole section; not identified')
     add('correction', PANELS, 'Table19', 'notes (add)', current('ft_between_panels_resolved.tsv', 'panel_id', 'Table19', 'notes'),
-        'the GRAIL-Heart time 0.11 s equals the benchmark file (0.1077 s), i.e. the benchmark-script model, while the accuracy row of the same method in the benchmarking table comes from the final-model run',
+        'the GRAIL-Heart time 0.11 s agrees after rounding with the benchmark file (0.1077 s), while the accuracy row of the same method in the benchmarking table agrees after rounding with the final-model test file',
         'grail_reported_vs_released.tsv', 'reaggregated')
 
     # --- claims table
@@ -115,7 +115,7 @@ def main():
             'grail_code_evidence.tsv', 'code read')
     c6 = '42656714-6'
     add('correction', CLAIMS, c6, 'comparison_description / reported_values', current('ft_feature_claims_resolved.tsv', 'claim_id', c6, 'comparison_description'),
-        'add: the GRAIL-Heart value 0.942 is from the final-model run (other model, other test section) and only the proposed model reads the edge type (= label); the encoder contrast is confounded with both. Benchmark script rerun (test RA): GRAIL-Heart as released '
+        'add: the GRAIL-Heart value 0.942 agrees after rounding with the final-model test file and not with the benchmark file (whether it was scored on the same edges as the comparator rows is not confirmed), and only the proposed model reads the edge type (= label); the encoder contrast is confounded with the edge-type input and possibly with a difference between runs. Benchmark script rerun (test RA): GRAIL-Heart as released '
         f'{bm("edge type = label", "input_as_run")}; retrained with all-zero edge type {bm("edge type all zeros", "input_as_run")}; zeros at inference only {bm("edge type = label", "input_zeros")}',
         'grail_benchmark_arms.tsv; grail_reported_vs_released.tsv', 'rerun; reaggregated')
     add('correction', FPAPERS, '42656714', 'notes', current('ft_feature_papers_resolved.tsv', 'pmid', '42656714', 'notes'),

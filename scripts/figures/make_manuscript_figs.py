@@ -1,4 +1,4 @@
-"""Manuscript figures 1-7 in the Genome Biology format used by ../rba-experiments:
+"""Manuscript figures 1-8 in the Genome Biology format used by ../rba-experiments:
 180 mm wide, Okabe-Ito colours, PNG 600 dpi + SVG + PDF, lowercase bold panel labels,
 plain-language labels (no internal experiment names). Source data per panel are written to
 manuscript/tables/figure_source_data/fig<N>_<panel>.tsv.
@@ -340,5 +340,53 @@ def fig7():
     save(fig, 7)
 
 
+# ---------------- Figure 8: evaluation labels in a model input (code audit of one further comparison) ----------------
+def fig8():
+    """Reruns of the released code only (fourth check). Lines join runs with the same seed; values from other sources
+    (published table, released result files) are drawn in a separate panel and are not joined to the reruns."""
+    ab = pd.read_csv(T / "grail_ablation_arms.tsv", sep="\t"); ab = ab[ab.epoch_kind == "selected_by_released_rule"]
+    A = [("released_spatial_only", "one type\n(article's\ncontrol)"), ("released_dual_edges", "two types:\nlabel (as\nreleased)"),
+         ("retrain_zero_input", "two types:\nall zero"), ("retrain_shuffled_input", "two types:\npermuted")]
+    a_df = ab[ab.arm.isin([k for k, _ in A])][["arm", "seed", "n_edge_types", "n_params", "validation_section", "n_eval_edges", "positive_rate", "auroc_input_as_run"]].rename(columns={"auroc_input_as_run": "auroc"})
+    a_df["source"] = "rerun of the released ablation script (30 epochs)"
+    bm = pd.read_csv(T / "grail_benchmark_rerun_all_methods.tsv", sep="\t"); bm = bm[bm["mode"].isin(["asis", "zeros"])]
+    B = [("asis", "grail_heart", "proposed:\nlabel (as\nreleased)"), ("zeros", "grail_heart", "proposed:\nall zero"),
+         ("asis", "mlp", "MLP"), ("asis", "graphsage", "Graph-\nSAGE"), ("asis", "single_task_gat", "single-\ntask GAT"), ("asis", "gcn", "GCN")]
+    b_df = pd.concat([bm[(bm["mode"] == m) & (bm.method == me)] for m, me, _ in B])[["mode", "method", "seed", "test_section", "n_eval_edges", "positive_rate", "lr_auroc"]].rename(columns={"lr_auroc": "auroc"})
+    b_df["source"] = "rerun of the released benchmark script (30 epochs)"
+    rr = pd.read_csv(T / "grail_reported_vs_released.tsv", sep="\t")
+    c_df = pd.DataFrame([dict(value=0.9425, label="published table,\nproposed method", source="article (reported)"),
+                         dict(value=0.942547, label="released final-\nmodel test file", source="released file"),
+                         dict(value=0.976531, label="released benchmark\nfile, proposed method", source="released file")])
+    assert abs(rr.select_dtypes("number").sub(0.942547).abs().min().min()) < 1e-5 and abs(rr.select_dtypes("number").sub(0.976531).abs().min().min()) < 1e-5
+    src(a_df, "fig8_a", index=False); src(b_df, "fig8_b", index=False); src(c_df.assign(label=c_df.label.str.replace("\n", " ")), "fig8_c", index=False)
+    fig, ax = plt.subplots(1, 3, figsize=(W, 82 * MM), layout="constrained", gridspec_kw={"width_ratios": [1.0, 1.45, 0.7]}, sharey=True)
+    a = ax[0]; w = a_df.pivot(index="seed", columns="arm", values="auroc")[[k for k, _ in A]]
+    for sd, r in w.iterrows():
+        a.plot([1, 2, 3], r.values[1:], color=C["lgrey"], lw=0.6, zorder=1)          # the three two-type arms of one seed
+    for i, (k, _) in enumerate(A):
+        a.scatter([i] * len(w), w[k], color=[C["grey"], C["verm"], C["blue"], C["sky"]][i], marker="osDv"[i], s=14, edgecolor="white", linewidth=0.4, zorder=3)
+        a.hlines(w[k].mean(), i - 0.28, i + 0.28, color=C["black"], lw=1.0, zorder=4)
+    a.axvline(0.5, color=C["lgrey"], lw=0.5, ls=":"); a.axhline(0.5, color=C["grey"], lw=0.6, ls=":")
+    a.set_xticks(range(4), [l for _, l in A], fontsize=5.6); a.set_ylabel("AUROC on the per-edge labels"); a.set_ylim(0.42, 1.01)
+    a.set_title("Ablation script: validation\nsection LV, 8 seeds"); label(a, "a", dx=-0.24)
+    a = ax[1]; v = b_df.assign(k=b_df["mode"] + "/" + b_df.method).pivot(index="seed", columns="k", values="auroc")[[f"{m}/{me}" for m, me, _ in B]]
+    for sd, r in v.iterrows():
+        a.plot([0, 1], r.values[:2], color=C["lgrey"], lw=0.6, zorder=1)             # the two arms of the proposed model, same seed
+    cols = [C["verm"], C["blue"], C["grey"], C["grey"], C["grey"], C["grey"]]
+    for i in range(len(B)):
+        a.scatter([i] * len(v), v.iloc[:, i], color=cols[i], marker="sDoooo"[i], s=14, edgecolor="white", linewidth=0.4, zorder=3)
+        a.hlines(v.iloc[:, i].mean(), i - 0.28, i + 0.28, color=C["black"], lw=1.0, zorder=4)
+    a.axhline(0.5, color=C["grey"], lw=0.6, ls=":"); a.axvline(1.5, color=C["lgrey"], lw=0.5, ls=":")
+    a.set_xticks(range(len(B)), [l for *_, l in B], fontsize=5.6)
+    a.set_title("Benchmark script: test section RA, 4 seeds\n(comparators do not read the edge type)"); label(a, "b", dx=-0.1)
+    a = ax[2]
+    a.scatter(range(3), c_df.value, marker="x", color=C["black"], s=20, lw=0.8, zorder=3)
+    a.axhline(0.5, color=C["grey"], lw=0.6, ls=":"); a.set_xlim(-0.6, 2.6)
+    a.set_xticks(range(3), ["published\ntable", "final-\nmodel\nfile", "bench-\nmark\nfile"], fontsize=5.6)
+    a.set_title("Proposed method,\nnot our runs"); label(a, "c", dx=-0.1)
+    save(fig, 8)
+
+
 if __name__ == "__main__":
-    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7): f()
+    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8): f()

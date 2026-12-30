@@ -56,9 +56,9 @@ for block in legends.split("## Figure ")[1:]:
     body = block.split("\n", 1)[1].strip()
     body = body.split("\n---")[0].strip()
     body = re.sub(r"\s+", " ", body.replace("**", "").replace("*", ""))
-    caps[n] = re.sub(rf"^Figure {n}\s*[|｜]\s*", "", body)
+    caps[n] = re.sub(rf"^(?:Figure|図)\s*{n}\s*[|｜]\s*", "", body)
 
-for n in "1234567":
+for n in "12345678":
     png = ms / "figures" / f"fig{n}.png"
     if not png.exists():
         raise SystemExit(f"missing {png}")

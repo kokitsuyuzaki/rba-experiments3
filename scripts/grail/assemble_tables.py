@@ -123,7 +123,7 @@ def identification():
         f'{ROOT_YAML}: AUROC={root["val_auroc"]!r}; {FIN}: AUROC={fin["val_auroc"]!r}',
         '; '.join(f'{r}={a.loc[r, "auroc"]:.6f}' for r in REGIONS),
         f'SP reproduces the top-level test metrics file (difference {abs(a.loc["SP", "auroc"] - root["val_auroc"]):.1e}); no section reproduces the final-model value {fin["val_auroc"]:.4f} (SP gives {a.loc["SP", "auroc"]:.4f})',
-        'weights of the final-model value: not identified; public checkpoint = weights behind the top-level file (rerun agreement)')
+        'weights of the final-model value: not identified; the public checkpoint reproduces the top-level file on section SP in a rerun')
     add('public checkpoint metadata', 'article dataset table: training epochs 125; production model about 12.3M parameters',
         f'checkpoint epoch field={int(sw.checkpoint_epoch.iloc[0])}; parameters after loading={int(sw.n_params.iloc[0])}', 'epoch field differs from the article value', 'not identified')
     # 3 benchmark file

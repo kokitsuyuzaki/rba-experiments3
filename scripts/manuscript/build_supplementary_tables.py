@@ -80,7 +80,7 @@ TABLES = [
     ("S68", "grail_code_evidence.tsv", "GRAIL-Heart, released code at one commit: route from the evaluation label to the model input, with file, line and quoted code"),
     ("S69", "grail_minimal_check.tsv", "GRAIL-Heart: input and target just before the forward call on a small graph with both classes; diagnostic control (not a model performance)"),
     ("S70", "grail_reported_vs_released.tsv", "GRAIL-Heart: values reported in the article against the released result files"),
-    ("S71", "grail_run_identification.tsv", "GRAIL-Heart: what could and could not be identified about the runs behind the published values"),
+    ("S71", "grail_run_identification.tsv", "GRAIL-Heart: what is and is not consistent between the published values, the released files and the reruns (the origin of the published values is not identified)"),
     ("S72", "grail_ablation_arms.tsv", "GRAIL-Heart, ablation script rerun: evaluation labels fixed, edge-type input varied at training or at inference only, per seed"),
     ("S73", "grail_benchmark_arms.tsv", "GRAIL-Heart, benchmark script rerun: the proposed model with the edge-type input as released, blocked from training, or changed at inference only, per seed"),
     ("S74", "grail_benchmark_rerun_all_methods.tsv", "GRAIL-Heart, benchmark script rerun: all methods per seed and input condition"),
@@ -94,6 +94,7 @@ TABLES = [
     ("S82", "tx1_pairwise_cells.tsv", "Testis reimplementation: the same split per list and per number of original methods on each side"),
     ("S83", "tx1_pairwise_same_k.tsv", "Testis reimplementation: comparisons between pairs selected by the same number of original methods only"),
     ("S84", "grail2_all_positive_reference.tsv", "GRAIL-Heart: metrics of a reference that calls every edge positive, per rebuilt section, next to the released final-model test file"),
+    ("S85", "ledger/recheck4/code_audit_overrides_history.tsv", "Ledger corrections of the code audit: entries of the fourth check that were reworded or added in the fifth, with the reason"),
 ]
 rows = []
 for tid, f, desc in TABLES:
