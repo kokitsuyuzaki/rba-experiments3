@@ -1,0 +1,7 @@
+version	eval_set	n_lists	spearman_coverage_auc	spearman_posneg_coverage_gap_auc	spearman_distance_change
+first run (names as written)	orig	13	0.8940861278061853	0.11538461538461539	0.6223776223776225
+first run (names as written)	fixed159	13	0.7235220049631592	0.3021978021978022	0.2377622377622378
+first run (names as written)	fixed_path	13	0.7125178680055446	0.19230769230769232	0.2797202797202798
+corrected (composition key, tied floor)	orig	13	0.9050902647638	0.12087912087912088	0.6363636363636365
+corrected (composition key, tied floor)	fixed159	13	0.888584059327378	0.10989010989010989	0.5314685314685316
+corrected (composition key, tied floor)	fixed_path	13	0.7125178680055446	0.13186813186813187	0.2797202797202798

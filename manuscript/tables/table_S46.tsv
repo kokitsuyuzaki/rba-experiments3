@@ -1,0 +1,337 @@
+resource	supplement	matching	label_pair	form_in_list	n_output_rows	lrscore	lr_means	status
+cellcall	none	string	WNT3-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+cellcall	none	string	WNT6-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+cellcall	none	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellcall	none	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellcall	none	key	WNT3-FZD3,LRP5	FZD3_LRP5	1	0.37411153	0.28252763	scored
+cellcall	none	key	WNT6-FZD3,LRP5	FZD3_LRP5	1	0.41553605	0.31789276	scored
+cellcall	none	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+cellcall	none	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored
+cellchatdb	none	string	WNT3-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+cellchatdb	none	string	WNT6-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+cellchatdb	none	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellchatdb	none	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellchatdb	none	key	WNT3-FZD3,LRP5	FZD3_LRP5	1	0.37411153	0.28252763	scored
+cellchatdb	none	key	WNT6-FZD3,LRP5	FZD3_LRP5	1	0.41553605	0.31789276	scored
+cellchatdb	none	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+cellchatdb	none	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored
+cellinker	none	string	WNT3-FZD3,LRP5	absent	0			not in the list given
+cellinker	none	string	WNT6-FZD3,LRP5	absent	0			not in the list given
+cellinker	none	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellinker	none	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellinker	none	key	WNT3-FZD3,LRP5	absent	0			not in the list given
+cellinker	none	key	WNT6-FZD3,LRP5	absent	0			not in the list given
+cellinker	none	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+cellinker	none	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored
+cellphonedb	none	string	WNT3-FZD3,LRP5	absent	0			not in the list given
+cellphonedb	none	string	WNT6-FZD3,LRP5	absent	0			not in the list given
+cellphonedb	none	string	WNT3-FZD3,LRP6	absent	0			not in the list given
+cellphonedb	none	string	WNT6-FZD3,LRP6	absent	0			not in the list given
+cellphonedb	none	key	WNT3-FZD3,LRP5	absent	0			not in the list given
+cellphonedb	none	key	WNT6-FZD3,LRP5	absent	0			not in the list given
+cellphonedb	none	key	WNT3-FZD3,LRP6	absent	0			not in the list given
+cellphonedb	none	key	WNT6-FZD3,LRP6	absent	0			not in the list given
+celltalkdb	none	string	WNT3-FZD3,LRP5	absent	0			not in the list given
+celltalkdb	none	string	WNT6-FZD3,LRP5	absent	0			not in the list given
+celltalkdb	none	string	WNT3-FZD3,LRP6	absent	0			not in the list given
+celltalkdb	none	string	WNT6-FZD3,LRP6	absent	0			not in the list given
+celltalkdb	none	key	WNT3-FZD3,LRP5	absent	0			not in the list given
+celltalkdb	none	key	WNT6-FZD3,LRP5	absent	0			not in the list given
+celltalkdb	none	key	WNT3-FZD3,LRP6	absent	0			not in the list given
+celltalkdb	none	key	WNT6-FZD3,LRP6	absent	0			not in the list given
+connectomedb2020	none	string	WNT3-FZD3,LRP5	absent	0			not in the list given
+connectomedb2020	none	string	WNT6-FZD3,LRP5	absent	0			not in the list given
+connectomedb2020	none	string	WNT3-FZD3,LRP6	absent	0			not in the list given
+connectomedb2020	none	string	WNT6-FZD3,LRP6	absent	0			not in the list given
+connectomedb2020	none	key	WNT3-FZD3,LRP5	absent	0			not in the list given
+connectomedb2020	none	key	WNT6-FZD3,LRP5	absent	0			not in the list given
+connectomedb2020	none	key	WNT3-FZD3,LRP6	absent	0			not in the list given
+connectomedb2020	none	key	WNT6-FZD3,LRP6	absent	0			not in the list given
+consensus	none	string	WNT3-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+consensus	none	string	WNT6-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+consensus	none	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+consensus	none	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+consensus	none	key	WNT3-FZD3,LRP5	FZD3_LRP5	1	0.37411153	0.28252763	scored
+consensus	none	key	WNT6-FZD3,LRP5	FZD3_LRP5	1	0.41553605	0.31789276	scored
+consensus	none	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+consensus	none	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored
+embrace	none	string	WNT3-FZD3,LRP5	absent	0			not in the list given
+embrace	none	string	WNT6-FZD3,LRP5	absent	0			not in the list given
+embrace	none	string	WNT3-FZD3,LRP6	absent	0			not in the list given
+embrace	none	string	WNT6-FZD3,LRP6	absent	0			not in the list given
+embrace	none	key	WNT3-FZD3,LRP5	absent	0			not in the list given
+embrace	none	key	WNT6-FZD3,LRP5	absent	0			not in the list given
+embrace	none	key	WNT3-FZD3,LRP6	absent	0			not in the list given
+embrace	none	key	WNT6-FZD3,LRP6	absent	0			not in the list given
+guide2pharma	none	string	WNT3-FZD3,LRP5	absent	0			not in the list given
+guide2pharma	none	string	WNT6-FZD3,LRP5	absent	0			not in the list given
+guide2pharma	none	string	WNT3-FZD3,LRP6	absent	0			not in the list given
+guide2pharma	none	string	WNT6-FZD3,LRP6	absent	0			not in the list given
+guide2pharma	none	key	WNT3-FZD3,LRP5	absent	0			not in the list given
+guide2pharma	none	key	WNT6-FZD3,LRP5	absent	0			not in the list given
+guide2pharma	none	key	WNT3-FZD3,LRP6	absent	0			not in the list given
+guide2pharma	none	key	WNT6-FZD3,LRP6	absent	0			not in the list given
+hpmr	none	string	WNT3-FZD3,LRP5	absent	0			not in the list given
+hpmr	none	string	WNT6-FZD3,LRP5	absent	0			not in the list given
+hpmr	none	string	WNT3-FZD3,LRP6	absent	0			not in the list given
+hpmr	none	string	WNT6-FZD3,LRP6	absent	0			not in the list given
+hpmr	none	key	WNT3-FZD3,LRP5	absent	0			not in the list given
+hpmr	none	key	WNT6-FZD3,LRP5	absent	0			not in the list given
+hpmr	none	key	WNT3-FZD3,LRP6	absent	0			not in the list given
+hpmr	none	key	WNT6-FZD3,LRP6	absent	0			not in the list given
+icellnet	none	string	WNT3-FZD3,LRP5	absent	0			not in the list given
+icellnet	none	string	WNT6-FZD3,LRP5	absent	0			not in the list given
+icellnet	none	string	WNT3-FZD3,LRP6	absent	0			not in the list given
+icellnet	none	string	WNT6-FZD3,LRP6	absent	0			not in the list given
+icellnet	none	key	WNT3-FZD3,LRP5	absent	0			not in the list given
+icellnet	none	key	WNT6-FZD3,LRP5	absent	0			not in the list given
+icellnet	none	key	WNT3-FZD3,LRP6	absent	0			not in the list given
+icellnet	none	key	WNT6-FZD3,LRP6	absent	0			not in the list given
+italk	none	string	WNT3-FZD3,LRP5	absent	0			not in the list given
+italk	none	string	WNT6-FZD3,LRP5	absent	0			not in the list given
+italk	none	string	WNT3-FZD3,LRP6	absent	0			not in the list given
+italk	none	string	WNT6-FZD3,LRP6	absent	0			not in the list given
+italk	none	key	WNT3-FZD3,LRP5	absent	0			not in the list given
+italk	none	key	WNT6-FZD3,LRP5	absent	0			not in the list given
+italk	none	key	WNT3-FZD3,LRP6	absent	0			not in the list given
+italk	none	key	WNT6-FZD3,LRP6	absent	0			not in the list given
+lrdb	none	string	WNT3-FZD3,LRP5	absent	0			not in the list given
+lrdb	none	string	WNT6-FZD3,LRP5	absent	0			not in the list given
+lrdb	none	string	WNT3-FZD3,LRP6	absent	0			not in the list given
+lrdb	none	string	WNT6-FZD3,LRP6	absent	0			not in the list given
+lrdb	none	key	WNT3-FZD3,LRP5	absent	0			not in the list given
+lrdb	none	key	WNT6-FZD3,LRP5	absent	0			not in the list given
+lrdb	none	key	WNT3-FZD3,LRP6	absent	0			not in the list given
+lrdb	none	key	WNT6-FZD3,LRP6	absent	0			not in the list given
+common_H	none	string	WNT3-FZD3,LRP5	absent	0			not in the list given
+common_H	none	string	WNT6-FZD3,LRP5	absent	0			not in the list given
+common_H	none	string	WNT3-FZD3,LRP6	absent	0			not in the list given
+common_H	none	string	WNT6-FZD3,LRP6	absent	0			not in the list given
+common_H	none	key	WNT3-FZD3,LRP5	absent	0			not in the list given
+common_H	none	key	WNT6-FZD3,LRP5	absent	0			not in the list given
+common_H	none	key	WNT3-FZD3,LRP6	absent	0			not in the list given
+common_H	none	key	WNT6-FZD3,LRP6	absent	0			not in the list given
+cellcall	as_run	string	WNT3-FZD3,LRP5	FZD3_LRP5|FZD3,LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+cellcall	as_run	string	WNT6-FZD3,LRP5	FZD3_LRP5|FZD3,LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+cellcall	as_run	string	WNT3-FZD3,LRP6	FZD3_LRP6|FZD3,LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellcall	as_run	string	WNT6-FZD3,LRP6	FZD3_LRP6|FZD3,LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellcall	as_run	key	WNT3-FZD3,LRP5	FZD3_LRP5|FZD3,LRP5	1	0.37411153	0.28252763	scored
+cellcall	as_run	key	WNT6-FZD3,LRP5	FZD3_LRP5|FZD3,LRP5	1	0.41553605	0.31789276	scored
+cellcall	as_run	key	WNT3-FZD3,LRP6	FZD3_LRP6|FZD3,LRP6	1	0.46452948	0.5007914	scored
+cellcall	as_run	key	WNT6-FZD3,LRP6	FZD3_LRP6|FZD3,LRP6	1	0.50784224	0.53615654	scored
+cellchatdb	as_run	string	WNT3-FZD3,LRP5	FZD3_LRP5|FZD3,LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+cellchatdb	as_run	string	WNT6-FZD3,LRP5	FZD3_LRP5|FZD3,LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+cellchatdb	as_run	string	WNT3-FZD3,LRP6	FZD3_LRP6|FZD3,LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellchatdb	as_run	string	WNT6-FZD3,LRP6	FZD3_LRP6|FZD3,LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellchatdb	as_run	key	WNT3-FZD3,LRP5	FZD3_LRP5|FZD3,LRP5	1	0.37411153	0.28252763	scored
+cellchatdb	as_run	key	WNT6-FZD3,LRP5	FZD3_LRP5|FZD3,LRP5	1	0.41553605	0.31789276	scored
+cellchatdb	as_run	key	WNT3-FZD3,LRP6	FZD3_LRP6|FZD3,LRP6	1	0.46452948	0.5007914	scored
+cellchatdb	as_run	key	WNT6-FZD3,LRP6	FZD3_LRP6|FZD3,LRP6	1	0.50784224	0.53615654	scored
+cellinker	as_run	string	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+cellinker	as_run	string	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+cellinker	as_run	string	WNT3-FZD3,LRP6	FZD3_LRP6|FZD3,LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellinker	as_run	string	WNT6-FZD3,LRP6	FZD3_LRP6|FZD3,LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellinker	as_run	key	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+cellinker	as_run	key	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+cellinker	as_run	key	WNT3-FZD3,LRP6	FZD3_LRP6|FZD3,LRP6	1	0.46452948	0.5007914	scored
+cellinker	as_run	key	WNT6-FZD3,LRP6	FZD3_LRP6|FZD3,LRP6	1	0.50784224	0.53615654	scored
+cellphonedb	as_run	string	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+cellphonedb	as_run	string	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+cellphonedb	as_run	string	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+cellphonedb	as_run	string	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+cellphonedb	as_run	key	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+cellphonedb	as_run	key	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+cellphonedb	as_run	key	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+cellphonedb	as_run	key	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+celltalkdb	as_run	string	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+celltalkdb	as_run	string	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+celltalkdb	as_run	string	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+celltalkdb	as_run	string	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+celltalkdb	as_run	key	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+celltalkdb	as_run	key	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+celltalkdb	as_run	key	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+celltalkdb	as_run	key	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+connectomedb2020	as_run	string	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+connectomedb2020	as_run	string	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+connectomedb2020	as_run	string	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+connectomedb2020	as_run	string	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+connectomedb2020	as_run	key	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+connectomedb2020	as_run	key	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+connectomedb2020	as_run	key	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+connectomedb2020	as_run	key	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+consensus	as_run	string	WNT3-FZD3,LRP5	FZD3_LRP5|FZD3,LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+consensus	as_run	string	WNT6-FZD3,LRP5	FZD3_LRP5|FZD3,LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+consensus	as_run	string	WNT3-FZD3,LRP6	FZD3_LRP6|FZD3,LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+consensus	as_run	string	WNT6-FZD3,LRP6	FZD3_LRP6|FZD3,LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+consensus	as_run	key	WNT3-FZD3,LRP5	FZD3_LRP5|FZD3,LRP5	1	0.37411153	0.28252763	scored
+consensus	as_run	key	WNT6-FZD3,LRP5	FZD3_LRP5|FZD3,LRP5	1	0.41553605	0.31789276	scored
+consensus	as_run	key	WNT3-FZD3,LRP6	FZD3_LRP6|FZD3,LRP6	1	0.46452948	0.5007914	scored
+consensus	as_run	key	WNT6-FZD3,LRP6	FZD3_LRP6|FZD3,LRP6	1	0.50784224	0.53615654	scored
+embrace	as_run	string	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+embrace	as_run	string	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+embrace	as_run	string	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+embrace	as_run	string	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+embrace	as_run	key	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+embrace	as_run	key	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+embrace	as_run	key	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+embrace	as_run	key	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+guide2pharma	as_run	string	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+guide2pharma	as_run	string	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+guide2pharma	as_run	string	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+guide2pharma	as_run	string	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+guide2pharma	as_run	key	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+guide2pharma	as_run	key	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+guide2pharma	as_run	key	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+guide2pharma	as_run	key	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+hpmr	as_run	string	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+hpmr	as_run	string	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+hpmr	as_run	string	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+hpmr	as_run	string	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+hpmr	as_run	key	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+hpmr	as_run	key	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+hpmr	as_run	key	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+hpmr	as_run	key	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+icellnet	as_run	string	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+icellnet	as_run	string	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+icellnet	as_run	string	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+icellnet	as_run	string	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+icellnet	as_run	key	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+icellnet	as_run	key	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+icellnet	as_run	key	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+icellnet	as_run	key	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+italk	as_run	string	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+italk	as_run	string	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+italk	as_run	string	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+italk	as_run	string	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+italk	as_run	key	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+italk	as_run	key	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+italk	as_run	key	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+italk	as_run	key	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+lrdb	as_run	string	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+lrdb	as_run	string	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+lrdb	as_run	string	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+lrdb	as_run	string	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+lrdb	as_run	key	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+lrdb	as_run	key	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+lrdb	as_run	key	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+lrdb	as_run	key	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+common_H	as_run	string	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+common_H	as_run	string	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+common_H	as_run	string	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+common_H	as_run	string	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+common_H	as_run	key	WNT3-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+common_H	as_run	key	WNT6-FZD3,LRP5	FZD3,LRP5	0			in the list as 'FZD3,LRP5', a single gene name LIANA does not find in the data; no output
+common_H	as_run	key	WNT3-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+common_H	as_run	key	WNT6-FZD3,LRP6	FZD3,LRP6	0			in the list as 'FZD3,LRP6', a single gene name LIANA does not find in the data; no output
+cellcall	normalized	string	WNT3-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+cellcall	normalized	string	WNT6-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+cellcall	normalized	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellcall	normalized	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellcall	normalized	key	WNT3-FZD3,LRP5	FZD3_LRP5	1	0.37411153	0.28252763	scored
+cellcall	normalized	key	WNT6-FZD3,LRP5	FZD3_LRP5	1	0.41553605	0.31789276	scored
+cellcall	normalized	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+cellcall	normalized	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored
+cellchatdb	normalized	string	WNT3-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+cellchatdb	normalized	string	WNT6-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+cellchatdb	normalized	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellchatdb	normalized	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellchatdb	normalized	key	WNT3-FZD3,LRP5	FZD3_LRP5	1	0.37411153	0.28252763	scored
+cellchatdb	normalized	key	WNT6-FZD3,LRP5	FZD3_LRP5	1	0.41553605	0.31789276	scored
+cellchatdb	normalized	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+cellchatdb	normalized	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored
+cellinker	normalized	string	WNT3-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+cellinker	normalized	string	WNT6-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+cellinker	normalized	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellinker	normalized	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellinker	normalized	key	WNT3-FZD3,LRP5	FZD3_LRP5	1	0.37411153	0.28252763	scored
+cellinker	normalized	key	WNT6-FZD3,LRP5	FZD3_LRP5	1	0.41553605	0.31789276	scored
+cellinker	normalized	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+cellinker	normalized	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored
+cellphonedb	normalized	string	WNT3-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+cellphonedb	normalized	string	WNT6-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+cellphonedb	normalized	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellphonedb	normalized	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+cellphonedb	normalized	key	WNT3-FZD3,LRP5	FZD3_LRP5	1	0.37411153	0.28252763	scored
+cellphonedb	normalized	key	WNT6-FZD3,LRP5	FZD3_LRP5	1	0.41553605	0.31789276	scored
+cellphonedb	normalized	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+cellphonedb	normalized	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored
+celltalkdb	normalized	string	WNT3-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+celltalkdb	normalized	string	WNT6-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+celltalkdb	normalized	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+celltalkdb	normalized	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+celltalkdb	normalized	key	WNT3-FZD3,LRP5	FZD3_LRP5	1	0.37411153	0.28252763	scored
+celltalkdb	normalized	key	WNT6-FZD3,LRP5	FZD3_LRP5	1	0.41553605	0.31789276	scored
+celltalkdb	normalized	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+celltalkdb	normalized	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored
+connectomedb2020	normalized	string	WNT3-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+connectomedb2020	normalized	string	WNT6-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+connectomedb2020	normalized	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+connectomedb2020	normalized	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+connectomedb2020	normalized	key	WNT3-FZD3,LRP5	FZD3_LRP5	1	0.37411153	0.28252763	scored
+connectomedb2020	normalized	key	WNT6-FZD3,LRP5	FZD3_LRP5	1	0.41553605	0.31789276	scored
+connectomedb2020	normalized	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+connectomedb2020	normalized	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored
+consensus	normalized	string	WNT3-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+consensus	normalized	string	WNT6-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+consensus	normalized	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+consensus	normalized	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+consensus	normalized	key	WNT3-FZD3,LRP5	FZD3_LRP5	1	0.37411153	0.28252763	scored
+consensus	normalized	key	WNT6-FZD3,LRP5	FZD3_LRP5	1	0.41553605	0.31789276	scored
+consensus	normalized	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+consensus	normalized	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored
+embrace	normalized	string	WNT3-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+embrace	normalized	string	WNT6-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+embrace	normalized	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+embrace	normalized	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+embrace	normalized	key	WNT3-FZD3,LRP5	FZD3_LRP5	1	0.37411153	0.28252763	scored
+embrace	normalized	key	WNT6-FZD3,LRP5	FZD3_LRP5	1	0.41553605	0.31789276	scored
+embrace	normalized	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+embrace	normalized	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored
+guide2pharma	normalized	string	WNT3-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+guide2pharma	normalized	string	WNT6-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+guide2pharma	normalized	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+guide2pharma	normalized	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+guide2pharma	normalized	key	WNT3-FZD3,LRP5	FZD3_LRP5	1	0.37411153	0.28252763	scored
+guide2pharma	normalized	key	WNT6-FZD3,LRP5	FZD3_LRP5	1	0.41553605	0.31789276	scored
+guide2pharma	normalized	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+guide2pharma	normalized	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored
+hpmr	normalized	string	WNT3-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+hpmr	normalized	string	WNT6-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+hpmr	normalized	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+hpmr	normalized	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+hpmr	normalized	key	WNT3-FZD3,LRP5	FZD3_LRP5	1	0.37411153	0.28252763	scored
+hpmr	normalized	key	WNT6-FZD3,LRP5	FZD3_LRP5	1	0.41553605	0.31789276	scored
+hpmr	normalized	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+hpmr	normalized	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored
+icellnet	normalized	string	WNT3-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+icellnet	normalized	string	WNT6-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+icellnet	normalized	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+icellnet	normalized	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+icellnet	normalized	key	WNT3-FZD3,LRP5	FZD3_LRP5	1	0.37411153	0.28252763	scored
+icellnet	normalized	key	WNT6-FZD3,LRP5	FZD3_LRP5	1	0.41553605	0.31789276	scored
+icellnet	normalized	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+icellnet	normalized	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored
+italk	normalized	string	WNT3-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+italk	normalized	string	WNT6-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+italk	normalized	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+italk	normalized	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+italk	normalized	key	WNT3-FZD3,LRP5	FZD3_LRP5	1	0.37411153	0.28252763	scored
+italk	normalized	key	WNT6-FZD3,LRP5	FZD3_LRP5	1	0.41553605	0.31789276	scored
+italk	normalized	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+italk	normalized	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored
+lrdb	normalized	string	WNT3-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+lrdb	normalized	string	WNT6-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+lrdb	normalized	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+lrdb	normalized	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+lrdb	normalized	key	WNT3-FZD3,LRP5	FZD3_LRP5	1	0.37411153	0.28252763	scored
+lrdb	normalized	key	WNT6-FZD3,LRP5	FZD3_LRP5	1	0.41553605	0.31789276	scored
+lrdb	normalized	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+lrdb	normalized	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored
+common_H	normalized	string	WNT3-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+common_H	normalized	string	WNT6-FZD3,LRP5	FZD3_LRP5	0			in the list as 'FZD3_LRP5'; no row with this name in the output (matched by composition under key matching)
+common_H	normalized	string	WNT3-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+common_H	normalized	string	WNT6-FZD3,LRP6	FZD3_LRP6	0			in the list as 'FZD3_LRP6'; no row with this name in the output (matched by composition under key matching)
+common_H	normalized	key	WNT3-FZD3,LRP5	FZD3_LRP5	1	0.37411153	0.28252763	scored
+common_H	normalized	key	WNT6-FZD3,LRP5	FZD3_LRP5	1	0.41553605	0.31789276	scored
+common_H	normalized	key	WNT3-FZD3,LRP6	FZD3_LRP6	1	0.46452948	0.5007914	scored
+common_H	normalized	key	WNT6-FZD3,LRP6	FZD3_LRP6	1	0.50784224	0.53615654	scored

@@ -130,14 +130,14 @@ def fig2():
 
 # ---------------- Figure 3: the testis literature benchmark ----------------
 def fig3():
-    t = pd.read_csv(T / "tx1_auc.tsv", sep="\t")
+    t = pd.read_csv(T / "tx1_auc_primary.tsv", sep="\t")
     g = t[(t.score_col == "lrscore") & (t.tf_term == "none") & (t.eval_set == "orig") & (t.resource != "common_H")]
     w = g.pivot(index="resource", columns="supplemented", values="auc").rename(columns={False: "as_distributed", True: "evaluated_pairs_added"})
     L = pd.read_csv(T / "leakage_ledger.tsv", sep="\t")
     src(L, "fig3_a", index=False); src(w, "fig3_b")
     fig, ax = plt.subplots(1, 2, figsize=(W, 62 * MM), layout="constrained", gridspec_kw={"width_ratios": [1.9, 1]})
     a = ax[0]; papers = [("CellCall2021", "CellCall (2021)"), ("DeepCCI2023", "DeepCCI (2023)"), ("TFActProfiler2026", "TFActProfiler (2026)")]
-    routes = [("A", "labels\nreused for\ntraining"), ("B", "labels and\ninputs from\none source"), ("C", "truth from\nmethods'\noutputs"),
+    routes = [("A", "labels\nreused for\ntraining"), ("B", "labels and\ninputs from\none source"), ("C", "evaluated\npairs chosen\nfrom outputs"),
               ("D_listed", "evaluated\npairs already\nin the list"), ("D_common", "one list\ngiven to\nall methods"), ("D_added", "evaluated\npairs added\nto lists")]
     NR = len(routes)
     col = {"confirmed": C["verm"], "unresolved": C["lgrey"], "ruled_out": C["green"]}
@@ -202,9 +202,9 @@ def fig5():
     pf = pd.read_csv(T / "pilot_db_feature.tsv", sep="\t")
     pname = {"liu999": "original panel (999)", "union": "full panel (2,099)", "union_h": "full panel, shared pairs (211)", "common_h": "original panel,\nshared pairs (153)"}
     pts = pd.DataFrame({"panel": pf.panel.map(pname).fillna(pf.panel), "gain_own_list": pf.dN, "gain_shared_list": pf.dH})
-    d = pd.read_csv(T / "tx1_db_feature.tsv", sep="\t"); d = d[(d.score_col == "lrscore") & (d.tf_net == "TFActProfiler")].copy()
-    lab = {(True, "orig"): "added; as in original code", (True, "fixed_path"): "added; fixed set with TF path", (True, "fixed159"): "added; 159 labelled pairs",
-           (False, "orig"): "not added; as in original code", (False, "fixed_path"): "not added; fixed set with TF path", (False, "fixed159"): "not added; 159 labelled pairs"}
+    d = pd.read_csv(T / "tx1_db_feature_primary.tsv", sep="\t"); d = d[(d.score_col == "lrscore") & (d.tf_net == "TFActProfiler")].copy()
+    lab = {(True, "orig"): "added; as in released code", (True, "fixed_path"): "added; fixed set with TF path", (True, "fixed159"): "added; 159 labelled pairs",
+           (False, "orig"): "not added; as in released code", (False, "fixed_path"): "not added; fixed set with TF path", (False, "fixed159"): "not added; 159 labelled pairs"}
     d["condition"] = [lab[(str(s) == "True", e)] for s, e in zip(d.supplemented, d.eval_set)]
     d = d.sort_values(["supplemented", "eval_set"])
     src(pts, "fig5_a", index=False); src(d[["condition", "dN_median", "dN_min", "dN_max"]], "fig5_b", index=False)
@@ -273,9 +273,9 @@ def fig6():
 # ---------------- Figure 7: what the benchmarks reward ----------------
 def fig7():
     from scipy.stats import spearmanr
-    cov = pd.read_csv(T / "tx1_resource_coverage.tsv", sep="\t").set_index("resource")
-    t = pd.read_csv(T / "tx1_auc.tsv", sep="\t"); t = t[(t.score_col == "lrscore") & (t.resource != "common_H") & (t.tf_term == "none")]
-    ES = [("orig", "as in original code (467–3,288 pairs per list)", C["blue"], "o"),
+    cov = pd.read_csv(T / "tx1_resource_coverage_key.tsv", sep="\t").set_index("resource")
+    t = pd.read_csv(T / "tx1_auc_primary.tsv", sep="\t"); t = t[(t.score_col == "lrscore") & (t.resource != "common_H") & (t.tf_term == "none")]
+    ES = [("orig", "as in released code (467–3,284 pairs per list)", C["blue"], "o"),
           ("fixed159", "fixed: 159 labelled pairs", C["orange"], "s"), ("fixed_path", "fixed: 101 pairs with a TF path", C["green"], "D")]
     rows, stats = [], []
     for es, _, _, _ in ES:
@@ -290,7 +290,7 @@ def fig7():
                           n_lists_coverage=len(d), n_lists_distance=len(o)))
     a_df = pd.concat(rows, ignore_index=True); st = pd.DataFrame(stats).set_index("eval_set")
     pf = pd.read_csv(T / "pilot_db_feature.tsv", sep="\t")
-    tf = pd.read_csv(T / "tx1_db_feature.tsv", sep="\t"); tf = tf[(tf.score_col == "lrscore") & (tf.tf_net == "TFActProfiler")]
+    tf = pd.read_csv(T / "tx1_db_feature_primary.tsv", sep="\t"); tf = tf[(tf.score_col == "lrscore") & (tf.tf_net == "TFActProfiler")]
     cx = pd.read_csv(T / "cx1_concordance.tsv", sep="\t"); cx = cx[cx.status == "ok"]
     w = cx.pivot_table(index=["scope", "resource"], columns="rule", values="concordance", aggfunc="mean"); w["d"] = w.ON - w.OFF
     dH_cx = w.loc["common", "d"].mean()   # 0 by construction: the 25 cytokines in the shared scope have no multi-subunit receptor
@@ -298,6 +298,7 @@ def fig7():
     c_rows += [dict(component="transcription-factor term", case=f"{'added' if s_ else 'not added'} / {e}", gain_own=r.dN_median, gain_shared=r.dH) for r, s_, e in zip(tf.itertuples(), tf.supplemented, tf.eval_set)]
     c_rows += [dict(component="multimer rule (cytokine)", case=RES.get(res, res), gain_own=w.loc[("native", res), "d"], gain_shared=dH_cx) for res in w.loc["native"].index]
     c_df = pd.DataFrame(c_rows)
+    c_df = c_df[c_df.gain_shared.notna()].reset_index(drop=True)   # released-code set, pairs not added: the 10-pair list leaves one class only
     # Which cases estimate the effect of the component with the evaluation set held fixed?
     c_df["comparison"] = "evaluation set fixed"
     tfm = c_df.component == "transcription-factor term"
@@ -315,7 +316,7 @@ def fig7():
         a.scatter([1.04 + 0.025 * [e for e, *_ in ES].index(es)] * len(d), d.auc_pairs_added, facecolor="none", edgecolor=col, marker=mk, s=14, lw=0.7, zorder=3)
     a.axhline(0.5, color=C["grey"], lw=0.6, ls=":"); a.axvline(1.0, color=C["lgrey"], lw=0.5)
     a.text(1.065, 0.31, "pairs\nadded", ha="center", fontsize=6, color=C["grey"])
-    a.set_xlim(0.1, 1.12); a.set_ylim(0.15, 0.85)
+    a.set_xlim(0.1, 1.12); a.set_ylim(0.15, 0.88)
     a.set_xlabel("fraction of the 159 labelled pairs in the list"); a.set_ylabel("AUROC (no transcription-factor term)"); a.set_title("Coverage and\nperformance")
     label(a, "a", dx=-0.28)
     fig.legend(handles=hs, loc="outside lower left", ncol=1, fontsize=5.8,

@@ -1,8 +1,9 @@
 """Inputs for the required scatter plots (§10/§11): resource distance and labelled-pair coverage per TX1 resource."""
+import os as _os; _REPO = _os.environ.get("RBA3_REPO", "/home/ubuntu/rba-experiments3"); _DATA = _os.environ.get("RBA3_DATA_ROOT", "/data/rba3")  # configurable roots
 import sys, pandas as pd, liana as li
-sys.path.insert(0, "/home/ubuntu/rba-experiments3/scripts/testis")
+sys.path.insert(0, f"{_REPO}/scripts/testis")
 from tx1_run import RES, load_prior
-R = "/home/ubuntu/rba-experiments3"
+R = f"{_REPO}"
 pr = load_prior(); lab = set(zip(pr.ligand, pr.receptor)); pos = set(zip(pr[pr.literature == 1].ligand, pr[pr.literature == 1].receptor))
 rs = {r: set(zip(*li.rs.select_resource(r)[["ligand", "receptor"]].drop_duplicates().T.values)) for r in RES}
 ref = rs["cellcall"]; rows = []

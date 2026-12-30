@@ -1,0 +1,15 @@
+panel	exclusion	tail	n_pairs	tail_k	rows_only_in_name_version	rows_only_in_key_version
+original_999	none	10%	999	99		
+original_999	name_not_in_either_list	10%	803	80		
+original_999	name_not_in_either_list	unreduced size	803	99		
+original_999	key_not_in_either_list	10%	795	79		
+original_999	key_not_in_either_list	unreduced size	795	99		
+original_999	restricted_to_shared_by_name	10%	153	15	0.0	0.0
+original_999	restricted_to_shared_by_key	10%	153	15	0.0	0.0
+recomputed_2099	none	10%	2099	209		
+recomputed_2099	name_not_in_either_list	10%	1903	190		
+recomputed_2099	name_not_in_either_list	unreduced size	1903	209		
+recomputed_2099	key_not_in_either_list	10%	1895	189		
+recomputed_2099	key_not_in_either_list	unreduced size	1895	209		
+recomputed_2099	restricted_to_shared_by_name	10%	211	21	0.0	0.0
+recomputed_2099	restricted_to_shared_by_key	10%	211	21	0.0	0.0

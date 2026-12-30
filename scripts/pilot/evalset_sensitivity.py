@@ -15,14 +15,15 @@ The scoring function below is an independent re-implementation; it is checked ag
 near/far cell-type classes are checked against an exact minimum within-group-sum-of-squares split into 3 groups.
 Run: /data/conda/envs/rba3-py/bin/python -I scripts/pilot/evalset_sensitivity.py
 """
+import os as _os; _REPO = _os.environ.get("RBA3_REPO", "/home/ubuntu/rba-experiments3"); _DATA = _os.environ.get("RBA3_DATA_ROOT", "/data/rba3")  # configurable roots
 import contextlib, io, itertools, pickle, re, sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[2]; T = REPO / "results/tables"
-Z = Path("/data/rba3/raw/liu2022_zenodo/extract/laputaliu-CCI_evaluation-8630647")
-A3 = Z / "example_data/ST_A3_GSM4797918"; RUNS = Path("/data/rba3/runs"); DB = Path("/data/rba3/processed/db")
+Z = Path(f"{_DATA}/raw/liu2022_zenodo/extract/laputaliu-CCI_evaluation-8630647")
+A3 = Z / "example_data/ST_A3_GSM4797918"; RUNS = Path(f"{_DATA}/runs"); DB = Path(f"{_DATA}/processed/db")
 RUN = {"cc_full": "pilotA3_cc_native_triMean", "cc_mono": "pilotA3_cc_ccmono_triMean", "cc_b": "pilotA3_cc_scsrdb_triMean",
        "cc_h": "pilotA3_cc_common_triMean", "scsr_b": "pilotA3_scsr_native", "scsr_mono": "pilotA3_scsr_ccmono", "scsr_h": "pilotA3_scsr_common"}
 
@@ -117,7 +118,7 @@ def main():
     n_near = sum(k in near for k in ct_keys); n_far = sum(k in far for k in ct_keys)
 
     d999 = pd.read_csv(A3 / "data/ip_dis_sinkhorn2/ip_distance_all.tsv", sep="\t", index_col=0)
-    du = pd.read_csv("/data/rba3/processed/liuA3_drat/union_seed1.tsv", sep="\t", index_col=0); du = du[~du.index.duplicated()]
+    du = pd.read_csv(f"{_DATA}/processed/liuA3_drat/union_seed1.tsv", sep="\t", index_col=0); du = du[~du.index.duplicated()]
     panels = {"original_999": d999, "recomputed_2099": du}
     excl_rows, set_rows, score_rows, match_rows = [], [], [], []
     excl = {}

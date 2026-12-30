@@ -34,8 +34,24 @@ want = {
     "strict starting difference": f"{u.loc['mono', 'N_gap']:.3f}", "method part": f"{u.loc['mono', 'M_gap']:.3f}", "list part": f"{u.loc['mono', 'D_gap']:.3f}",
     "native difference": f"{u.loc['full', 'N_gap']:.3f}", "shared-list difference": f"{abs(u.loc['full', 'H_gap']):.3f}",
     "CellChat full minus subset": f"{abs(u.loc['full', 'S_Aa'] - u.loc['mono', 'S_Aa']):.3f}",
+    "panels without list, no supplement exists": f(sc.no_list_no_supplement_exists + sp.no_list_no_supplement_exists),
+    "panels without list, total": f(sc.panels_no_list_stated + sp.panels_no_list_stated),
+    "panels recoded in third pass": f(len(pd.read_csv(T / "between_scope_recheck_changes.tsv", sep="\t"))),
 }
-stale = ["24.5% were", "222 (24.5%)", "222 件", "22 did not state", "うち 22 報", "106 of", "83 panels", "939", "930 claims", "930 件", "1,018", "1,008", "0.180", "25.9%", "25.7%", "26.2%", "63 peer", "63 報", "342", "199 eligible", "199 報"]
+kg = pd.read_csv(T / "pilot_keys_gaps.tsv", sep="\t"); st = pd.read_csv(T / "tx1_steps.tsv", sep="\t"); cc = pd.read_csv(T / "tx1_ceiling_check.tsv", sep="\t")
+kgi = kg.set_index(["panel", "exclusion", "tail", "matching"]); s4 = st[st.step.str.startswith("4")].set_index(["eval_set", "pairs"])
+want.update({
+    "original panel native by key": f"{kgi.loc[('original_999', 'none', '10%', 'key'), 'released_gap']:.3f}",
+    "full panel native by key": f"{kgi.loc[('recomputed_2099', 'none', '10%', 'key'), 'native_gap_full']:.3f}",
+    "full panel strict by key": f"{kgi.loc[('recomputed_2099', 'none', '10%', 'key'), 'strict_native_gap']:.3f}",
+    "testis AUROC before addition, 159": f"{s4.loc[('fixed159', 'not added'), 'auc_no_tf_median']:.2f}",
+    "testis AUROC after addition, 159": f"{s4.loc[('fixed159', 'added'), 'auc_no_tf_median']:.2f}",
+    "testis TF change before addition, 159": f"{abs(s4.loc[('fixed159', 'not added'), 'dTF_median']):.3f}",
+    "testis TF change after addition, 159": f"{abs(s4.loc[('fixed159', 'added'), 'dTF_median']):.3f}",
+    "testis TF change before addition, 101": f"{abs(s4.loc[('fixed101', 'not added'), 'dTF_median']):.3f}",
+    "testis TF change after addition, 101": f"{abs(s4.loc[('fixed101', 'added'), 'dTF_median']):.3f}",
+})
+stale = ["24.5% were", "222 (24.5%)", "222 件", "23 did not state", "うち 23 報", "68 panels", "107 panels", "175 panels", "175 パネル", "0.62 to 0.73", "0.62 から 0.73", "+0.077 to", "0.174", "3,288", "691 pairs", "691 対", "14 cases", "14 事例", "truth defined from", "83 panels", "939", "930 claims", "930 件", "1,018", "1,008", "0.180", "25.9%", "25.7%", "26.2%", "63 peer", "63 報", "342", "199 eligible", "199 報"]
 def text_of(p):
     if p.suffix == ".docx": return subprocess.run(["/data/conda/envs/rba3-doc/bin/pandoc", str(p), "-t", "plain", "--wrap=none"], capture_output=True, text=True, check=True).stdout
     return p.read_text()

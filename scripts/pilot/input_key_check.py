@@ -6,10 +6,11 @@
    distributed by Liu et al. (cc_ip_multi_split.tsv) extended with SingleCellSignalR's LRdb pairs; compare it with the
    union of the lists actually injected, and count the pairs with a computable distance ratio.
 Writes results/tables/pilot_input_keys.tsv (run pairs) and results/tables/pilot_panel_definitions.tsv."""
+import os as _os; _REPO = _os.environ.get("RBA3_REPO", "/home/ubuntu/rba-experiments3"); _DATA = _os.environ.get("RBA3_DATA_ROOT", "/data/rba3")  # configurable roots
 from pathlib import Path
 import pandas as pd
-RUNS = Path("/data/rba3/runs"); DB = Path("/data/rba3/processed/db"); T = Path("/home/ubuntu/rba-experiments3/results/tables")
-Z = Path("/data/rba3/raw/liu2022_zenodo/extract/laputaliu-CCI_evaluation-8630647")
+RUNS = Path(f"{_DATA}/runs"); DB = Path(f"{_DATA}/processed/db"); T = Path(f"{_REPO}/results/tables")
+Z = Path(f"{_DATA}/raw/liu2022_zenodo/extract/laputaliu-CCI_evaluation-8630647")
 keys = lambda r: set((RUNS / r / "injected_raw_keys.txt").read_text().split("\n")) - {""}
 pairs = [("CellChat list, single-protein subset (list a, strict)", "pilotA3_cc_ccmono_triMean", "pilotA3_scsr_ccmono"),
          ("SingleCellSignalR LRdb (list b)", "pilotA3_cc_scsrdb_triMean", "pilotA3_scsr_native"),
@@ -26,7 +27,7 @@ cc = pd.read_csv(DB / "cellchat_v1.tsv", sep="\t"); mono = pd.read_csv(DB / "cel
 sc = pd.read_csv(DB / "scsr_v1.tsv", sep="\t"); h = pd.read_csv(DB / "common_mono_cc_scsr.tsv", sep="\t")
 liu_cc = pd.read_csv(Z / "cci_database/cc_ip_multi_split.tsv", sep="\t", index_col=0)
 liu_d = pd.read_csv(Z / "example_data/ST_A3_GSM4797918/data/ip_dis_sinkhorn2/ip_distance_all.tsv", sep="\t")
-un = pd.read_csv("/data/rba3/processed/liuA3_drat/union_seed1.tsv", sep="\t")
+un = pd.read_csv(f"{_DATA}/processed/liuA3_drat/union_seed1.tsv", sep="\t")
 name2key = dict(zip(cc.interaction_name_2, cc.key)); name2key.update(dict(zip(sc.interaction_name_2, sc.key)))
 cand = set(liu_cc.interaction_name_2) | set(sc.interaction_name_2)
 inj_names = set(cc.interaction_name_2) | set(sc.interaction_name_2)

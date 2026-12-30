@@ -3,12 +3,11 @@ CellChat trimean	liu999	0.07465482939003668	-0.059926724783790464	evaluation set
 CellChat trimean	common_h	0.19464003163048393	0.1506632732682931	evaluation set fixed
 CellChat trimean	union	0.034914610801042835	-0.09684016822956848	evaluation set fixed
 CellChat trimean	union_h	-0.010656678587983637	-0.024023822769780656	evaluation set fixed
-transcription-factor term	not added / fixed159	0.07681962025316458	0.17729430379746836	shared list of 10 pairs
-transcription-factor term	not added / fixed_path	-0.0025062656641604564	0.04344193817878028	shared list of 10 pairs
-transcription-factor term	not added / orig	0.006150155154882875	0.043907778979267675	shared list of 10 pairs; evaluation set changes with the term
-transcription-factor term	added / fixed159	-0.020253164556962022	-0.023575949367088622	lists identical after the addition
+transcription-factor term	not added / fixed159	-0.009651898734177267	0.006249999999999978	shared list of 10 pairs
+transcription-factor term	not added / fixed_path	-0.03049289891395157	0.0	shared list of 10 pairs
+transcription-factor term	added / fixed159	-0.0539556962025316	-0.0539556962025316	lists identical after the addition
 transcription-factor term	added / fixed_path	-0.07685881370091896	-0.07685881370091896	lists identical after the addition
-transcription-factor term	added / orig	-0.03250788474312316	-0.09598230920265172	lists identical after the addition; evaluation set changes with the term
+transcription-factor term	added / orig	-0.06930636127499279	-0.13075606156697595	lists identical after the addition; evaluation set changes with the term
 multimer rule (cytokine)	CellChatDB	0.009717518503983502	0.0	shared-list gain zero by construction
 multimer rule (cytokine)	CellPhoneDB	0.00034157473219087464	0.0	shared-list gain zero by construction
 multimer rule (cytokine)	LIANA consensus	0.008915262011237213	0.0	shared-list gain zero by construction

@@ -22,9 +22,10 @@ Rules (analysis_plan §3)
     native_and_shared_panels   both kinds, in different panels (a panel stated for some methods only is not the native kind)
 Outputs: ledger/ft_between_papers_resolved.tsv, ft_between_panels_resolved.tsv, ft_between_paper_dbclass.tsv,
   ledger/ft_between_papers_strata.tsv, between_counts.tsv (long: stratum x layer x origin), between_omission_summary.tsv."""
+import os as _os; _REPO = _os.environ.get("RBA3_REPO", "/home/ubuntu/rba-experiments3"); _DATA = _os.environ.get("RBA3_DATA_ROOT", "/data/rba3")  # configurable roots
 import glob
 import numpy as np, pandas as pd
-R = "/home/ubuntu/rba-experiments3/results/tables"; K = f"{R}/ledger/recheck"
+R = f"{_REPO}/results/tables"; K = f"{R}/ledger/recheck"
 rd = lambda f: pd.read_csv(f, sep="\t", dtype=str)
 P0, Q0 = rd(f"{R}/ledger/ft_between_papers.tsv"), rd(f"{R}/ledger/ft_between_panels.tsv")
 assert not P0.pmid.duplicated().any() and not Q0.duplicated(["pmid", "panel_id"]).any()
@@ -53,6 +54,11 @@ def stratum(r):
     if r.version_class == "preprint" and not r.published_checked_posthoc: return "published_unverified"
     return "main"
 P["stratum"] = P.apply(stratum, axis=1)
+# A014: versions of one study (records are kept; a study is counted once within a stratum)
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from versions import study_roles
+_vr = study_roles("comparison", P.drop_duplicates("pmid").set_index("pmid").stratum)
+P["study_id"] = P.pmid.map(_vr.study_id); P["version_role"] = P.pmid.map(_vr.version_role)
 assert unver <= set(P[P.stratum.isin(["published_unverified", "preprint_or_other"])].pmid), unver
 
 # ---- panels
@@ -82,9 +88,38 @@ Q["db_setting_std"] = Q.db_setting_strict.fillna(Q.db_setting_std)
 Q["reaudited"] = Q.db_setting_strict.notna()
 # scope of the material behind a panel without a stated pair list: supplement checked / not checked / not recorded
 sup = Q.pmid.map(P.set_index("pmid").supp_checked).fillna("unknown")
-sup = np.where(Q.reaudited, Q.supp_checked_now.replace({"not_retrievable": "no"}), sup)
+sup = pd.Series(np.where(Q.reaudited, Q.supp_checked_now.replace({"not_retrievable": "no"}), sup), index=Q.index)
 NOLIST = ["unknown", "gene_restriction_only"]
-Q["unknown_scope"] = np.where(Q.db_setting_std.isin(NOLIST), pd.Series(sup, index=Q.index).map({"yes": "checked_main_and_supp", "no": "supp_not_checked", "unknown": "supp_check_not_recorded"}), None)
+
+# ---- A014: papers with no stated list and no recorded supplement check: supplement and code obtained where possible
+SC = pd.concat([rd(f) for f in sorted(glob.glob(f"{R}/ledger/recheck3/scope_audit_*.tsv"))], ignore_index=True)
+assert not SC.duplicated(["pmid", "panel_id"]).any() and set(SC.db_setting_strict) <= STRICT, set(SC.db_setting_strict) - STRICT
+# a command line that passes no list is not a statement that the method's own list was used: SRTsim stays 'rest not stated'
+srt = (SC.pmid == "36869394") & (SC.db_setting_strict == "partial_some_native")
+SC.loc[srt, "db_setting_strict"] = "shared_some_rest_unknown"; SC.loc[srt, "candidate_lr_pre"] = "same_some_rest_not_stated"
+SC.loc[srt, "strict_reason"] = SC.loc[srt, "strict_reason"].fillna("") + " [Coded 'rest not stated': the released call of the other method passes no list, which is not a statement of the list used.]"
+SCi = SC.set_index(["pmid", "panel_id"]); qi = pd.MultiIndex.from_frame(Q[["pmid", "panel_id"]]); hit = qi.isin(SCi.index)
+assert hit.sum() == len(SC), "a rechecked panel is not in the ledger"
+assert Q.loc[hit, "db_setting_std"].isin(NOLIST).all(), "the scope recheck covers only panels without a stated list"
+Q["scope_rechecked"] = hit; Q["db_setting_before_scope_recheck"] = Q.db_setting_std
+for c_new, c_old in [("db_setting_strict", "db_setting_std"), ("gene_set_restriction", "gene_set_restriction"), ("candidate_lr_pre", "candidate_lr_pre"), ("eval_set_post", "eval_set_post"),
+                     ("per_method_inputs", "per_method_inputs"), ("strict_reason", "strict_reason"), ("strict_evidence_location", "strict_evidence_location"),
+                     ("strict_evidence_quote", "strict_evidence_quote"), ("sources_checked", "strict_sources_checked")]:
+    Q.loc[hit, c_old] = SCi[c_new].reindex(qi[hit]).values
+for c in ["supp_read", "code_read"]: Q[c] = None; Q.loc[hit, c] = SCi[c].reindex(qi[hit]).values
+Q.loc[hit, "db_setting_strict"] = Q.loc[hit, "db_setting_std"]
+sup[hit] = Q.loc[hit, "supp_read"].map({"yes": "yes", "none_exists": "none", "not_applicable": "none", "not_retrievable": "no"}).fillna("no")
+# ---- A014: side-by-side panels: what the paper reports vs what released material demonstrates; truth source vs fixed evaluation set
+SB = rd(f"{R}/ledger/recheck3/side_by_side_evidence.tsv").set_index(["pmid", "panel_id"]); hb = qi.isin(SB.index); assert hb.sum() == len(SB)
+assert (Q.loc[hb, "db_setting_std"] == "N_and_H_side_by_side").all()
+for c in ["injected_pairs_identity", "truth_independent_of_outputs", "eval_set_fixed_across_methods", "fig_specific_script", "run_conditions"]:
+    Q[c] = None; Q.loc[hb, c] = SB[c].reindex(qi[hb]).str.split(" ").str[0].str.rstrip(";,").values
+Q.loc[hb, "side_by_side_evidence"] = (SB.injected_evidence.fillna("") + " | evaluation set: " + SB.eval_set_evidence.fillna("")).reindex(qi[hb]).values
+# ESICCC Fig. 11: no script for the figure is released; the evaluation code of the main benchmark scores each method's own predicted rows.
+# The evaluation set of the figure itself is therefore not stated (it was 'fixed_external', which no source supports).
+es = hb & (Q.pmid == "37827697"); assert es.sum() == 2
+Q.loc[es, "eval_set_post"] = "not_stated"
+Q["unknown_scope"] = np.where(Q.db_setting_std.isin(NOLIST), sup.map({"yes": "checked_main_and_supp", "none": "no_supplement_exists", "no": "supp_not_checked", "unknown": "supp_check_not_recorded"}), None)
 Q.loc[Q.db_setting_std.isin(NOLIST) & (Q.stratum == "abstract_only"), "unknown_scope"] = "abstract_only"
 assert Q[Q.db_setting_std.isin(NOLIST)].unknown_scope.notna().all()
 
@@ -115,10 +150,19 @@ for st in ["main", "published_unverified", "preprint_or_other", "abstract_only",
             if not len(q): continue
             pc = q.groupby("pmid").db_setting_std.apply(cls)
             r = dict(stratum=st, input_layer=ly, origin=og, n_papers=q.pmid.nunique(), n_panels=len(q))
+            _role = P.drop_duplicates("pmid").set_index("pmid").version_role.reindex(q.pmid.unique())
+            r["n_studies"] = int((_role != "earlier_version_same_stratum").sum()); r["n_records_with_version_in_higher_stratum"] = int((_role == "version_in_higher_stratum").sum())
+            r["n_panels_one_record_per_study"] = int((q.pmid.map(_role) != "earlier_version_same_stratum").sum())
             for k in ["unknown", "gene_restriction_only", "H_pre", "N_native", "mixed_H_and_P", "partial_some_native", "shared_some_rest_unknown", "one_side_superset", "N_and_H_side_by_side", "P_post"]: r[f"panels_{k}"] = int((q.db_setting_std == k).sum())
             nl = q[q.db_setting_std.isin(NOLIST)]; r["panels_no_list_stated"] = len(nl)
-            for k in ["checked_main_and_supp", "supp_not_checked", "supp_check_not_recorded", "abstract_only"]: r[f"no_list_{k}"] = int((nl.unknown_scope == k).sum())
-            r["panels_reaudited"] = int(q.reaudited.sum()); r["panels_changed_by_reaudit"] = int((q.db_setting_std != q.db_setting_before_reaudit).sum())
+            for k in ["checked_main_and_supp", "no_supplement_exists", "supp_not_checked", "supp_check_not_recorded", "abstract_only"]: r[f"no_list_{k}"] = int((nl.unknown_scope == k).sum())
+            r["panels_reaudited"] = int(q.reaudited.sum()); r["panels_changed_by_reaudit"] = int((q.db_setting_before_scope_recheck != q.db_setting_before_reaudit).sum())
+            r["panels_scope_rechecked"] = int(q.scope_rechecked.sum()); r["panels_changed_by_scope_recheck"] = int((q.db_setting_std != q.db_setting_before_scope_recheck).sum())
+            ns = q[q.pmid.isin(pc.index[pc == "not_stated"])].groupby("pmid").unknown_scope.agg(lambda s: set(s))
+            r["not_stated_papers_supp_checked_all_panels"] = sum(bool((lambda s: s <= {"checked_main_and_supp"})(s)) for s in ns)
+            r["not_stated_papers_no_supplement_exists"] = sum(bool((lambda s: s <= {"checked_main_and_supp", "no_supplement_exists"} and "no_supplement_exists" in s)(s)) for s in ns)
+            r["not_stated_papers_supp_not_checked_some_panel"] = sum(bool((lambda s: "supp_not_checked" in s)(s)) for s in ns)
+            r["not_stated_papers_check_not_recorded_some_panel"] = sum(bool((lambda s: "supp_check_not_recorded" in s and "supp_not_checked" not in s)(s)) for s in ns)
             for k in ["not_stated", "shared_pre_all", "shared_pre_stated", "shared_post_or_mixed", "native_or_partial", "native_and_shared_panels", "side_by_side"]: r[f"papers_{k}"] = int((pc == k).sum())
             rows.append(r)
             if og == "all" and st != "all_eligible": pcs.append(pc.rename("paper_db_class").reset_index().assign(stratum=st, input_layer=ly))
@@ -126,7 +170,10 @@ out = pd.DataFrame(rows)
 out.to_csv(f"{R}/between_counts.tsv", sep="\t", index=False)
 pd.concat(pcs).to_csv(f"{R}/ledger/ft_between_paper_dbclass.tsv", sep="\t", index=False)
 Po.groupby(["eligible_between", "layer"]).size().rename("n_papers").reset_index().to_csv(f"{R}/between_omission_summary.tsv", sep="\t", index=False)
-ch = Q[Q.db_setting_std != Q.db_setting_before_reaudit][["pmid", "panel_id", "stratum", "input_layer", "methods_compared", "db_setting_before_reaudit", "db_setting_std", "per_method_inputs", "gene_set_restriction", "candidate_lr_pre", "eval_set_post", "strict_reason", "strict_evidence_location", "strict_evidence_quote", "strict_sources_checked"]]
+ch2 = Q[Q.db_setting_std != Q.db_setting_before_scope_recheck][["pmid", "panel_id", "stratum", "input_layer", "methods_compared", "db_setting_before_scope_recheck", "db_setting_std", "per_method_inputs", "candidate_lr_pre", "eval_set_post", "supp_read", "code_read", "strict_reason", "strict_evidence_location", "strict_evidence_quote", "strict_sources_checked"]]
+ch2.to_csv(f"{R}/between_scope_recheck_changes.tsv", sep="\t", index=False)
+print("scope recheck: panels", int(Q.scope_rechecked.sum()), "| changed:", len(ch2), ch2.db_setting_std.value_counts().to_dict())
+ch = Q[Q.db_setting_before_scope_recheck != Q.db_setting_before_reaudit].assign(db_setting_std=lambda d: d.db_setting_before_scope_recheck)[["pmid", "panel_id", "stratum", "input_layer", "methods_compared", "db_setting_before_reaudit", "db_setting_std", "per_method_inputs", "gene_set_restriction", "candidate_lr_pre", "eval_set_post", "strict_reason", "strict_evidence_location", "strict_evidence_quote", "strict_sources_checked"]]
 ch.to_csv(f"{R}/between_reaudit_changes.tsv", sep="\t", index=False)
 print("re-audited panels:", int(Q.reaudited.sum()), "| changed:", len(ch), "|", pd.crosstab(ch.db_setting_before_reaudit, ch.db_setting_std).to_string())
 print("search-and-screening records:", len(P0), "| abstract only:", int(P0.fulltext_source.fillna('').str.contains('abstract', case=False).sum()),

@@ -9,6 +9,7 @@ Panels:
 Run: /data/conda/envs/rba3-py/bin/python -I scripts/pilot/pilot_eval.py
 Out: results/tables/pilot_runs.tsv, results/tables/pilot_db_cross.tsv, results/tables/pilot_db_feature.tsv
 """
+import os as _os; _REPO = _os.environ.get("RBA3_REPO", "/home/ubuntu/rba-experiments3"); _DATA = _os.environ.get("RBA3_DATA_ROOT", "/data/rba3")  # configurable roots
 import io, contextlib, hashlib, pickle, sys
 from pathlib import Path
 import numpy as np
@@ -18,14 +19,14 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "scripts"))
 from rba3.metrics import gap_decomposition, db_feature, jaccard_distance  # noqa: E402
 
-Z = Path("/data/rba3/raw/liu2022_zenodo/extract/laputaliu-CCI_evaluation-8630647")
+Z = Path(f"{_DATA}/raw/liu2022_zenodo/extract/laputaliu-CCI_evaluation-8630647")
 sys.path.insert(0, str(Z / "scripts"))
 import matplotlib; matplotlib.use("Agg")  # noqa: E401
 import extract_tool_results as etr  # noqa: E402
 
 A3 = Z / "example_data/ST_A3_GSM4797918"
-RUNS = Path("/data/rba3/runs")
-DB = Path("/data/rba3/processed/db")
+RUNS = Path(f"{_DATA}/runs")
+DB = Path(f"{_DATA}/processed/db")
 
 RUNSPEC = {  # run_id: (method, db_condition, db_id, feature_state)
     "pilotA3_cc_native_triMean": ("CellChat", "N", "cellchat_v1.0.0", "triMean"),
@@ -84,7 +85,7 @@ def main():
     ct_keys = list(released["cc"].keys())
     h = pd.read_csv(DB / "common_mono_cc_scsr.tsv", sep="\t")
     h_ips = set(h.lig_sub + " - " + h.rec_sub)
-    U = Path("/data/rba3/processed/liuA3_drat/union_seed1.tsv")
+    U = Path(f"{_DATA}/processed/liuA3_drat/union_seed1.tsv")
     panels = {"liu999": d_rat, "common_h": d_rat[d_rat.index.isin(h_ips)]}
     if U.exists():  # d_rat recomputed with the authors' functions over CellChatDB(multi_split) U SCSR LRdb (scripts/pilot/drat_union.py)
         du = pd.read_csv(U, sep="\t", index_col=0); du = du[~du.index.duplicated()]

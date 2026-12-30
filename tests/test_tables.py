@@ -1,8 +1,9 @@
 """Consistency checks on generated result tables (identities and regression values)."""
+import os as _os; _REPO = _os.environ.get("RBA3_REPO", "/home/ubuntu/rba-experiments3"); _DATA = _os.environ.get("RBA3_DATA_ROOT", "/data/rba3")  # configurable roots
 import numpy as np, pandas as pd, pytest
 from scipy.stats import spearmanr
-T = "/home/ubuntu/rba-experiments3/results/tables"
-F = "/home/ubuntu/rba-experiments3/manuscript/tables/figure_source_data"
+T = f"{_REPO}/results/tables"
+F = f"{_REPO}/manuscript/tables/figure_source_data"
 
 
 def test_pilot_decomposition_identity():
@@ -38,7 +39,7 @@ def test_sx1_original_code_matches_reimplementation():
 
 def test_fig7b_spearman_regression():
     d = pd.read_csv(f"{F}/fig7_ab.tsv", sep="\t"); d = d[d.resource != "cellcall"]
-    exp = {"orig": 0.622, "fixed159": 0.238, "fixed_path": 0.280}
+    exp = {"orig": 0.636, "fixed159": 0.531, "fixed_path": 0.280}  # corrected conditions (key matching, tied floor); first run: 0.622, 0.238, 0.280
     for e, g in d.groupby("eval_set"):
         assert len(g) == 12
         assert round(spearmanr(g.jaccard_distance_to_cellcall, g.abs_change_vs_cellcall)[0], 3) == pytest.approx(exp[e], abs=5e-4)
@@ -96,7 +97,7 @@ def test_shared_list_reaudit_consistency():
     nl = q[q.db_setting_std.isin(["unknown", "gene_restriction_only"])]; assert nl.unknown_scope.notna().all()
     b = pd.read_csv(T / "between_counts.tsv", sep="\t"); m = b[(b.stratum == "main") & (b.origin == "all")].set_index("input_layer")
     for ly in ["scRNA", "spatial"]:
-        cols = [c for c in m.columns if c.startswith("panels_") and c not in ("panels_no_list_stated", "panels_reaudited", "panels_changed_by_reaudit")]
+        cols = [c for c in m.columns if c.startswith("panels_") and c not in ("panels_no_list_stated", "panels_reaudited", "panels_changed_by_reaudit", "panels_scope_rechecked", "panels_changed_by_scope_recheck")]
         assert m.loc[ly, cols].sum() == m.loc[ly, "n_panels"]
         assert m.loc[ly, [c for c in m.columns if c.startswith("papers_")]].sum() == m.loc[ly, "n_papers"]
         assert m.loc[ly, [c for c in m.columns if c.startswith("no_list_")]].sum() == m.loc[ly, "panels_no_list_stated"]

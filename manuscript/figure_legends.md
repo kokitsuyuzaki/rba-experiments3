@@ -20,11 +20,11 @@ separately for comparisons of methods that take single-cell expression as input 
 of methods that take spatial data as input (187 panels, 52 papers); a paper is counted in each layer in which
 it has a panel. A shared list means that the material states the same list of pairs for every method; a
 restriction of genes alone, and a shared list stated for only some of the methods, are shown separately.
-"Not stated" means not stated in the material that could be checked; of these 175 panels the supplement was
-checked for 66, not checked for 41 and not recorded for 68. (c) Papers classified from their panels within
+"Not stated" means not stated in the material that could be checked; of these 152 panels the supplement was
+read for 118, none exists for 10, it was not read for 14 and this was not recorded for 10. (c) Papers classified from their panels within
 each layer. A list shared before running is separated from sharing that includes a restriction after running or a mixture.
 "Partly shared": the material states a shared list for some methods and their own list for the others, or, in
-one panel, a merged list for one method. "Mixed within panel": some methods received the shared list before
+three panels, a merged list for one method. "Mixed within panel": some methods received the shared list before
 running and the outputs of the others were restricted to it afterwards. Five bulk-input and
 five unclear panels, preprints, two papers coded only from preprints and one abstract-only record are tabulated in
 Additional file 2.
@@ -56,14 +56,20 @@ selected in 3 of the 20 runs. The probability 0.22 comes from a simulation in wh
 Figure 3 | A literature benchmark of signalling from Sertoli cells to spermatogonial stem cells, traced
 through the three papers that used it. (a) Ways in which the evaluation evidence could depend on
 what the methods were given, coded for each paper as confirmed, unresolved or not assessed from the text,
-supplements and released code. The last three columns are separate facts (blue marks a fact that is not
+supplements and released code. In the third column the methods' outputs determined which pairs were evaluated;
+the labels were assigned from the literature; for the third paper this rests on its statement that the evaluation
+follows the first paper's benchmark. "Labels and inputs from one source" is confirmed for the second paper because
+its rows and labels are identical to the first paper's table. A pair counts as already in a list when the list has
+an entry with its ligand and all its receptor subunits (for the second paper, 153 of 159; 106 as an entry of the
+same composition). The last three columns are separate facts (blue marks a fact that is not
 itself a dependence): the evaluated pairs were already in
 the list used; one list was given to all methods; the evaluated pairs were explicitly added to the lists. Only
 the last is an addition. The label file of the third paper was not released. (b) Area under the ROC curve (AUROC) of the ligand–receptor score without
 the transcription-factor term for each of 13 lists, with each list as distributed and after adding all
 159 evaluated pairs of the first paper to it, as the released code of the third paper does with its own label file; lines join the same list. The
 dotted line marks chance (0.5). Evaluation set as in the released code, in which each list is scored on its
-own pairs joined to the labels (467 to 3,288 pairs); results on fixed sets of pairs are in Fig. 7a.
+own pairs joined to the labels (467 to 3,284 pairs); results on fixed sets of pairs are in Fig. 7a.
+Predictions and labels are matched by gene composition, and the pairs are added in the method's own notation.
 Reimplementation on the 366-cell testis subset packaged with CellCall.
 
 ---
@@ -94,7 +100,8 @@ points below the diagonal gain less with the shared list. Labels give the panel 
 panels restricted after running to shared pairs are the 153 pairs of the original panel and the 211 pairs of the
 full panel. Axis ranges cover all points. (b) Gain in AUROC from the transcription-factor
 term in the testis reimplementation, by whether the evaluated pairs were added to the lists and by the
-evaluation set; dot, median over 13 lists; bar, range. With the evaluation set of the released code, the term
+evaluation set; dot, median over 13 lists; bar, range. On the fixed sets every pair without a
+prediction is tied below all predicted pairs. With the evaluation set of the released code, the term
 also changes which pairs are scored, so these gains are not on the same pairs. When the evaluated pairs are
 added and the set is fixed, all lists give the same result and the range collapses. The grey band marks ±0.02, fixed in advance
 as no meaningful difference.
@@ -122,9 +129,11 @@ sample, and at least 50 cells with each cell type's response common to all cytok
 
 Figure 7 | What the benchmarks reward. (a) AUROC (without the transcription-factor term) of each of 13 lists in
 the testis reimplementation against the fraction of the 159 labelled pairs the list contains, on three
-evaluation sets: as in the released code (each list scored on its own pairs joined to the labels, 467 to 3,288
+evaluation sets: as in the released code (each list scored on its own pairs joined to the labels, 467 to 3,284
 pairs; blue circles), the 159 labelled pairs (orange squares) and the 101 labelled pairs with a path to a
-transcription factor (green diamonds). Filled markers, lists as distributed; open markers (right of the
+transcription factor (green diamonds). On the fixed sets a pair without a prediction is tied below all
+predicted pairs; coverage is counted by gene composition (the copy of CellCall's list distributed with LIANA contains 156 of the
+159 pairs). Spearman ρ uses the filled markers only. Filled markers, lists as distributed; open markers (right of the
 vertical line), after adding the evaluated pairs to every list. (b) Absolute difference in AUROC from CellCall's
 list against the fraction of pairs not shared with CellCall's list (Jaccard distance), for the 12 other lists
 on the same three evaluation sets; CellCall's own list, the reference point, is excluded. Spearman ρ is given in

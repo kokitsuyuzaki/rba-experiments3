@@ -1,0 +1,24 @@
+quantity	n
+original panel: rows	999
+original panel: displayed name in CellChat but composition differs	15
+... of these, displayed name among the released CellChat predictions	6
+recomputed panel: displayed name in CellChat but composition differs	15
+original panel: names in neither list (exclusion by name)	196
+original panel: composition in neither list	204
+original panel: excluded by name and by composition	196
+original panel: excluded by composition only	8
+original panel: excluded by name only	0
+original panel: name-excluded rows whose genes are a ligand and a proper subset of a CellChat receptor complex	192
+original panel: name-excluded rows with no such complex	4
+original panel: name-excluded rows with several such complexes	39
+recomputed panel: names in neither list	196
+recomputed panel: composition in neither list	204
+shared single-protein rows before removing duplicate keys	570
+... displayed name differs from gene names	27
+shared pairs after keeping the first row per key	569
+... displayed name differs from gene names	26
+CellChat displayed names with several keys	1
+original_999: rows, restricted_to_shared_by_name	153
+original_999: rows, restricted_to_shared_by_key	153
+recomputed_2099: rows, restricted_to_shared_by_name	211
+recomputed_2099: rows, restricted_to_shared_by_key	211

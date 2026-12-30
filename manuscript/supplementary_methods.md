@@ -16,7 +16,7 @@ been seen when it was made.
 
 | Addition | Content | Results seen when fixed |
 |---|---|---|
-| Testis reimplementation | Transcription-factor term on/off × 13 lists × addition of evaluated pairs × evaluation set | none |
+| Testis reimplementation | Transcription-factor term on/off × 13 lists × addition of evaluated pairs × evaluation set | none for the design, the evaluation set of the released code and the 159 labelled pairs; the 101-pair set was added with the first results |
 | Multimer experiment | All-subunit versus any-subunit rule on the intestinal sample, with a random-thinning control | none |
 | Cytokine experiment | Receptor expression versus held-out cytokine response | data not yet opened |
 | Proximity experiment | Ligand–receptor expression versus distance on one spatial section | none |
@@ -24,6 +24,8 @@ been seen when it was made.
 | scTensor simulation rerun | Released simulation code run unchanged; permutation-based comparators dropped for computing time | none |
 | scTensor evaluation | Limited to whether the original evaluation reproduces | partial results |
 | Recount and clarification (2026-12-29) | Duplicated papers resolved claim by claim; main analyses limited to peer-reviewed full texts as in the plan; scTensor values summarised in the unit of the original figure and checked with the original evaluation code; strict two-method decomposition with identical input; fixed evaluation sets added to Fig. 7 | **all results seen (post hoc)**; no eligibility or evaluation rule was changed to fit the results |
+| Second reading and sensitivity analyses (2026-12-30) | Second reading of the shared-list codes; separate facts for evaluated pairs in a list, one list for all methods and explicit addition; evaluation-set sensitivity on the intestinal sample; fixed evaluation sets shown in Fig. 7 | **all results seen (post hoc)** |
+| Third pass and corrections (2026-12-30) | Supplements and code of papers stating the list in no panel; reported versus demonstrated sharing; versions of one study; independent keys for matching on the intestinal sample; testis scoring corrected (pairs without output tied at one floor, matching by gene composition, pairs added in the method's notation), with the first-run values kept | **all results seen, including target values supplied by an external check (post hoc)** |
 
 For the scTensor rerun, alternative evaluations (one-to-one matching of patterns, and choosing patterns
 without the truth) were specified and partly computed, then withdrawn. scTensor returns several patterns,
@@ -49,9 +51,9 @@ were peer reviewed with the published version read in full (main analysis); 32 w
 publication types (98 panels); 2 peer-reviewed papers were coded only from a preprint (7 panels); 1 was
 available only as an abstract (2 panels). The input of the compared methods was coded for every panel. In the
 main analysis the single-cell layer has 229 panels in 60 papers, the spatial layer 187 panels in 52 papers,
-5 panels use bulk input and 5 are unclear; 13 papers have panels in both main layers. Paper classes separate a list shared before running in every panel (12 and 5 papers in the two layers), shared
-before running in the stated panels with other panels not stated (6 and 3), and sharing that includes a
-restriction after running or a mixture (0 and 2).
+5 panels use bulk input and 5 are unclear; 13 papers have panels in both main layers. Paper classes separate a list shared before running in every panel (13 and 7 papers in the two layers), shared
+before running in the stated panels with other panels not stated (6 and 4), and sharing that includes a
+restriction after running or a mixture (0 and 4); these are the counts after the third pass described below.
 
 **Second reading of the shared-list codes (post hoc).** Every panel of an eligible paper first coded as shared
 before running, restricted afterwards, mixed, partly shared or side by side (217 panels in 61 papers) was reread
@@ -67,11 +69,45 @@ list for all methods. Insufficient material is coded as not stated, with what wa
 changed (35 in the main analysis): 26 to not stated, 14 to shared for some methods only, 2 to gene restriction
 only, 2 to side by side, 1 to native, and 1 from side by side to a merged list on one side. In the
 single-cell layer three papers still report native and shared results for the same comparison, but one of the
-three first counted (a merged list given to one method) was replaced by another. For each panel without a
-stated list the scope of the material is recorded as supplement checked (66 panels in the two main layers), not
-checked (41) or not recorded at the first coding (68). Of the 105 records from screening, 92 were read in full
+three first counted (a merged list given to one method) was replaced by another. These counts describe the state after the second reading.
+
+**Third pass: supplements and released code (post hoc).** After the second reading, 23 single-cell and 33 spatial
+papers of the main analysis stated the list in no panel; for 10 and 10 of them the supplement had been recorded as
+checked for every panel. For the others (13 single-cell and 23 spatial papers; 31 distinct papers, because some have panels in both
+layers; 93 panels) the supplement and the code repository were obtained
+from open sources and read by AI agents under the same rules. A supplement was read for 25 papers and none exists for 6; a script that runs the compared methods was found for 11. Twenty-three panels of 10 papers were recoded, each from a statement in a supplement or from a released comparison script: 6 to
+shared before running, 6 to shared with a restriction afterwards, 5 to shared for some methods, 3 to partly
+shared, 2 to a merged list on one side and 1 to native lists. A call that passes no list to a method was not read
+as a statement that the method's own list was used. After this pass the list is stated in no panel of 22
+single-cell papers (supplement read for 18, none exists for 4) and of 24 spatial papers (21 and 3), and the paper
+classes of Fig. 1c are, for the single-cell and the spatial layer: shared before running in every panel, 13 and 7;
+shared before running with other panels or methods not stated, 6 and 4; shared with a restriction afterwards or
+mixed, 0 and 4; native or shared for some methods only, 14 and 10; native and shared in different panels, 2 and 2;
+native and shared for the same comparison, 3 and 1. For each panel without a stated list the scope of the material
+is recorded as supplement read (118 panels in the two main layers), no supplement exists (10), not read (14) or
+not recorded at the first coding (10).
+
+**Reported and demonstrated sharing (post hoc).** A code of "shared before running" or "side by side" records
+what a paper states. For the four single-cell panels coded side by side we also recorded whether released code,
+input files or pair counts demonstrate that the pairs given to each method were identical: this could not be
+confirmed for any of them (the four panels belong to three papers; none of the three releases a script for these panels, and in one of them
+the framework's package converts one database differently per method while the arguments used for the figure are
+not stated). The
+source of the evidence used as truth and whether the scored set was fixed across methods are recorded in separate
+columns. For the comparison of 13 lists with three methods, no script for the figure is released, so its
+evaluation set is recorded as not stated; the released evaluation code of the same framework's main benchmark
+scores each method on its own predicted rows. Of the 105 records from screening, 92 were read in full
 and 13 only as abstracts; the eligible preprint stratum holds 31 preprints and one other record (component
-papers: 55 and 2).
+papers: 55 and 2). Versions of one study were grouped from titles, authors, repositories and reported values (AI
+agents). Two preprint records are two versions of one study on both sides, so the comparison preprint stratum is 31
+studies and the component preprint stratum 56; the later version represents the study, and the earlier record is
+kept and flagged. Their codes disagreed on three of five matched component claims; one direct code of the later
+version rested on a parameter sweep and was changed to confounded under the rule of the recheck below. Nine
+comparison records and 14 component records of the preprint strata are earlier versions of papers in a
+peer-reviewed stratum. Direct rate of the component preprint stratum: 24.1% (69 of 286) for all records, 24.6%
+(69 of 281) with one record per study, 24.0% (49 of 204) without the 14 earlier versions. No two records of the
+main analysis are versions of one study. Distinct articles on one method (protocols, successors, extensions) are
+separate studies.
 
 **Versions read (post hoc).** The publication type of a study and the version read are recorded separately.
 Seven component papers and three comparison papers (HoloNet, Spacia, interFLOW) tied to a peer-reviewed
@@ -94,8 +130,8 @@ between neighbouring spots in a spatial graph, with no ligand–receptor or comm
 assigns to the proximity and structure layer, so it was kept as uncertain. An earlier tally had counted its 11
 claims both as eligible and as uncertain. Of the 276 eligible papers, 195 were peer reviewed with the published version read in full
 (983 claims; main analysis), 4 were peer reviewed but read only as preprints (25 claims), 57 were preprints or other
-publication types (311 claims; 16 of them have a peer-reviewed record of the same method, kept as a separate
-record) and 20 were available only as abstracts or not at all (59 claims, all undeterminable). Counts by stratum are in Additional file 2.
+publication types (311 claims; 14 of them are earlier versions of a paper in a peer-reviewed group and 2 more of a paper of uncertain
+eligibility, each kept as a separate record) and 20 were available only as abstracts or not at all (59 claims, all undeterminable). Counts by stratum are in Additional file 2.
 
 Screening, full-text coding and the collation of nine comparison panels were carried out by AI agents
 instructed to quote the source for every code and never to infer a setting from package defaults. The author
@@ -141,13 +177,16 @@ Two refinements count direct tests whose outcome measures the claimed benefit, a
 is independent of the methods' inputs. Components were grouped into 26 kinds (Fig. 4a).
 
 **Dependence of evaluation evidence on the inputs (per evaluation).** Four routes: labels reused to train or
-tune a method; labels and inputs taken from the same source; a truth defined from the methods' own outputs;
+tune a method; labels and inputs taken from the same source; evaluated pairs chosen from the methods' own outputs (the labels themselves being assigned from the literature);
 evaluated pairs added to the methods' lists. For the last route three facts are recorded as separate rows, because
 only the third is an addition: the evaluated pairs are contained in the list a method used; one list was specified
 for all compared methods; the evaluated pairs were explicitly added to the lists (text or code). A statement not
 found in the text is coded unresolved, not ruled out, when the comparison code was not released. Identity of a
-label set with that of an earlier paper is stated only where the files could be compared (DeepCCI and CellCall:
-159 of 159 pairs and labels; TFActProfiler: label file not released, not confirmed). Each was coded as confirmed,
+label set with that of an earlier paper is stated only where the files could be compared (DeepCCI and CellCall: 159 of 159 pairs and labels; TFActProfiler: label file not released, not confirmed).
+Whether an evaluated pair is "in a list" is counted in two ways: an entry with the same direction and the same
+subunits on each side (DeepCCI's list: 106 of 159), or an entry with the same ligand whose receptor subunits
+include those of the pair (153 of 159; 47 pairs are present only in this looser sense). CellCall's list contains
+all 159 under either definition. Each was coded as confirmed,
 ruled out or unresolved. Reported
 ranges are [confirmed/n, (confirmed + unresolved)/n]; an unresolved route is never read as absent.
 
@@ -169,11 +208,36 @@ literature-curated pairs (79 supported). Lists: 13 lists distributed with LIANA.
 score of LIANA's rank aggregate, with or without a transcription-factor term computed from a current OmniPath
 network. Design: evaluated pairs added to every list (yes or no) × evaluation set. The evaluation set of the
 released code joins each list's pairs to the labels and scores list pairs absent from the label file as
-unsupported, so each list is scored on a different set (467 to 3,288 pairs without the transcription-factor
+unsupported, so each list is scored on a different set (467 to 3,284 pairs without the transcription-factor
 term; with the term, only receptors with a path to a transcription factor are kept, for example 355 instead of
-691 pairs for CellCall's list). The two fixed sets are the same for every list and every condition: the 159
-labelled pairs, and the 101 labelled pairs with a receptor-to-transcription-factor path; a labelled pair that
-a list cannot score receives the lowest score. Correlations across the 13 lists (coverage of the labelled pairs
+687 pairs for CellCall's list). The two fixed sets are the same for every list and every condition: the 159
+labelled pairs, and the 101 labelled pairs with a receptor-to-transcription-factor path.
+
+Missing pairs and matching (corrected after the first results; post hoc). Three things were changed, and each
+condition has its own name in Additional file 2. (i) On the fixed sets a pair without output now receives one
+common value below every output, assigned last and without the labels; under the transcription-factor term an
+output whose receptor has no path is treated in the same way (a variant that keeps such outputs in one tier above
+the pairs without output is also reported). With p of the 79 supported pairs scored, the AUROC cannot then exceed
+0.5 + p/158, and no value does. The first implementation followed the released code in giving a missing pair the
+lowest output score, but it also filled in the receptor of a labelled pair without output, which the released
+code does not do; the transcription-factor coefficient was thereby applied to pairs without output and ranked
+them among themselves (for the ICELLNET, HPMR and CellPhoneDB lists and the 10 common pairs: 0.711, 0.681, 0.700
+and 0.671 against ceilings of 0.589, 0.614, 0.633 and 0.500 when every pair with an output counts as scored, and of
+0.589, 0.601, 0.608 and 0.500 when only outputs with a path do). In the released code itself a labelled pair without
+output has no receptor and drops out of the evaluation with the term; this is the handling now used for the
+evaluation set of the released code. (ii) Outputs and labels are matched by a key that keeps direction and the
+sorted subunits of each side. Four supported pairs (WNT3 or WNT6 with FZD3 and LRP5 or LRP6) are written with a
+comma in the label table and with an underscore by LIANA and were unmatched by name. (iii) The evaluated pairs are
+added in LIANA's notation; added as written, the four complex receptors were names LIANA could not find in the
+data and gave no output. Median AUROC without the term on the 159 pairs, before and after the addition: 0.621 and
+0.733 as first run; 0.637 and 0.733 (range after the addition 0.733 to 0.767) with key matching of the saved
+outputs; 0.637 and 0.767, identical in all 13 lists, after the rerun with the pairs added in LIANA's notation.
+"All lists give the same result on a fixed set" thus holds when every evaluated pair is added in a notation the
+method reads. Median change from the transcription-factor term on the 159 pairs, without and with the addition:
++0.077 and −0.020 as first run; −0.006 and −0.020 with missing pairs tied; −0.010 and −0.054 with key matching and
+the rerun (101 pairs: −0.003 and −0.077; −0.030 and −0.077; −0.030 and −0.077). The 101-pair set is the one defined
+at the first run and is the same under every condition. The difference is taken within each list before the
+median over the 13 lists; the 10 common pairs are summarised separately. Correlations across the 13 lists (coverage of the labelled pairs
 against AUROC; Jaccard distance from CellCall's list against the absolute AUROC difference from CellCall's
 list, 12 lists) are Spearman coefficients computed for each evaluation set without adding pairs; they describe
 one dataset.
@@ -220,10 +284,37 @@ before removal (99). The recomputed full panel contains the same 196 names (1,90
 Matching of predictions to panel rows. The original code matches by displayed name. For 26 of the 569 shared
 pairs CellChat's displayed name differs from the gene names (for example VEGFA - VEGFR1 for VEGFA and FLT1), so a
 panel row named by genes cannot be matched by a CellChat prediction, and conversely. We therefore also matched by
-a key that keeps direction and complex composition (ligand>receptor subunits) and report both. The number of pairs
+a key that keeps direction and complex composition (ligand>receptor subunits, sorted within each side) and report
+both. The number of pairs
 given to a method (read one key per line: 1,938, 1,010, 3,239 and 569) is kept apart from the number of panel
-rows matched at evaluation; on the full panel CellChat with the shared list matched 92 rows by name and 100 by
-key, and SingleCellSignalR 108 by either.
+rows matched at evaluation; on the full panel CellChat with the shared list matched 92 rows by name and 99 by
+key, and SingleCellSignalR 108 by either. The shared list is built from CellChat's single-protein rows whose key
+is in SingleCellSignalR's list: 570 rows, of which two have the same key (GH1 with GHR, displayed as "GH1 - GHR"
+and "GH - GHR"); the first row is kept, giving 569 pairs. The displayed name differs from the gene names in 27 of
+the 570 rows and 26 of the 569 pairs.
+
+Independent keys for the two sides (post hoc). An earlier version of the key matching looked up a displayed name
+in the lists of the prediction side and counted a row as matched if any key found under that name was predicted,
+which cannot detect a name that stands for different genes on the two sides. The keys are now built separately.
+Evaluation side: for the original panel, the ligand and receptor columns of the table from which the authors
+computed the distances; for the full panel, the genes our distance computation used. Prediction side: for
+CellChat, the list given to that run, with ligand and receptor each expanded through CellChat's complex table
+(for the released CellChat output, CellChatDB v1.0.0 by displayed name); for SingleCellSignalR, its input genes.
+One displayed name of CellChat maps to two keys (PLG with F2R or F2RL3); both are kept as separate predictions,
+and the name is not in the released output. In the original panel 15 names that CellChat also displays have
+another composition on the evaluation side (for example the receptor of CDH1 is ITGA1 with ITGB1 in the panel
+and ITGA2 with ITGB1 in CellChat), and 6 of the 15 are among the released CellChat predictions. With the
+evaluation set and ranking fixed and only the matching changed, the released native difference was 0.264 (name:
+0.281) on the 999 pairs, 0.228 (0.243) on the 803 pairs with tails of 80, and 0.132 (0.143) with tails of 99.
+Exclusion defined by genes: 204 of the 999 rows have a composition in neither list (the 196 excluded by name and
+8 more); on the remaining 795 the difference by key was 0.239 with tails of 79 and 0.127 with tails of 99. All
+196 names excluded by name have the form of a ligand with one subunit of a receptor complex, but only 192 can be
+traced by their genes to a CellChat entry with that ligand and a receptor complex containing the subunit; the
+other four are CDH1 - ITGA1, CSPG4 - ITGA2, ITGA9 - ITGB1 and ITGA9 - VCAM1. Where several parent complexes
+exist, none is chosen. The panels restricted afterwards to shared pairs hold 153 and 211 rows whether the shared
+pairs are identified by name or by evaluation-side key. All conditions (native, shared, strict comparison) were
+scored on each evaluation set of both panels with both matchings (Additional file 2); the order of the two methods
+reversed between native and shared lists on every whole-panel set and on neither restricted panel.
 
 **Proximity experiment.** Data: spatial section A3 of Liu et al. (434 spots, 7 cell types; the dominant type
 labels each spot) and 461 single-protein pairs from CellChatDB v1. The section was split at the median x

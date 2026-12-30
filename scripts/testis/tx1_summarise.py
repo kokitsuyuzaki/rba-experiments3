@@ -1,6 +1,7 @@
 """TX1 summary: Delta_TF per resource/condition; DB x feature (dN = native resources, dH = common_H)."""
+import os as _os; _REPO = _os.environ.get("RBA3_REPO", "/home/ubuntu/rba-experiments3"); _DATA = _os.environ.get("RBA3_DATA_ROOT", "/data/rba3")  # configurable roots
 import pandas as pd, numpy as np
-R = "/home/ubuntu/rba-experiments3"
+R = f"{_REPO}"
 t = pd.read_csv(f"{R}/results/tables/tx1_auc.tsv", sep="\t")
 k = ["resource", "supplemented", "score_col", "eval_set"]
 w = t.pivot_table(index=k, columns="tf_term", values="auc").reset_index()

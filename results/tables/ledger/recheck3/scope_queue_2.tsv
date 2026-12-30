@@ -1,0 +1,11 @@
+pmid	layers	scope	doi	supp_checked	code_url
+35983234	scRNA	supp_check_not_recorded	10.1016/j.csbj.2022.07.047	unknown	https://github.com/songzh523/dsCellNet
+36869394	spatial	supp_check_not_recorded	10.1186/s13059-023-02879-z	unknown	https://xzhoulab.github.io/SRTsim/
+37848426	spatial	supp_not_checked	10.1038/s41467-023-42343-x	no	https://github.com/bwalker1/NeST
+38940134	spatial	supp_check_not_recorded	10.1093/bioinformatics/btae219	unknown	https://github.com/raphael-group/copulacci
+39276328	scRNA	supp_check_not_recorded	10.1093/bib/bbae436	unknown	https://github.com/Lwyonly/scHyper
+39679382	spatial	supp_check_not_recorded	10.1145/3627673.3679574	unknown	https://github.com/aicb-ZhangLabs/iMiracle
+40170080	spatial	supp_not_checked	10.1186/s13073-025-01457-1	no	https://github.com/bsungwoo/STopover
+41451540	scRNA	supp_check_not_recorded	10.1093/bib/bbaf693	unknown	https://github.com/plhhnu/CELLetter
+41951436	scRNA	supp_check_not_recorded|supp_not_checked	10.1101/gr.281287.125	unknown	https://github.com/yingxinac/Lignature
+42656714	spatial	supp_check_not_recorded	10.1016/j.mex.2026.104093	unknown	https://github.com/Tumo505/GRAIL-Heart

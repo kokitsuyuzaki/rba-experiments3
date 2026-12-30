@@ -1,0 +1,505 @@
+resource	list_group	supplement	matching	missing	score_col	tf_term	eval_set	n_list_pairs	n_output	n_eval	n_pos	auc	n_pos_scored	n_neg_scored	ceiling	n_not_in_list	n_in_list_no_output	n_output_no_tf_path	n_scored	supplemented
+cellcall	own_13	none	key	released_code	lrscore	none	orig	1123	664	687	79	0.8156125083277814								False
+cellcall	own_13	none	key	released_code	lrscore	TFActProfiler	orig	1123	664	355	63	0.6994998912807132								False
+cellcall	own_13	none	key	released_code	lrscore	CollecTRI	orig	1123	664	355	63	0.7022722330941509								False
+cellcall	own_13	none	key	floor_tied	lrscore	none	fixed159	1123	664	159	79	0.7575949367088608	77.0	59.0	0.9873417721518987	3.0	20.0	0.0	136.0	False
+cellcall	own_13	none	key	floor_tied	lrscore	none	fixed_path	1123	664	101	63	0.7138680033416875	63.0	38.0	1.0	0.0	0.0	0.0	101.0	False
+cellcall	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed159	1123	664	159	79	0.7131329113924051	63.0	38.0	0.8987341772151899	3.0	20.0	35.0	101.0	False
+cellcall	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed_path	1123	664	101	63	0.6370091896407686	63.0	38.0	1.0	0.0	0.0	0.0	101.0	False
+cellcall	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed159	1123	664	159	79	0.7112341772151899	63.0	38.0	0.8987341772151899	3.0	20.0	35.0	101.0	False
+cellcall	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed_path	1123	664	101	63	0.6319966583124478	63.0	38.0	1.0	0.0	0.0	0.0	101.0	False
+cellcall	own_13	none	key	released_code	lr_means	none	orig	1123	664	687	79	0.7587129413724184								False
+cellcall	own_13	none	key	released_code	lr_means	TFActProfiler	orig	1123	664	355	63	0.6817786475320722								False
+cellcall	own_13	none	key	released_code	lr_means	CollecTRI	orig	1123	664	355	63	0.7023265927375516								False
+cellcall	own_13	none	key	floor_tied	lr_means	none	fixed159	1123	664	159	79	0.7158227848101266	77.0	59.0	0.9873417721518987	3.0	20.0	0.0	136.0	False
+cellcall	own_13	none	key	floor_tied	lr_means	none	fixed_path	1123	664	101	63	0.6244778613199666	63.0	38.0	1.0	0.0	0.0	0.0	101.0	False
+cellcall	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed159	1123	664	159	79	0.7050632911392405	63.0	38.0	0.8987341772151899	3.0	20.0	35.0	101.0	False
+cellcall	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed_path	1123	664	101	63	0.6157059314954052	63.0	38.0	1.0	0.0	0.0	0.0	101.0	False
+cellcall	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed159	1123	664	159	79	0.7091772151898734	63.0	38.0	0.8987341772151899	3.0	20.0	35.0	101.0	False
+cellcall	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed_path	1123	664	101	63	0.6265664160401002	63.0	38.0	1.0	0.0	0.0	0.0	101.0	False
+cellchatdb	own_13	none	key	released_code	lrscore	none	orig	1912	1330	1423	79	0.34850154460518384								False
+cellchatdb	own_13	none	key	released_code	lrscore	TFActProfiler	orig	1912	1330	373	26	0.6055198403901574								False
+cellchatdb	own_13	none	key	released_code	lrscore	CollecTRI	orig	1912	1330	373	26	0.5949900243848371								False
+cellchatdb	own_13	none	key	floor_tied	lrscore	none	fixed159	1912	1330	159	79	0.5653481012658228	36.0	30.0	0.7278481012658228	83.0	10.0	0.0	66.0	False
+cellchatdb	own_13	none	key	floor_tied	lrscore	none	fixed_path	1912	1330	101	63	0.5304928989139516	26.0	16.0	0.7063492063492063	59.0	0.0	0.0	42.0	False
+cellchatdb	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed159	1912	1330	159	79	0.5700949367088608	26.0	16.0	0.6645569620253164	83.0	10.0	24.0	42.0	False
+cellchatdb	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed_path	1912	1330	101	63	0.5104427736006684	26.0	16.0	0.7063492063492063	59.0	0.0	0.0	42.0	False
+cellchatdb	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed159	1912	1330	159	79	0.5643987341772152	26.0	16.0	0.6645569620253164	83.0	10.0	24.0	42.0	False
+cellchatdb	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed_path	1912	1330	101	63	0.4954051796157059	26.0	16.0	0.7063492063492063	59.0	0.0	0.0	42.0	False
+cellchatdb	own_13	none	key	released_code	lr_means	none	orig	1912	1330	1423	79	0.3264061558167571								False
+cellchatdb	own_13	none	key	released_code	lr_means	TFActProfiler	orig	1912	1330	373	26	0.6152737752161384								False
+cellchatdb	own_13	none	key	released_code	lr_means	CollecTRI	orig	1912	1330	373	26	0.5970959875859011								False
+cellchatdb	own_13	none	key	floor_tied	lr_means	none	fixed159	1912	1330	159	79	0.5495253164556962	36.0	30.0	0.7278481012658228	83.0	10.0	0.0	66.0	False
+cellchatdb	own_13	none	key	floor_tied	lr_means	none	fixed_path	1912	1330	101	63	0.49916457811194653	26.0	16.0	0.7063492063492063	59.0	0.0	0.0	42.0	False
+cellchatdb	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed159	1912	1330	159	79	0.5662974683544304	26.0	16.0	0.6645569620253164	83.0	10.0	24.0	42.0	False
+cellchatdb	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed_path	1912	1330	101	63	0.5004177109440268	26.0	16.0	0.7063492063492063	59.0	0.0	0.0	42.0	False
+cellchatdb	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed159	1912	1330	159	79	0.5609177215189873	26.0	16.0	0.6645569620253164	83.0	10.0	24.0	42.0	False
+cellchatdb	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed_path	1912	1330	101	63	0.48621553884711777	26.0	16.0	0.7063492063492063	59.0	0.0	0.0	42.0	False
+cellinker	own_13	none	key	released_code	lrscore	none	orig	3700	2542	2637	79	0.37858394117239536								False
+cellinker	own_13	none	key	released_code	lrscore	TFActProfiler	orig	3700	2542	1104	30	0.6329608938547486								False
+cellinker	own_13	none	key	released_code	lrscore	CollecTRI	orig	3700	2542	1104	30	0.6163563004345127								False
+cellinker	own_13	none	key	floor_tied	lrscore	none	fixed159	3700	2542	159	79	0.6365506329113924	39.0	25.0	0.7468354430379747	76.0	19.0	0.0	64.0	False
+cellinker	own_13	none	key	floor_tied	lrscore	none	fixed_path	3700	2542	101	63	0.6067251461988304	30.0	15.0	0.7380952380952381	56.0	0.0	0.0	45.0	False
+cellinker	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed159	3700	2542	159	79	0.6095727848101266	30.0	15.0	0.689873417721519	76.0	19.0	19.0	45.0	False
+cellinker	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed_path	3700	2542	101	63	0.5762322472848789	30.0	15.0	0.7380952380952381	56.0	0.0	0.0	45.0	False
+cellinker	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed159	3700	2542	159	79	0.6053006329113924	30.0	15.0	0.689873417721519	76.0	19.0	19.0	45.0	False
+cellinker	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed_path	3700	2542	101	63	0.5649540517961571	30.0	15.0	0.7380952380952381	56.0	0.0	0.0	45.0	False
+cellinker	own_13	none	key	released_code	lr_means	none	orig	3700	2542	2637	79	0.3437169069981493								False
+cellinker	own_13	none	key	released_code	lr_means	TFActProfiler	orig	3700	2542	1104	30	0.5979205462445686								False
+cellinker	own_13	none	key	released_code	lr_means	CollecTRI	orig	3700	2542	1104	30	0.6086902545003103								False
+cellinker	own_13	none	key	floor_tied	lr_means	none	fixed159	3700	2542	159	79	0.6136075949367089	39.0	25.0	0.7468354430379747	76.0	19.0	0.0	64.0	False
+cellinker	own_13	none	key	floor_tied	lr_means	none	fixed_path	3700	2542	101	63	0.560359231411863	30.0	15.0	0.7380952380952381	56.0	0.0	0.0	45.0	False
+cellinker	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed159	3700	2542	159	79	0.6038765822784811	30.0	15.0	0.689873417721519	76.0	19.0	19.0	45.0	False
+cellinker	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed_path	3700	2542	101	63	0.5611946532999165	30.0	15.0	0.7380952380952381	56.0	0.0	0.0	45.0	False
+cellinker	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed159	3700	2542	159	79	0.6013449367088608	30.0	15.0	0.689873417721519	76.0	19.0	19.0	45.0	False
+cellinker	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed_path	3700	2542	101	63	0.5545112781954887	30.0	15.0	0.7380952380952381	56.0	0.0	0.0	45.0	False
+cellphonedb	own_13	none	key	released_code	lrscore	none	orig	1223	817	941	79	0.21712825633645627								False
+cellphonedb	own_13	none	key	released_code	lrscore	TFActProfiler	orig	1223	817	247	17	0.560613810741688								False
+cellphonedb	own_13	none	key	released_code	lrscore	CollecTRI	orig	1223	817	247	17	0.6365728900255755								False
+cellphonedb	own_13	none	key	floor_tied	lrscore	none	fixed159	1223	817	159	79	0.5539556962025316	21.0	14.0	0.6329113924050633	111.0	13.0	0.0	35.0	False
+cellphonedb	own_13	none	key	floor_tied	lrscore	none	fixed_path	1223	817	101	63	0.575187969924812	17.0	5.0	0.6349206349206349	79.0	0.0	0.0	22.0	False
+cellphonedb	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed159	1223	817	159	79	0.5775316455696202	17.0	5.0	0.6075949367088608	111.0	13.0	13.0	22.0	False
+cellphonedb	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed_path	1223	817	101	63	0.5722639933166249	17.0	5.0	0.6349206349206349	79.0	0.0	0.0	22.0	False
+cellphonedb	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed159	1223	817	159	79	0.5781645569620253	17.0	5.0	0.6075949367088608	111.0	13.0	13.0	22.0	False
+cellphonedb	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed_path	1223	817	101	63	0.5739348370927319	17.0	5.0	0.6349206349206349	79.0	0.0	0.0	22.0	False
+cellphonedb	own_13	none	key	released_code	lr_means	none	orig	1223	817	941	79	0.20480777702722547								False
+cellphonedb	own_13	none	key	released_code	lr_means	TFActProfiler	orig	1223	817	247	17	0.5618925831202046								False
+cellphonedb	own_13	none	key	released_code	lr_means	CollecTRI	orig	1223	817	247	17	0.6560102301790282								False
+cellphonedb	own_13	none	key	floor_tied	lr_means	none	fixed159	1223	817	159	79	0.5534810126582278	21.0	14.0	0.6329113924050633	111.0	13.0	0.0	35.0	False
+cellphonedb	own_13	none	key	floor_tied	lr_means	none	fixed_path	1223	817	101	63	0.5735171261487051	17.0	5.0	0.6349206349206349	79.0	0.0	0.0	22.0	False
+cellphonedb	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed159	1223	817	159	79	0.577373417721519	17.0	5.0	0.6075949367088608	111.0	13.0	13.0	22.0	False
+cellphonedb	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed_path	1223	817	101	63	0.5718462823725982	17.0	5.0	0.6349206349206349	79.0	0.0	0.0	22.0	False
+cellphonedb	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed159	1223	817	159	79	0.5778481012658228	17.0	5.0	0.6075949367088608	111.0	13.0	13.0	22.0	False
+cellphonedb	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed_path	1223	817	101	63	0.5730994152046783	17.0	5.0	0.6349206349206349	79.0	0.0	0.0	22.0	False
+celltalkdb	own_13	none	key	released_code	lrscore	none	orig	3392	2336	2392	79	0.4955534759504616								False
+celltalkdb	own_13	none	key	released_code	lrscore	TFActProfiler	orig	3392	2336	1415	51	0.6399718245069289								False
+celltalkdb	own_13	none	key	released_code	lrscore	CollecTRI	orig	3392	2336	1415	51	0.5983554712207464								False
+celltalkdb	own_13	none	key	floor_tied	lrscore	none	fixed159	3392	2336	159	79	0.6871835443037975	57.0	46.0	0.860759493670886	39.0	17.0	0.0	103.0	False
+celltalkdb	own_13	none	key	floor_tied	lrscore	none	fixed_path	3392	2336	101	63	0.6712614870509608	51.0	32.0	0.9047619047619048	18.0	0.0	0.0	83.0	False
+celltalkdb	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed159	3392	2336	159	79	0.6775316455696202	51.0	32.0	0.8227848101265822	39.0	17.0	20.0	83.0	False
+celltalkdb	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed_path	3392	2336	101	63	0.6282372598162071	51.0	32.0	0.9047619047619048	18.0	0.0	0.0	83.0	False
+celltalkdb	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed159	3392	2336	159	79	0.6533227848101266	51.0	32.0	0.8227848101265822	39.0	17.0	20.0	83.0	False
+celltalkdb	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed_path	3392	2336	101	63	0.564327485380117	51.0	32.0	0.9047619047619048	18.0	0.0	0.0	83.0	False
+celltalkdb	own_13	none	key	released_code	lr_means	none	orig	3392	2336	2392	79	0.4406519014704997								False
+celltalkdb	own_13	none	key	released_code	lr_means	TFActProfiler	orig	3392	2336	1415	51	0.5974210798688977								False
+celltalkdb	own_13	none	key	released_code	lr_means	CollecTRI	orig	3392	2336	1415	51	0.596501063768616								False
+celltalkdb	own_13	none	key	floor_tied	lr_means	none	fixed159	3392	2336	159	79	0.6572784810126582	57.0	46.0	0.860759493670886	39.0	17.0	0.0	103.0	False
+celltalkdb	own_13	none	key	floor_tied	lr_means	none	fixed_path	3392	2336	101	63	0.5964912280701754	51.0	32.0	0.9047619047619048	18.0	0.0	0.0	83.0	False
+celltalkdb	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed159	3392	2336	159	79	0.6659810126582278	51.0	32.0	0.8227848101265822	39.0	17.0	20.0	83.0	False
+celltalkdb	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed_path	3392	2336	101	63	0.5977443609022557	51.0	32.0	0.9047619047619048	18.0	0.0	0.0	83.0	False
+celltalkdb	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed159	3392	2336	159	79	0.6534810126582279	51.0	32.0	0.8227848101265822	39.0	17.0	20.0	83.0	False
+celltalkdb	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed_path	3392	2336	101	63	0.5647451963241437	51.0	32.0	0.9047619047619048	18.0	0.0	0.0	83.0	False
+connectomedb2020	own_13	none	key	released_code	lrscore	none	orig	2266	1549	1607	79	0.5206690304195108								False
+connectomedb2020	own_13	none	key	released_code	lrscore	TFActProfiler	orig	2266	1549	923	51	0.6202554416261917								False
+connectomedb2020	own_13	none	key	released_code	lrscore	CollecTRI	orig	2266	1549	922	51	0.6043988203777493								False
+connectomedb2020	own_13	none	key	floor_tied	lrscore	none	fixed159	2266	1549	159	79	0.6846518987341772	57.0	44.0	0.860759493670886	40.0	18.0	0.0	101.0	False
+connectomedb2020	own_13	none	key	floor_tied	lrscore	none	fixed_path	2266	1549	101	63	0.6846282372598163	51.0	29.0	0.9047619047619048	21.0	0.0	0.0	80.0	False
+connectomedb2020	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed159	2266	1549	159	79	0.6791139240506329	51.0	29.0	0.8227848101265822	40.0	18.0	21.0	80.0	False
+connectomedb2020	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed_path	2266	1549	101	63	0.6223893065998329	51.0	29.0	0.9047619047619048	21.0	0.0	0.0	80.0	False
+connectomedb2020	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed159	2266	1549	159	79	0.6637658227848101	51.0	29.0	0.8227848101265822	40.0	18.0	21.0	80.0	False
+connectomedb2020	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed_path	2266	1549	101	63	0.5818713450292398	51.0	29.0	0.9047619047619048	21.0	0.0	0.0	80.0	False
+connectomedb2020	own_13	none	key	released_code	lr_means	none	orig	2266	1549	1607	79	0.47381370534826694								False
+connectomedb2020	own_13	none	key	released_code	lr_means	TFActProfiler	orig	2266	1549	923	51	0.5980392156862745								False
+connectomedb2020	own_13	none	key	released_code	lr_means	CollecTRI	orig	2266	1549	922	51	0.6005718016253574								False
+connectomedb2020	own_13	none	key	floor_tied	lr_means	none	fixed159	2266	1549	159	79	0.6556962025316456	57.0	44.0	0.860759493670886	40.0	18.0	0.0	101.0	False
+connectomedb2020	own_13	none	key	floor_tied	lr_means	none	fixed_path	2266	1549	101	63	0.6102756892230576	51.0	29.0	0.9047619047619048	21.0	0.0	0.0	80.0	False
+connectomedb2020	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed159	2266	1549	159	79	0.6712025316455696	51.0	29.0	0.8227848101265822	40.0	18.0	21.0	80.0	False
+connectomedb2020	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed_path	2266	1549	101	63	0.6015037593984962	51.0	29.0	0.9047619047619048	21.0	0.0	0.0	80.0	False
+connectomedb2020	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed159	2266	1549	159	79	0.6628164556962025	51.0	29.0	0.8227848101265822	40.0	18.0	21.0	80.0	False
+connectomedb2020	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed_path	2266	1549	101	63	0.5793650793650794	51.0	29.0	0.9047619047619048	21.0	0.0	0.0	80.0	False
+consensus	own_13	none	key	released_code	lrscore	none	orig	4620	3197	3284	79	0.33302592863208197								False
+consensus	own_13	none	key	released_code	lrscore	TFActProfiler	orig	4620	3197	1334	27	0.5491512936042393								False
+consensus	own_13	none	key	released_code	lrscore	CollecTRI	orig	4620	3197	1333	27	0.61596052407691								False
+consensus	own_13	none	key	floor_tied	lrscore	none	fixed159	4620	3197	159	79	0.5784810126582278	38.0	34.0	0.740506329113924	69.0	18.0	0.0	72.0	False
+consensus	own_13	none	key	floor_tied	lrscore	none	fixed_path	4620	3197	101	63	0.5033416875522139	27.0	21.0	0.7142857142857143	53.0	0.0	0.0	48.0	False
+consensus	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed159	4620	3197	159	79	0.5506329113924051	27.0	21.0	0.6708860759493671	69.0	18.0	24.0	48.0	False
+consensus	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed_path	4620	3197	101	63	0.467000835421888	27.0	21.0	0.7142857142857143	53.0	0.0	0.0	48.0	False
+consensus	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed159	4620	3197	159	79	0.5518987341772152	27.0	21.0	0.6708860759493671	69.0	18.0	24.0	48.0	False
+consensus	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed_path	4620	3197	101	63	0.4703425229741019	27.0	21.0	0.7142857142857143	53.0	0.0	0.0	48.0	False
+consensus	own_13	none	key	released_code	lr_means	none	orig	4620	3197	3284	79	0.3003475582061257								False
+consensus	own_13	none	key	released_code	lr_means	TFActProfiler	orig	4620	3197	1334	27	0.5447306526112953								False
+consensus	own_13	none	key	released_code	lr_means	CollecTRI	orig	4620	3197	1333	27	0.607622936872554								False
+consensus	own_13	none	key	floor_tied	lr_means	none	fixed159	4620	3197	159	79	0.5590189873417721	38.0	34.0	0.740506329113924	69.0	18.0	0.0	72.0	False
+consensus	own_13	none	key	floor_tied	lr_means	none	fixed_path	4620	3197	101	63	0.4665831244778613	27.0	21.0	0.7142857142857143	53.0	0.0	0.0	48.0	False
+consensus	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed159	4620	3197	159	79	0.5460443037974684	27.0	21.0	0.6708860759493671	69.0	18.0	24.0	48.0	False
+consensus	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed_path	4620	3197	101	63	0.4548872180451128	27.0	21.0	0.7142857142857143	53.0	0.0	0.0	48.0	False
+consensus	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed159	4620	3197	159	79	0.5482594936708861	27.0	21.0	0.6708860759493671	69.0	18.0	24.0	48.0	False
+consensus	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed_path	4620	3197	101	63	0.46073517126148705	27.0	21.0	0.7142857142857143	53.0	0.0	0.0	48.0	False
+embrace	own_13	none	key	released_code	lrscore	none	orig	1650	1296	1387	79	0.413826307436225								False
+embrace	own_13	none	key	released_code	lrscore	TFActProfiler	orig	1650	1296	846	41	0.6372367823057112								False
+embrace	own_13	none	key	released_code	lrscore	CollecTRI	orig	1650	1296	845	41	0.5872770294867128								False
+embrace	own_13	none	key	floor_tied	lrscore	none	fixed159	1650	1296	159	79	0.674367088607595	44.0	24.0	0.7784810126582278	91.0	0.0	0.0	68.0	False
+embrace	own_13	none	key	floor_tied	lrscore	none	fixed_path	1650	1296	101	63	0.6687552213868003	41.0	16.0	0.8253968253968254	44.0	0.0	0.0	57.0	False
+embrace	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed159	1650	1296	159	79	0.6742088607594937	41.0	16.0	0.759493670886076	91.0	0.0	11.0	57.0	False
+embrace	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed_path	1650	1296	101	63	0.6537176274018379	41.0	16.0	0.8253968253968254	44.0	0.0	0.0	57.0	False
+embrace	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed159	1650	1296	159	79	0.6634493670886076	41.0	16.0	0.759493670886076	91.0	0.0	11.0	57.0	False
+embrace	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed_path	1650	1296	101	63	0.62531328320802	41.0	16.0	0.8253968253968254	44.0	0.0	0.0	57.0	False
+embrace	own_13	none	key	released_code	lr_means	none	orig	1650	1296	1387	79	0.37423547400611623								False
+embrace	own_13	none	key	released_code	lr_means	TFActProfiler	orig	1650	1296	846	41	0.5906680805938495								False
+embrace	own_13	none	key	released_code	lr_means	CollecTRI	orig	1650	1296	845	41	0.5821805606115763								False
+embrace	own_13	none	key	floor_tied	lr_means	none	fixed159	1650	1296	159	79	0.6628164556962025	44.0	24.0	0.7784810126582278	91.0	0.0	0.0	68.0	False
+embrace	own_13	none	key	floor_tied	lr_means	none	fixed_path	1650	1296	101	63	0.6390977443609023	41.0	16.0	0.8253968253968254	44.0	0.0	0.0	57.0	False
+embrace	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed159	1650	1296	159	79	0.6699367088607595	41.0	16.0	0.759493670886076	91.0	0.0	11.0	57.0	False
+embrace	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed_path	1650	1296	101	63	0.6424394319131161	41.0	16.0	0.8253968253968254	44.0	0.0	0.0	57.0	False
+embrace	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed159	1650	1296	159	79	0.6613924050632911	41.0	16.0	0.759493670886076	91.0	0.0	11.0	57.0	False
+embrace	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed_path	1650	1296	101	63	0.6198830409356725	41.0	16.0	0.8253968253968254	44.0	0.0	0.0	57.0	False
+guide2pharma	own_13	none	key	released_code	lrscore	none	orig	665	354	467	79	0.34229414067597547								False
+guide2pharma	own_13	none	key	released_code	lrscore	TFActProfiler	orig	665	354	233	26	0.7764771460423634								False
+guide2pharma	own_13	none	key	released_code	lrscore	CollecTRI	orig	665	354	233	26	0.5458937198067633								False
+guide2pharma	own_13	none	key	floor_tied	lrscore	none	fixed159	665	354	159	79	0.5981012658227848	29.0	17.0	0.6835443037974683	102.0	11.0	0.0	46.0	False
+guide2pharma	own_13	none	key	floor_tied	lrscore	none	fixed_path	665	354	101	63	0.5545112781954887	26.0	15.0	0.7063492063492063	60.0	0.0	0.0	41.0	False
+guide2pharma	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed159	665	354	159	79	0.5861550632911392	26.0	15.0	0.6645569620253164	102.0	11.0	5.0	41.0	False
+guide2pharma	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed_path	665	354	101	63	0.5494987468671679	26.0	15.0	0.7063492063492063	60.0	0.0	0.0	41.0	False
+guide2pharma	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed159	665	354	159	79	0.5712816455696202	26.0	15.0	0.6645569620253164	102.0	11.0	5.0	41.0	False
+guide2pharma	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed_path	665	354	101	63	0.5102339181286549	26.0	15.0	0.7063492063492063	60.0	0.0	0.0	41.0	False
+guide2pharma	own_13	none	key	released_code	lr_means	none	orig	665	354	467	79	0.31913088868589323								False
+guide2pharma	own_13	none	key	released_code	lr_means	TFActProfiler	orig	665	354	233	26	0.7062430323299889								False
+guide2pharma	own_13	none	key	released_code	lr_means	CollecTRI	orig	665	354	233	26	0.5598290598290598								False
+guide2pharma	own_13	none	key	floor_tied	lr_means	none	fixed159	665	354	159	79	0.5971518987341772	29.0	17.0	0.6835443037974683	102.0	11.0	0.0	46.0	False
+guide2pharma	own_13	none	key	floor_tied	lr_means	none	fixed_path	665	354	101	63	0.5545112781954887	26.0	15.0	0.7063492063492063	60.0	0.0	0.0	41.0	False
+guide2pharma	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed159	665	354	159	79	0.5869462025316455	26.0	15.0	0.6645569620253164	102.0	11.0	5.0	41.0	False
+guide2pharma	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed_path	665	354	101	63	0.5515873015873016	26.0	15.0	0.7063492063492063	60.0	0.0	0.0	41.0	False
+guide2pharma	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed159	665	354	159	79	0.5766613924050633	26.0	15.0	0.6645569620253164	102.0	11.0	5.0	41.0	False
+guide2pharma	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed_path	665	354	101	63	0.5244360902255639	26.0	15.0	0.7063492063492063	60.0	0.0	0.0	41.0	False
+hpmr	own_13	none	key	released_code	lrscore	none	orig	595	402	531	79	0.22046880250924164								False
+hpmr	own_13	none	key	released_code	lrscore	TFActProfiler	orig	595	402	289	16	0.5947802197802198								False
+hpmr	own_13	none	key	released_code	lrscore	CollecTRI	orig	595	402	288	16	0.5330882352941176								False
+hpmr	own_13	none	key	floor_tied	lrscore	none	fixed159	595	402	159	79	0.5455696202531646	18.0	12.0	0.6139240506329113	127.0	2.0	0.0	30.0	False
+hpmr	own_13	none	key	floor_tied	lrscore	none	fixed_path	595	402	101	63	0.5198412698412699	16.0	9.0	0.626984126984127	76.0	0.0	0.0	25.0	False
+hpmr	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed159	595	402	159	79	0.5497626582278481	16.0	9.0	0.6012658227848101	127.0	2.0	5.0	25.0	False
+hpmr	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed_path	595	402	101	63	0.52109440267335	16.0	9.0	0.626984126984127	76.0	0.0	0.0	25.0	False
+hpmr	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed159	595	402	159	79	0.5431170886075949	16.0	9.0	0.6012658227848101	127.0	2.0	5.0	25.0	False
+hpmr	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed_path	595	402	101	63	0.5035505430242272	16.0	9.0	0.626984126984127	76.0	0.0	0.0	25.0	False
+hpmr	own_13	none	key	released_code	lr_means	none	orig	595	402	531	79	0.20957488517979164								False
+hpmr	own_13	none	key	released_code	lr_means	TFActProfiler	orig	595	402	289	16	0.5618131868131868								False
+hpmr	own_13	none	key	released_code	lr_means	CollecTRI	orig	595	402	288	16	0.5328584558823529								False
+hpmr	own_13	none	key	floor_tied	lr_means	none	fixed159	595	402	159	79	0.5463607594936709	18.0	12.0	0.6139240506329113	127.0	2.0	0.0	30.0	False
+hpmr	own_13	none	key	floor_tied	lr_means	none	fixed_path	595	402	101	63	0.5223475355054302	16.0	9.0	0.626984126984127	76.0	0.0	0.0	25.0	False
+hpmr	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed159	595	402	159	79	0.5497626582278481	16.0	9.0	0.6012658227848101	127.0	2.0	5.0	25.0	False
+hpmr	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed_path	595	402	101	63	0.52109440267335	16.0	9.0	0.626984126984127	76.0	0.0	0.0	25.0	False
+hpmr	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed159	595	402	159	79	0.5445411392405063	16.0	9.0	0.6012658227848101	127.0	2.0	5.0	25.0	False
+hpmr	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed_path	595	402	101	63	0.5073099415204678	16.0	9.0	0.626984126984127	76.0	0.0	0.0	25.0	False
+icellnet	own_13	none	key	released_code	lrscore	none	orig	738	517	656	79	0.20106179935502272								False
+icellnet	own_13	none	key	released_code	lrscore	TFActProfiler	orig	738	517	109	14	0.58796992481203								False
+icellnet	own_13	none	key	released_code	lrscore	CollecTRI	orig	738	517	109	14	0.6390977443609023								False
+icellnet	own_13	none	key	floor_tied	lrscore	none	fixed159	738	517	159	79	0.5531645569620253	14.0	6.0	0.5886075949367089	128.0	11.0	0.0	20.0	False
+icellnet	own_13	none	key	floor_tied	lrscore	none	fixed_path	738	517	101	63	0.5737259816207184	14.0	3.0	0.6111111111111112	84.0	0.0	0.0	17.0	False
+icellnet	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed159	738	517	159	79	0.5685917721518987	14.0	3.0	0.5886075949367089	128.0	11.0	3.0	17.0	False
+icellnet	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed_path	738	517	101	63	0.568295739348371	14.0	3.0	0.6111111111111112	84.0	0.0	0.0	17.0	False
+icellnet	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed159	738	517	159	79	0.5706487341772152	14.0	3.0	0.5886075949367089	128.0	11.0	3.0	17.0	False
+icellnet	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed_path	738	517	101	63	0.5737259816207184	14.0	3.0	0.6111111111111112	84.0	0.0	0.0	17.0	False
+icellnet	own_13	none	key	released_code	lr_means	none	orig	738	517	656	79	0.188162253471689								False
+icellnet	own_13	none	key	released_code	lr_means	TFActProfiler	orig	738	517	109	14	0.6082706766917293								False
+icellnet	own_13	none	key	released_code	lr_means	CollecTRI	orig	738	517	109	14	0.6345864661654136								False
+icellnet	own_13	none	key	floor_tied	lr_means	none	fixed159	738	517	159	79	0.5526898734177215	14.0	6.0	0.5886075949367089	128.0	11.0	0.0	20.0	False
+icellnet	own_13	none	key	floor_tied	lr_means	none	fixed_path	738	517	101	63	0.5720551378446115	14.0	3.0	0.6111111111111112	84.0	0.0	0.0	17.0	False
+icellnet	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed159	738	517	159	79	0.5689082278481012	14.0	3.0	0.5886075949367089	128.0	11.0	3.0	17.0	False
+icellnet	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed_path	738	517	101	63	0.5691311612364244	14.0	3.0	0.6111111111111112	84.0	0.0	0.0	17.0	False
+icellnet	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed159	738	517	159	79	0.5701740506329114	14.0	3.0	0.5886075949367089	128.0	11.0	3.0	17.0	False
+icellnet	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed_path	738	517	101	63	0.5724728487886382	14.0	3.0	0.6111111111111112	84.0	0.0	0.0	17.0	False
+italk	own_13	none	key	released_code	lrscore	none	orig	2566	1824	1889	79	0.46932652633051264								False
+italk	own_13	none	key	released_code	lrscore	TFActProfiler	orig	2566	1824	1123	49	0.6293657127655532								False
+italk	own_13	none	key	released_code	lrscore	CollecTRI	orig	2566	1824	1122	49	0.5852178709321566								False
+italk	own_13	none	key	floor_tied	lrscore	none	fixed159	2566	1824	159	79	0.6949367088607595	55.0	39.0	0.8481012658227849	48.0	17.0	0.0	94.0	False
+italk	own_13	none	key	floor_tied	lrscore	none	fixed_path	2566	1824	101	63	0.6787802840434419	49.0	27.0	0.8888888888888888	25.0	0.0	0.0	76.0	False
+italk	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed159	2566	1824	159	79	0.6824367088607595	49.0	27.0	0.810126582278481	48.0	17.0	18.0	76.0	False
+italk	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed_path	2566	1824	101	63	0.6420217209690894	49.0	27.0	0.8888888888888888	25.0	0.0	0.0	76.0	False
+italk	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed159	2566	1824	159	79	0.6575949367088607	49.0	27.0	0.810126582278481	48.0	17.0	18.0	76.0	False
+italk	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed_path	2566	1824	101	63	0.5764411027568922	49.0	27.0	0.8888888888888888	25.0	0.0	0.0	76.0	False
+italk	own_13	none	key	released_code	lr_means	none	orig	2566	1824	1889	79	0.41729491572837263								False
+italk	own_13	none	key	released_code	lr_means	TFActProfiler	orig	2566	1824	1123	49	0.5852810397902177								False
+italk	own_13	none	key	released_code	lr_means	CollecTRI	orig	2566	1824	1122	49	0.5804058808984918								False
+italk	own_13	none	key	floor_tied	lr_means	none	fixed159	2566	1824	159	79	0.6794303797468354	55.0	39.0	0.8481012658227849	48.0	17.0	0.0	94.0	False
+italk	own_13	none	key	floor_tied	lr_means	none	fixed_path	2566	1824	101	63	0.6416040100250626	49.0	27.0	0.8888888888888888	25.0	0.0	0.0	76.0	False
+italk	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed159	2566	1824	159	79	0.6773734177215189	49.0	27.0	0.810126582278481	48.0	17.0	18.0	76.0	False
+italk	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed_path	2566	1824	101	63	0.6286549707602339	49.0	27.0	0.8888888888888888	25.0	0.0	0.0	76.0	False
+italk	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed159	2566	1824	159	79	0.6604430379746835	49.0	27.0	0.810126582278481	48.0	17.0	18.0	76.0	False
+italk	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed_path	2566	1824	101	63	0.5839598997493735	49.0	27.0	0.8888888888888888	25.0	0.0	0.0	76.0	False
+lrdb	own_13	none	key	released_code	lrscore	none	orig	3228	2219	2276	79	0.5037738458081503								False
+lrdb	own_13	none	key	released_code	lrscore	TFActProfiler	orig	3228	2219	1385	52	0.6206792082636043								False
+lrdb	own_13	none	key	released_code	lrscore	CollecTRI	orig	3228	2219	1384	52	0.5982184107184108								False
+lrdb	own_13	none	key	floor_tied	lrscore	none	fixed159	3228	2219	159	79	0.7020569620253164	58.0	44.0	0.8670886075949367	40.0	17.0	0.0	102.0	False
+lrdb	own_13	none	key	floor_tied	lrscore	none	fixed_path	3228	2219	101	63	0.6934001670843776	52.0	30.0	0.9126984126984127	19.0	0.0	0.0	82.0	False
+lrdb	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed159	3228	2219	159	79	0.6882911392405063	52.0	30.0	0.8291139240506329	40.0	17.0	20.0	82.0	False
+lrdb	own_13	none	key	floor_tied	lrscore	TFActProfiler	fixed_path	3228	2219	101	63	0.641186299081036	52.0	30.0	0.9126984126984127	19.0	0.0	0.0	82.0	False
+lrdb	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed159	3228	2219	159	79	0.6704113924050633	52.0	30.0	0.8291139240506329	40.0	17.0	20.0	82.0	False
+lrdb	own_13	none	key	floor_tied	lrscore	CollecTRI	fixed_path	3228	2219	101	63	0.5939849624060151	52.0	30.0	0.9126984126984127	19.0	0.0	0.0	82.0	False
+lrdb	own_13	none	key	released_code	lr_means	none	orig	3228	2219	2276	79	0.4466879461636409								False
+lrdb	own_13	none	key	released_code	lr_means	TFActProfiler	orig	3228	2219	1385	52	0.5821022563333141								False
+lrdb	own_13	none	key	released_code	lr_means	CollecTRI	orig	3228	2219	1384	52	0.5934973434973435								False
+lrdb	own_13	none	key	floor_tied	lr_means	none	fixed159	3228	2219	159	79	0.6729430379746836	58.0	44.0	0.8670886075949367	40.0	17.0	0.0	102.0	False
+lrdb	own_13	none	key	floor_tied	lr_means	none	fixed_path	3228	2219	101	63	0.6203007518796992	52.0	30.0	0.9126984126984127	19.0	0.0	0.0	82.0	False
+lrdb	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed159	3228	2219	159	79	0.6787974683544303	52.0	30.0	0.8291139240506329	40.0	17.0	20.0	82.0	False
+lrdb	own_13	none	key	floor_tied	lr_means	TFActProfiler	fixed_path	3228	2219	101	63	0.616123642439432	52.0	30.0	0.9126984126984127	19.0	0.0	0.0	82.0	False
+lrdb	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed159	3228	2219	159	79	0.6700949367088608	52.0	30.0	0.8291139240506329	40.0	17.0	20.0	82.0	False
+lrdb	own_13	none	key	floor_tied	lr_means	CollecTRI	fixed_path	3228	2219	101	63	0.5931495405179615	52.0	30.0	0.9126984126984127	19.0	0.0	0.0	82.0	False
+common_H	common_10	none	key	released_code	lrscore	none	orig	10	8	166	79	0.45977011494252873								False
+common_H	common_10	none	key	released_code	lrscore	TFActProfiler	orig	10	8	3	0									False
+common_H	common_10	none	key	released_code	lrscore	CollecTRI	orig	10	8	3	0									False
+common_H	common_10	none	key	floor_tied	lrscore	none	fixed159	10	8	159	79	0.49375	0.0	1.0	0.5	158.0	0.0	0.0	1.0	False
+common_H	common_10	none	key	floor_tied	lrscore	none	fixed_path	10	8	101	63	0.5	0.0	0.0	0.5	101.0	0.0	0.0	0.0	False
+common_H	common_10	none	key	floor_tied	lrscore	TFActProfiler	fixed159	10	8	159	79	0.5	0.0	0.0	0.5	158.0	0.0	1.0	0.0	False
+common_H	common_10	none	key	floor_tied	lrscore	TFActProfiler	fixed_path	10	8	101	63	0.5	0.0	0.0	0.5	101.0	0.0	0.0	0.0	False
+common_H	common_10	none	key	floor_tied	lrscore	CollecTRI	fixed159	10	8	159	79	0.5	0.0	0.0	0.5	158.0	0.0	1.0	0.0	False
+common_H	common_10	none	key	floor_tied	lrscore	CollecTRI	fixed_path	10	8	101	63	0.5	0.0	0.0	0.5	101.0	0.0	0.0	0.0	False
+common_H	common_10	none	key	released_code	lr_means	none	orig	10	8	166	79	0.45977011494252873								False
+common_H	common_10	none	key	released_code	lr_means	TFActProfiler	orig	10	8	3	0									False
+common_H	common_10	none	key	released_code	lr_means	CollecTRI	orig	10	8	3	0									False
+common_H	common_10	none	key	floor_tied	lr_means	none	fixed159	10	8	159	79	0.49375	0.0	1.0	0.5	158.0	0.0	0.0	1.0	False
+common_H	common_10	none	key	floor_tied	lr_means	none	fixed_path	10	8	101	63	0.5	0.0	0.0	0.5	101.0	0.0	0.0	0.0	False
+common_H	common_10	none	key	floor_tied	lr_means	TFActProfiler	fixed159	10	8	159	79	0.5	0.0	0.0	0.5	158.0	0.0	1.0	0.0	False
+common_H	common_10	none	key	floor_tied	lr_means	TFActProfiler	fixed_path	10	8	101	63	0.5	0.0	0.0	0.5	101.0	0.0	0.0	0.0	False
+common_H	common_10	none	key	floor_tied	lr_means	CollecTRI	fixed159	10	8	159	79	0.5	0.0	0.0	0.5	158.0	0.0	1.0	0.0	False
+common_H	common_10	none	key	floor_tied	lr_means	CollecTRI	fixed_path	10	8	101	63	0.5	0.0	0.0	0.5	101.0	0.0	0.0	0.0	False
+cellcall	own_13	normalized	key	released_code	lrscore	none	orig	1126	667	687	79	0.838826199200533								True
+cellcall	own_13	normalized	key	released_code	lrscore	TFActProfiler	orig	1126	667	355	63	0.6994998912807132								True
+cellcall	own_13	normalized	key	released_code	lrscore	CollecTRI	orig	1126	667	355	63	0.7022722330941509								True
+cellcall	own_13	normalized	key	floor_tied	lrscore	none	fixed159	1126	667	159	79	0.7670886075949367	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+cellcall	own_13	normalized	key	floor_tied	lrscore	none	fixed_path	1126	667	101	63	0.7138680033416875	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellcall	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed159	1126	667	159	79	0.7131329113924051	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+cellcall	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed_path	1126	667	101	63	0.6370091896407686	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellcall	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed159	1126	667	159	79	0.7112341772151899	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+cellcall	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed_path	1126	667	101	63	0.6319966583124478	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellcall	own_13	normalized	key	released_code	lr_means	none	orig	1126	667	687	79	0.7819890906062625								True
+cellcall	own_13	normalized	key	released_code	lr_means	TFActProfiler	orig	1126	667	355	63	0.6817786475320722								True
+cellcall	own_13	normalized	key	released_code	lr_means	CollecTRI	orig	1126	667	355	63	0.7023265927375516								True
+cellcall	own_13	normalized	key	floor_tied	lr_means	none	fixed159	1126	667	159	79	0.7259493670886076	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+cellcall	own_13	normalized	key	floor_tied	lr_means	none	fixed_path	1126	667	101	63	0.6244778613199666	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellcall	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed159	1126	667	159	79	0.7050632911392405	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+cellcall	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed_path	1126	667	101	63	0.6157059314954052	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellcall	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed159	1126	667	159	79	0.7091772151898734	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+cellcall	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed_path	1126	667	101	63	0.6265664160401002	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellchatdb	own_13	normalized	key	released_code	lrscore	none	orig	1995	1403	1423	79	0.7505650994575045								True
+cellchatdb	own_13	normalized	key	released_code	lrscore	TFActProfiler	orig	1995	1403	432	63	0.6525358110723964								True
+cellchatdb	own_13	normalized	key	released_code	lrscore	CollecTRI	orig	1995	1403	432	63	0.6772271690970878								True
+cellchatdb	own_13	normalized	key	floor_tied	lrscore	none	fixed159	1995	1403	159	79	0.7670886075949367	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+cellchatdb	own_13	normalized	key	floor_tied	lrscore	none	fixed_path	1995	1403	101	63	0.7138680033416875	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellchatdb	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed159	1995	1403	159	79	0.7131329113924051	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+cellchatdb	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed_path	1995	1403	101	63	0.6370091896407686	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellchatdb	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed159	1995	1403	159	79	0.7112341772151899	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+cellchatdb	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed_path	1995	1403	101	63	0.6319966583124478	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellchatdb	own_13	normalized	key	released_code	lr_means	none	orig	1995	1403	1423	79	0.7055643459915611								True
+cellchatdb	own_13	normalized	key	released_code	lr_means	TFActProfiler	orig	1995	1403	432	63	0.6592033380651267								True
+cellchatdb	own_13	normalized	key	released_code	lr_means	CollecTRI	orig	1995	1403	432	63	0.6841958102120703								True
+cellchatdb	own_13	normalized	key	floor_tied	lr_means	none	fixed159	1995	1403	159	79	0.7259493670886076	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+cellchatdb	own_13	normalized	key	floor_tied	lr_means	none	fixed_path	1995	1403	101	63	0.6244778613199666	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellchatdb	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed159	1995	1403	159	79	0.7050632911392405	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+cellchatdb	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed_path	1995	1403	101	63	0.6157059314954052	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellchatdb	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed159	1995	1403	159	79	0.7091772151898734	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+cellchatdb	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed_path	1995	1403	101	63	0.6265664160401002	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellinker	own_13	normalized	key	released_code	lrscore	none	orig	3776	2617	2637	79	0.7052260963371305								True
+cellinker	own_13	normalized	key	released_code	lrscore	TFActProfiler	orig	3776	2617	1160	63	0.637843469201719								True
+cellinker	own_13	normalized	key	released_code	lrscore	CollecTRI	orig	3776	2617	1160	63	0.637351506995992								True
+cellinker	own_13	normalized	key	floor_tied	lrscore	none	fixed159	3776	2617	159	79	0.7670886075949367	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+cellinker	own_13	normalized	key	floor_tied	lrscore	none	fixed_path	3776	2617	101	63	0.7138680033416875	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellinker	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed159	3776	2617	159	79	0.7131329113924051	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+cellinker	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed_path	3776	2617	101	63	0.6370091896407686	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellinker	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed159	3776	2617	159	79	0.7112341772151899	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+cellinker	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed_path	3776	2617	101	63	0.6319966583124478	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellinker	own_13	normalized	key	released_code	lr_means	none	orig	3776	2617	2637	79	0.6453197216971328								True
+cellinker	own_13	normalized	key	released_code	lr_means	TFActProfiler	orig	3776	2617	1160	63	0.5989784549492845								True
+cellinker	own_13	normalized	key	released_code	lr_means	CollecTRI	orig	3776	2617	1160	63	0.6303193413494234								True
+cellinker	own_13	normalized	key	floor_tied	lr_means	none	fixed159	3776	2617	159	79	0.7259493670886076	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+cellinker	own_13	normalized	key	floor_tied	lr_means	none	fixed_path	3776	2617	101	63	0.6244778613199666	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellinker	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed159	3776	2617	159	79	0.7050632911392405	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+cellinker	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed_path	3776	2617	101	63	0.6157059314954052	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellinker	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed159	3776	2617	159	79	0.7091772151898734	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+cellinker	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed_path	3776	2617	101	63	0.6265664160401002	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellphonedb	own_13	normalized	key	released_code	lrscore	none	orig	1334	921	941	79	0.7753458251343652								True
+cellphonedb	own_13	normalized	key	released_code	lrscore	TFActProfiler	orig	1334	921	326	63	0.6869455006337135								True
+cellphonedb	own_13	normalized	key	released_code	lrscore	CollecTRI	orig	1334	921	326	63	0.6978091616874886								True
+cellphonedb	own_13	normalized	key	floor_tied	lrscore	none	fixed159	1334	921	159	79	0.7670886075949367	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+cellphonedb	own_13	normalized	key	floor_tied	lrscore	none	fixed_path	1334	921	101	63	0.7138680033416875	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellphonedb	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed159	1334	921	159	79	0.7131329113924051	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+cellphonedb	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed_path	1334	921	101	63	0.6370091896407686	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellphonedb	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed159	1334	921	159	79	0.7112341772151899	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+cellphonedb	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed_path	1334	921	101	63	0.6319966583124478	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellphonedb	own_13	normalized	key	released_code	lr_means	none	orig	1334	921	941	79	0.7267394049751829								True
+cellphonedb	own_13	normalized	key	released_code	lr_means	TFActProfiler	orig	1334	921	326	63	0.6801255356388436								True
+cellphonedb	own_13	normalized	key	released_code	lr_means	CollecTRI	orig	1334	921	326	63	0.7133200555253787								True
+cellphonedb	own_13	normalized	key	floor_tied	lr_means	none	fixed159	1334	921	159	79	0.7259493670886076	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+cellphonedb	own_13	normalized	key	floor_tied	lr_means	none	fixed_path	1334	921	101	63	0.6244778613199666	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellphonedb	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed159	1334	921	159	79	0.7050632911392405	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+cellphonedb	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed_path	1334	921	101	63	0.6157059314954052	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+cellphonedb	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed159	1334	921	159	79	0.7091772151898734	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+cellphonedb	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed_path	1334	921	101	63	0.6265664160401002	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+celltalkdb	own_13	normalized	key	released_code	lrscore	none	orig	3431	2372	2392	79	0.6670825876854543								True
+celltalkdb	own_13	normalized	key	released_code	lrscore	TFActProfiler	orig	3431	2372	1433	63	0.6088286409454292								True
+celltalkdb	own_13	normalized	key	released_code	lrscore	CollecTRI	orig	3431	2372	1433	63	0.6254431699687174								True
+celltalkdb	own_13	normalized	key	floor_tied	lrscore	none	fixed159	3431	2372	159	79	0.7670886075949367	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+celltalkdb	own_13	normalized	key	floor_tied	lrscore	none	fixed_path	3431	2372	101	63	0.7138680033416875	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+celltalkdb	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed159	3431	2372	159	79	0.7131329113924051	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+celltalkdb	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed_path	3431	2372	101	63	0.6370091896407686	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+celltalkdb	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed159	3431	2372	159	79	0.7112341772151899	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+celltalkdb	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed_path	3431	2372	101	63	0.6319966583124478	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+celltalkdb	own_13	normalized	key	released_code	lr_means	none	orig	3431	2372	2392	79	0.5948327286060626								True
+celltalkdb	own_13	normalized	key	released_code	lr_means	TFActProfiler	orig	3431	2372	1433	63	0.5718572587185726								True
+celltalkdb	own_13	normalized	key	released_code	lr_means	CollecTRI	orig	3431	2372	1433	63	0.6187232070443749								True
+celltalkdb	own_13	normalized	key	floor_tied	lr_means	none	fixed159	3431	2372	159	79	0.7259493670886076	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+celltalkdb	own_13	normalized	key	floor_tied	lr_means	none	fixed_path	3431	2372	101	63	0.6244778613199666	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+celltalkdb	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed159	3431	2372	159	79	0.7050632911392405	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+celltalkdb	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed_path	3431	2372	101	63	0.6157059314954052	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+celltalkdb	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed159	3431	2372	159	79	0.7091772151898734	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+celltalkdb	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed_path	3431	2372	101	63	0.6265664160401002	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+connectomedb2020	own_13	normalized	key	released_code	lrscore	none	orig	2306	1587	1607	79	0.6978759361123997								True
+connectomedb2020	own_13	normalized	key	released_code	lrscore	TFActProfiler	orig	2306	1587	944	63	0.6336234077437256								True
+connectomedb2020	own_13	normalized	key	released_code	lrscore	CollecTRI	orig	2306	1587	943	63	0.6263167388167388								True
+connectomedb2020	own_13	normalized	key	floor_tied	lrscore	none	fixed159	2306	1587	159	79	0.7670886075949367	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+connectomedb2020	own_13	normalized	key	floor_tied	lrscore	none	fixed_path	2306	1587	101	63	0.7138680033416875	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+connectomedb2020	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed159	2306	1587	159	79	0.7131329113924051	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+connectomedb2020	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed_path	2306	1587	101	63	0.6370091896407686	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+connectomedb2020	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed159	2306	1587	159	79	0.7112341772151899	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+connectomedb2020	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed_path	2306	1587	101	63	0.6319966583124478	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+connectomedb2020	own_13	normalized	key	released_code	lr_means	none	orig	2306	1587	1607	79	0.6320498376300616								True
+connectomedb2020	own_13	normalized	key	released_code	lr_means	TFActProfiler	orig	2306	1587	944	63	0.5991748193791326								True
+connectomedb2020	own_13	normalized	key	released_code	lr_means	CollecTRI	orig	2306	1587	943	63	0.6202020202020202								True
+connectomedb2020	own_13	normalized	key	floor_tied	lr_means	none	fixed159	2306	1587	159	79	0.7259493670886076	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+connectomedb2020	own_13	normalized	key	floor_tied	lr_means	none	fixed_path	2306	1587	101	63	0.6244778613199666	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+connectomedb2020	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed159	2306	1587	159	79	0.7050632911392405	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+connectomedb2020	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed_path	2306	1587	101	63	0.6157059314954052	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+connectomedb2020	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed159	2306	1587	159	79	0.7091772151898734	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+connectomedb2020	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed_path	2306	1587	101	63	0.6265664160401002	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+consensus	own_13	normalized	key	released_code	lrscore	none	orig	4689	3264	3284	79	0.711161357846719								True
+consensus	own_13	normalized	key	released_code	lrscore	TFActProfiler	orig	4689	3264	1387	63	0.6307305903227354								True
+consensus	own_13	normalized	key	released_code	lrscore	CollecTRI	orig	4689	3264	1386	63	0.6298275924126264								True
+consensus	own_13	normalized	key	floor_tied	lrscore	none	fixed159	4689	3264	159	79	0.7670886075949367	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+consensus	own_13	normalized	key	floor_tied	lrscore	none	fixed_path	4689	3264	101	63	0.7138680033416875	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+consensus	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed159	4689	3264	159	79	0.7131329113924051	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+consensus	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed_path	4689	3264	101	63	0.6370091896407686	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+consensus	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed159	4689	3264	159	79	0.7112341772151899	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+consensus	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed_path	4689	3264	101	63	0.6319966583124478	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+consensus	own_13	normalized	key	released_code	lr_means	none	orig	4689	3264	3284	79	0.6508916052844645								True
+consensus	own_13	normalized	key	released_code	lr_means	TFActProfiler	orig	4689	3264	1387	63	0.6041277034479451								True
+consensus	own_13	normalized	key	released_code	lr_means	CollecTRI	orig	4689	3264	1386	63	0.6279199510492027								True
+consensus	own_13	normalized	key	floor_tied	lr_means	none	fixed159	4689	3264	159	79	0.7259493670886076	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+consensus	own_13	normalized	key	floor_tied	lr_means	none	fixed_path	4689	3264	101	63	0.6244778613199666	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+consensus	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed159	4689	3264	159	79	0.7050632911392405	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+consensus	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed_path	4689	3264	101	63	0.6157059314954052	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+consensus	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed159	4689	3264	159	79	0.7091772151898734	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+consensus	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed_path	4689	3264	101	63	0.6265664160401002	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+embrace	own_13	normalized	key	released_code	lrscore	none	orig	1741	1367	1387	79	0.6576084852707776								True
+embrace	own_13	normalized	key	released_code	lrscore	TFActProfiler	orig	1741	1367	890	63	0.593865760733959								True
+embrace	own_13	normalized	key	released_code	lrscore	CollecTRI	orig	1741	1367	889	63	0.6136092855221185								True
+embrace	own_13	normalized	key	floor_tied	lrscore	none	fixed159	1741	1367	159	79	0.7670886075949367	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+embrace	own_13	normalized	key	floor_tied	lrscore	none	fixed_path	1741	1367	101	63	0.7138680033416875	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+embrace	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed159	1741	1367	159	79	0.7131329113924051	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+embrace	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed_path	1741	1367	101	63	0.6370091896407686	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+embrace	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed159	1741	1367	159	79	0.7112341772151899	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+embrace	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed_path	1741	1367	101	63	0.6319966583124478	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+embrace	own_13	normalized	key	released_code	lr_means	none	orig	1741	1367	1387	79	0.5949173537723067								True
+embrace	own_13	normalized	key	released_code	lr_means	TFActProfiler	orig	1741	1367	890	63	0.5556899099825339								True
+embrace	own_13	normalized	key	released_code	lr_means	CollecTRI	orig	1741	1367	889	63	0.6048464583573543								True
+embrace	own_13	normalized	key	floor_tied	lr_means	none	fixed159	1741	1367	159	79	0.7259493670886076	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+embrace	own_13	normalized	key	floor_tied	lr_means	none	fixed_path	1741	1367	101	63	0.6244778613199666	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+embrace	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed159	1741	1367	159	79	0.7050632911392405	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+embrace	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed_path	1741	1367	101	63	0.6157059314954052	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+embrace	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed159	1741	1367	159	79	0.7091772151898734	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+embrace	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed_path	1741	1367	101	63	0.6265664160401002	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+guide2pharma	own_13	normalized	key	released_code	lrscore	none	orig	767	447	467	79	0.7534907999478011								True
+guide2pharma	own_13	normalized	key	released_code	lrscore	TFActProfiler	orig	767	447	293	63	0.6564527260179434								True
+guide2pharma	own_13	normalized	key	released_code	lrscore	CollecTRI	orig	767	447	293	63	0.6797791580400276								True
+guide2pharma	own_13	normalized	key	floor_tied	lrscore	none	fixed159	767	447	159	79	0.7670886075949367	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+guide2pharma	own_13	normalized	key	floor_tied	lrscore	none	fixed_path	767	447	101	63	0.7138680033416875	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+guide2pharma	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed159	767	447	159	79	0.7131329113924051	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+guide2pharma	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed_path	767	447	101	63	0.6370091896407686	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+guide2pharma	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed159	767	447	159	79	0.7112341772151899	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+guide2pharma	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed_path	767	447	101	63	0.6319966583124478	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+guide2pharma	own_13	normalized	key	released_code	lr_means	none	orig	767	447	467	79	0.681162730001305								True
+guide2pharma	own_13	normalized	key	released_code	lr_means	TFActProfiler	orig	767	447	293	63	0.6036576949620428								True
+guide2pharma	own_13	normalized	key	released_code	lr_means	CollecTRI	orig	767	447	293	63	0.6538302277432713								True
+guide2pharma	own_13	normalized	key	floor_tied	lr_means	none	fixed159	767	447	159	79	0.7259493670886076	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+guide2pharma	own_13	normalized	key	floor_tied	lr_means	none	fixed_path	767	447	101	63	0.6244778613199666	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+guide2pharma	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed159	767	447	159	79	0.7050632911392405	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+guide2pharma	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed_path	767	447	101	63	0.6157059314954052	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+guide2pharma	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed159	767	447	159	79	0.7091772151898734	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+guide2pharma	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed_path	767	447	101	63	0.6265664160401002	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+hpmr	own_13	normalized	key	released_code	lrscore	none	orig	722	511	531	79	0.7104290355102498								True
+hpmr	own_13	normalized	key	released_code	lrscore	TFActProfiler	orig	722	511	365	63	0.641122674235257								True
+hpmr	own_13	normalized	key	released_code	lrscore	CollecTRI	orig	722	511	364	63	0.6908716975162158								True
+hpmr	own_13	normalized	key	floor_tied	lrscore	none	fixed159	722	511	159	79	0.7670886075949367	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+hpmr	own_13	normalized	key	floor_tied	lrscore	none	fixed_path	722	511	101	63	0.7138680033416875	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+hpmr	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed159	722	511	159	79	0.7131329113924051	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+hpmr	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed_path	722	511	101	63	0.6370091896407686	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+hpmr	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed159	722	511	159	79	0.7112341772151899	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+hpmr	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed_path	722	511	101	63	0.6319966583124478	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+hpmr	own_13	normalized	key	released_code	lr_means	none	orig	722	511	531	79	0.6613644001344237								True
+hpmr	own_13	normalized	key	released_code	lr_means	TFActProfiler	orig	722	511	365	63	0.6197834542205403								True
+hpmr	own_13	normalized	key	released_code	lr_means	CollecTRI	orig	722	511	364	63	0.6919263829562833								True
+hpmr	own_13	normalized	key	floor_tied	lr_means	none	fixed159	722	511	159	79	0.7259493670886076	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+hpmr	own_13	normalized	key	floor_tied	lr_means	none	fixed_path	722	511	101	63	0.6244778613199666	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+hpmr	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed159	722	511	159	79	0.7050632911392405	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+hpmr	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed_path	722	511	101	63	0.6157059314954052	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+hpmr	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed159	722	511	159	79	0.7091772151898734	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+hpmr	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed_path	722	511	101	63	0.6265664160401002	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+icellnet	own_13	normalized	key	released_code	lrscore	none	orig	866	636	656	79	0.7859947787552377								True
+icellnet	own_13	normalized	key	released_code	lrscore	TFActProfiler	orig	866	636	193	63	0.7101343101343102								True
+icellnet	own_13	normalized	key	released_code	lrscore	CollecTRI	orig	866	636	193	63	0.6634920634920635								True
+icellnet	own_13	normalized	key	floor_tied	lrscore	none	fixed159	866	636	159	79	0.7670886075949367	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+icellnet	own_13	normalized	key	floor_tied	lrscore	none	fixed_path	866	636	101	63	0.7138680033416875	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+icellnet	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed159	866	636	159	79	0.7131329113924051	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+icellnet	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed_path	866	636	101	63	0.6370091896407686	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+icellnet	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed159	866	636	159	79	0.7112341772151899	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+icellnet	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed_path	866	636	101	63	0.6319966583124478	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+icellnet	own_13	normalized	key	released_code	lr_means	none	orig	866	636	656	79	0.7380602417567953								True
+icellnet	own_13	normalized	key	released_code	lr_means	TFActProfiler	orig	866	636	193	63	0.7192918192918193								True
+icellnet	own_13	normalized	key	released_code	lr_means	CollecTRI	orig	866	636	193	63	0.6827838827838828								True
+icellnet	own_13	normalized	key	floor_tied	lr_means	none	fixed159	866	636	159	79	0.7259493670886076	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+icellnet	own_13	normalized	key	floor_tied	lr_means	none	fixed_path	866	636	101	63	0.6244778613199666	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+icellnet	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed159	866	636	159	79	0.7050632911392405	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+icellnet	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed_path	866	636	101	63	0.6157059314954052	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+icellnet	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed159	866	636	159	79	0.7091772151898734	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+icellnet	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed_path	866	636	101	63	0.6265664160401002	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+italk	own_13	normalized	key	released_code	lrscore	none	orig	2614	1869	1889	79	0.657234771662354								True
+italk	own_13	normalized	key	released_code	lrscore	TFActProfiler	orig	2614	1869	1148	63	0.6107087996488918								True
+italk	own_13	normalized	key	released_code	lrscore	CollecTRI	orig	2614	1869	1147	63	0.6175393896796111								True
+italk	own_13	normalized	key	floor_tied	lrscore	none	fixed159	2614	1869	159	79	0.7670886075949367	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+italk	own_13	normalized	key	floor_tied	lrscore	none	fixed_path	2614	1869	101	63	0.7138680033416875	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+italk	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed159	2614	1869	159	79	0.7131329113924051	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+italk	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed_path	2614	1869	101	63	0.6370091896407686	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+italk	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed159	2614	1869	159	79	0.7112341772151899	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+italk	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed_path	2614	1869	101	63	0.6319966583124478	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+italk	own_13	normalized	key	released_code	lr_means	none	orig	2614	1869	1889	79	0.5837191411986852								True
+italk	own_13	normalized	key	released_code	lr_means	TFActProfiler	orig	2614	1869	1148	63	0.5690293321629727								True
+italk	own_13	normalized	key	released_code	lr_means	CollecTRI	orig	2614	1869	1147	63	0.6094125226966556								True
+italk	own_13	normalized	key	floor_tied	lr_means	none	fixed159	2614	1869	159	79	0.7259493670886076	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+italk	own_13	normalized	key	floor_tied	lr_means	none	fixed_path	2614	1869	101	63	0.6244778613199666	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+italk	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed159	2614	1869	159	79	0.7050632911392405	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+italk	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed_path	2614	1869	101	63	0.6157059314954052	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+italk	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed159	2614	1869	159	79	0.7091772151898734	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+italk	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed_path	2614	1869	101	63	0.6265664160401002	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+lrdb	own_13	normalized	key	released_code	lrscore	none	orig	3268	2256	2276	79	0.6601983141568192								True
+lrdb	own_13	normalized	key	released_code	lrscore	TFActProfiler	orig	3268	2256	1404	63	0.6022868506089982								True
+lrdb	own_13	normalized	key	released_code	lrscore	CollecTRI	orig	3268	2256	1403	63	0.6171878701729449								True
+lrdb	own_13	normalized	key	floor_tied	lrscore	none	fixed159	3268	2256	159	79	0.7670886075949367	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+lrdb	own_13	normalized	key	floor_tied	lrscore	none	fixed_path	3268	2256	101	63	0.7138680033416875	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+lrdb	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed159	3268	2256	159	79	0.7131329113924051	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+lrdb	own_13	normalized	key	floor_tied	lrscore	TFActProfiler	fixed_path	3268	2256	101	63	0.6370091896407686	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+lrdb	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed159	3268	2256	159	79	0.7112341772151899	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+lrdb	own_13	normalized	key	floor_tied	lrscore	CollecTRI	fixed_path	3268	2256	101	63	0.6319966583124478	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+lrdb	own_13	normalized	key	released_code	lr_means	none	orig	3268	2256	2276	79	0.5855683527019008								True
+lrdb	own_13	normalized	key	released_code	lr_means	TFActProfiler	orig	3268	2256	1404	63	0.5591539126214742								True
+lrdb	own_13	normalized	key	released_code	lr_means	CollecTRI	orig	3268	2256	1403	63	0.6075811419095001								True
+lrdb	own_13	normalized	key	floor_tied	lr_means	none	fixed159	3268	2256	159	79	0.7259493670886076	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+lrdb	own_13	normalized	key	floor_tied	lr_means	none	fixed_path	3268	2256	101	63	0.6244778613199666	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+lrdb	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed159	3268	2256	159	79	0.7050632911392405	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+lrdb	own_13	normalized	key	floor_tied	lr_means	TFActProfiler	fixed_path	3268	2256	101	63	0.6157059314954052	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+lrdb	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed159	3268	2256	159	79	0.7091772151898734	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+lrdb	own_13	normalized	key	floor_tied	lr_means	CollecTRI	fixed_path	3268	2256	101	63	0.6265664160401002	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+common_H	common_10	normalized	key	released_code	lrscore	none	orig	168	146	166	79	0.7765168048886949								True
+common_H	common_10	normalized	key	released_code	lrscore	TFActProfiler	orig	168	146	104	63	0.645760743321719								True
+common_H	common_10	normalized	key	released_code	lrscore	CollecTRI	orig	168	146	104	63	0.6310491676345334								True
+common_H	common_10	normalized	key	floor_tied	lrscore	none	fixed159	168	146	159	79	0.7670886075949367	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+common_H	common_10	normalized	key	floor_tied	lrscore	none	fixed_path	168	146	101	63	0.7138680033416875	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+common_H	common_10	normalized	key	floor_tied	lrscore	TFActProfiler	fixed159	168	146	159	79	0.7131329113924051	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+common_H	common_10	normalized	key	floor_tied	lrscore	TFActProfiler	fixed_path	168	146	101	63	0.6370091896407686	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+common_H	common_10	normalized	key	floor_tied	lrscore	CollecTRI	fixed159	168	146	159	79	0.7112341772151899	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+common_H	common_10	normalized	key	floor_tied	lrscore	CollecTRI	fixed_path	168	146	101	63	0.6319966583124478	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+common_H	common_10	normalized	key	released_code	lr_means	none	orig	168	146	166	79	0.740142586934381								True
+common_H	common_10	normalized	key	released_code	lr_means	TFActProfiler	orig	168	146	104	63	0.6322106078203639								True
+common_H	common_10	normalized	key	released_code	lr_means	CollecTRI	orig	168	146	104	63	0.6310491676345334								True
+common_H	common_10	normalized	key	floor_tied	lr_means	none	fixed159	168	146	159	79	0.7259493670886076	79.0	60.0	1.0	0.0	20.0	0.0	139.0	True
+common_H	common_10	normalized	key	floor_tied	lr_means	none	fixed_path	168	146	101	63	0.6244778613199666	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+common_H	common_10	normalized	key	floor_tied	lr_means	TFActProfiler	fixed159	168	146	159	79	0.7050632911392405	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+common_H	common_10	normalized	key	floor_tied	lr_means	TFActProfiler	fixed_path	168	146	101	63	0.6157059314954052	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True
+common_H	common_10	normalized	key	floor_tied	lr_means	CollecTRI	fixed159	168	146	159	79	0.7091772151898734	63.0	38.0	0.8987341772151899	0.0	20.0	38.0	101.0	True
+common_H	common_10	normalized	key	floor_tied	lr_means	CollecTRI	fixed_path	168	146	101	63	0.6265664160401002	63.0	38.0	1.0	0.0	0.0	0.0	101.0	True

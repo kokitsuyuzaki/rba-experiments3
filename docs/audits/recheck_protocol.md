@@ -73,3 +73,17 @@ supp_checked_now, changed.
 Addendum (2026-12-30): `one_side_superset` is also allowed as `db_setting_strict` (one method received a union or
 superset list, the other kept its own; the lists are not identical). It was missing from the list above and was needed
 for one panel. In paper-level classes it is grouped with partial harmonisation, never with side-by-side reporting.
+
+Addendum 2 (2026-12-30, third pass; post hoc). (1) `H_pre` and `N_and_H_side_by_side` record what the materials state.
+Whether the pairs actually given to each method were identical is recorded separately in `injected_pairs_identity`
+(`demonstrated` / `reported_only` / `not_confirmed`), from released code, input files or pair counts; a database converted
+per method (one-to-one pairs for one tool, complexes for another) stays `H_pre` when the paper states one database for all.
+(2) For side-by-side panels the source of the truth (`truth_independent_of_outputs`) and whether the scored set was fixed
+across methods (`eval_set_fixed_across_methods`) are separate columns; without a script for the figure the run conditions are
+`unconfirmed` and `eval_set_post` is `not_stated`. (3) Scope pass: papers that state the list in no panel and whose
+supplement check was not recorded for every panel are re-read with supplement and code; `supp_read` is `yes`,
+`none_exists` (also when not applicable because the journal has no supplement) or `not_retrievable`; `unknown_scope` gains the
+value `no_supplement_exists`. A command line that passes no list is not a statement of the list used. (4) Versions of one
+study: records are kept; within a stratum the latest version represents the study (`version_role`), strata are ordered
+main > published_unverified > preprint_or_other > abstract_only > uncertain > excluded, and distinct articles on one method
+(protocol, successor, extension) are separate studies.

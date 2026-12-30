@@ -1,0 +1,11 @@
+pmid	layers	scope	doi	supp_checked	code_url
+35414020	scRNA	supp_not_checked	10.1038/s41556-022-00884-1	no	https://github.com/edroaldo/fusca
+36690742	spatial	supp_not_checked	10.1038/s41592-022-01728-4	no	https://github.com/zcang/COMMOT
+37827697	spatial	supp_check_not_recorded	10.1101/gr.278001.123	unknown	https://github.com/SunXQlab/ESICCC; https://github.com/SunXQlab/CCCbank
+38706319	spatial	supp_check_not_recorded	10.1093/bib/bbae202	unknown	https://github.com/Zhu-JC/IGAN
+39252099	spatial	supp_check_not_recorded	10.1186/s13059-024-03385-6	unknown	https://github.com/Ginnay/DcjComm
+39639035	spatial	supp_not_checked	10.1038/s41467-024-54973-w	no	https://github.com/ankitbioinfo/nico_tutorial
+40149878	scRNA|spatial	supp_check_not_recorded|supp_check_not_recorded	10.3390/biom15030342	unknown	https://github.com/wuzhenao/CellGAT
+41125721	scRNA|spatial	supp_check_not_recorded|supp_check_not_recorded	10.1038/s41598-025-20812-1	unknown	https://github.com/bhklab/GraphComm
+41875947	scRNA	supp_check_not_recorded	10.1016/j.jare.2026.03.046	unknown	https://github.com/olhakholod/CCIcompass
+42607674	scRNA	supp_check_not_recorded	10.1016/j.cels.2026.101703	unknown	https://github.com/federicobocci/Robust-Identification-of-Cell-cell-Communication-Heterogeneity-in-single-cells

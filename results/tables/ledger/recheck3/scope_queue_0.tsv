@@ -1,0 +1,12 @@
+pmid	layers	scope	doi	supp_checked	code_url
+33303016	spatial	supp_not_checked	10.1186/s13059-020-02214-w	no	https://github.com/xiaoyeye/GCNG
+36545790	spatial	supp_check_not_recorded	10.1093/bib/bbac563	unknown	https://github.com/QSong-github/spaCI
+37824741	spatial	supp_not_checked	10.1093/bib/bbad359	no	https://github.com/lhc17/HoloNet
+38113422	scRNA|spatial	supp_check_not_recorded|supp_check_not_recorded	10.1093/bioinformatics/btad765	unknown	https://github.com/theimagelab/entrain
+39155292	spatial	checked_main_and_supp|supp_check_not_recorded	10.1038/s41467-024-51329-2	unknown	https://github.com/JiangBioLab/DeepTalk
+39581873	scRNA|spatial	supp_check_not_recorded|supp_check_not_recorded	10.1093/bib/bbae619	unknown	https://github.com/zhangxiangz/VGAECCI
+39800874	scRNA|spatial	supp_check_not_recorded|supp_check_not_recorded	10.1093/bib/bbae716	unknown	https://github.com/pengsl-lab/CellMsg
+40481363	spatial	supp_not_checked	10.1038/s41592-025-02721-3	no	https://github.com/schwartzlab-methods/CellNEST
+41501529	spatial	supp_not_checked	10.1038/s42003-025-09413-w	no	https://github.com/jiatingyu-amss/SCILD
+42185831	scRNA	supp_check_not_recorded	10.1186/s12967-026-08033-0	unknown	https://github.com/gaopfnice/CellAL
+42804522	spatial	checked_main_and_supp|supp_not_checked	10.1371/journal.pcbi.1014835	no	https://github.com/dongwu2/paper-code

@@ -6,8 +6,9 @@ Papers coded in more than one batch are resolved claim by claim with ledger/ft_f
 (no automatic first-row rule; an unresolved duplicate stops the script).
 Strata (analysis_plan §3): main = eligible 'yes', layer peer_reviewed, full text read; reported separately:
 eligible preprints and other layers, eligible papers read from the abstract only, and 'uncertain' papers."""
+import os as _os; _REPO = _os.environ.get("RBA3_REPO", "/home/ubuntu/rba-experiments3"); _DATA = _os.environ.get("RBA3_DATA_ROOT", "/data/rba3")  # configurable roots
 import glob, pandas as pd, numpy as np
-R = "/home/ubuntu/rba-experiments3/results/tables"
+R = f"{_REPO}/results/tables"
 P = pd.concat([pd.read_csv(f, sep="\t", dtype=str).assign(batch=f.split("/")[-1][:7]) for f in sorted(glob.glob(f"{R}/ledger/ft_feature/batch*_papers.tsv"))], ignore_index=True)
 C = pd.concat([pd.read_csv(f, sep="\t", dtype=str).assign(batch=f.split("/")[-1][:7]) for f in sorted(glob.glob(f"{R}/ledger/ft_feature/batch*_claims.tsv"))], ignore_index=True)
 C["evidence_code"] = C.evidence_code.str.strip().str.upper(); C["code"] = C.code.str.strip().str.upper()
@@ -70,13 +71,13 @@ for r in d1.itertuples():
         Cr.loc[m, "d2_flag"] = "yes"; Cr.loc[m, "crossed_with"] = CROSS.get(r.key, r.crossed_with)
 # A013: single-claim rechecks named by a reader (files ledger/recheck2/*_<claim>.tsv with evidence_code_old/new and reason)
 import glob as _glob
-for f in sorted(_glob.glob(f"{R}/ledger/recheck2/*_[0-9]*_[0-9]*.tsv")):
+for f in sorted(_glob.glob(f"{R}/ledger/recheck2/*_[0-9]*_[0-9]*.tsv")) + sorted(_glob.glob(f"{R}/ledger/recheck3/*_[0-9]*_[0-9]*.tsv")):
     for r in pd.read_csv(f, sep="\t", dtype=str).itertuples():
         m = Cr.claim_id == r.claim_id; assert m.sum() == 1 and Cr.loc[m, "evidence_code"].item() == r.evidence_code_old, r.claim_id
         Cr.loc[m, "evidence_code"] = r.evidence_code_new; Cr.loc[m, "d2_flag"] = np.nan
         for col in ["endpoint_matches_claim", "independent_truth", "circular_truth"]: Cr.loc[m, col] = getattr(r, col)
-        Cr.loc[m, "p_subtype"] = "confounded_ablation" if r.evidence_code_new == "P" else np.nan
-        Cr.loc[m, "recheck_note"] = "recoded after rereading (A013): " + r.reason
+        Cr.loc[m, "p_subtype"] = (getattr(r, "p_subtype", None) or "confounded_ablation") if r.evidence_code_new == "P" else np.nan
+        Cr.loc[m, "recheck_note"] = ("recoded after rereading (third pass): " if "recheck3" in f else "recoded after rereading (second pass): ") + r.reason
 v_ok = set(ver[ver.status == "confirmed"].key); v_un = set(ver[ver.status == "unverified_published"].key)
 for r in ver[ver.status == "not_in_published"].itertuples():   # found in the preprint only; supplement of the published version not read
     m = Cr.claim_id == r.item_id; assert m.sum() == 1
@@ -102,6 +103,12 @@ _pub = set(Pr[Pr.layer == "peer_reviewed"].method_name.fillna("").str.lower()) -
 Pr["same_method_has_peer_reviewed_record"] = (Pr.layer != "peer_reviewed") & Pr.method_name.fillna("").str.lower().isin(_pub)   # versions kept as separate records, never summed across strata
 Cr = Cr.merge(Pr[["key", "stratum", "layer", "access", "version_read"]], on="key", how="left")
 _n = Cr.groupby("key").size()
+# A014: versions of one study
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from versions import study_roles
+_vr = study_roles("component", Pr.set_index("key").stratum)
+Pr["study_id"] = Pr.key.map(_vr.study_id); Pr["version_role"] = Pr.key.map(_vr.version_role)
+Cr["study_id"] = Cr.key.map(_vr.study_id); Cr["version_role"] = Cr.key.map(_vr.version_role)
 Pr["n_claims"] = Pr.key.map(_n).fillna(0).astype(int)   # recounted from the resolved claims, so that a renumbered claim is not lost
 Pr.to_csv(f"{R}/ledger/ft_feature_papers_resolved.tsv", sep="\t", index=False)
 Cr.to_csv(f"{R}/ledger/ft_feature_claims_resolved.tsv", sep="\t", index=False)
@@ -120,6 +127,8 @@ def rates(df, label):
 main = Cr[Cr.stratum == "main"]
 rows = [rates(main, "claims: main (eligible, peer-reviewed, full text)"),
         rates(Cr[Cr.stratum == "preprint_or_other"], "claims: eligible preprints and other layers (separate)"),
+        rates(Cr[(Cr.stratum == "preprint_or_other") & (Cr.version_role != "earlier_version_same_stratum")], "claims: eligible preprints and other layers, one record per study (latest version)"),
+        rates(Cr[(Cr.stratum == "preprint_or_other") & (Cr.version_role == "representative")], "claims: eligible preprints and other layers, studies with no version in a higher stratum"),
         rates(Cr[Cr.stratum == "published_unverified"], "claims: peer-reviewed, only a preprint read, published version not obtained (separate)"),
         rates(Cr[Cr.stratum.isin(["main", "published_unverified"])], "claims: main plus published-unverified (sensitivity)"),
         rates(main.assign(evidence_code=main.evidence_code_as_coded), "claims: main, evidence codes as first coded (before the recheck)"),

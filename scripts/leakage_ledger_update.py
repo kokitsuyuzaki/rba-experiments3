@@ -3,8 +3,9 @@
 Being listed in a database, one list being specified for all methods, and explicit addition of the evaluated pairs
 are recorded as separate rows; reuse for training is route A. Source: ledger/recheck2/leakage_routeD_audit.tsv.
 Idempotent: rows of route D* are rebuilt from the audit file each time."""
+import os as _os; _REPO = _os.environ.get("RBA3_REPO", "/home/ubuntu/rba-experiments3"); _DATA = _os.environ.get("RBA3_DATA_ROOT", "/data/rba3")  # configurable roots
 import pandas as pd
-R = "/home/ubuntu/rba-experiments3/results/tables"
+R = f"{_REPO}/results/tables"
 L = pd.read_csv(f"{R}/leakage_ledger.tsv", sep="\t", dtype=str); A = pd.read_csv(f"{R}/ledger/recheck2/leakage_routeD_audit.tsv", sep="\t", dtype=str)
 keep = L[~L.exposure_route.str.startswith("D")].copy()
 ITEM = {"D1_listed": "D_listed", "D2_common_list": "D_common", "D3_explicit_addition": "D_added"}

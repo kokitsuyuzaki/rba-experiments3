@@ -5,13 +5,14 @@ Usage: python -I scripts/pilot/drat_union.py --panel {check20|union} --procs 16 
 Out:   /data/rba3/processed/liuA3_drat/<panel>_seed<seed>.tsv
 Note:  the original script uses `random`/numpy shuffles without a seed; we seed per LR pair.
 """
+import os as _os; _REPO = _os.environ.get("RBA3_REPO", "/home/ubuntu/rba-experiments3"); _DATA = _os.environ.get("RBA3_DATA_ROOT", "/data/rba3")  # configurable roots
 import argparse, hashlib, random, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
-Z = Path("/data/rba3/raw/liu2022_zenodo/extract/laputaliu-CCI_evaluation-8630647")
+Z = Path(f"{_DATA}/raw/liu2022_zenodo/extract/laputaliu-CCI_evaluation-8630647")
 sys.path.insert(0, str(Z / "scripts"))
 import prepare_ip_dis_sinkhorn2 as pid  # noqa: E402  authors' code
 import ot  # noqa: E402
@@ -27,8 +28,8 @@ class _OTShim:  # env patch: POT>=0.9 sinkhorn2 returns a scalar; the authors' c
 pid.ot, pid.np, pid.pd, pid.random = _OTShim(), np, pd, random  # module expects these as globals from __main__
 
 A3 = Z / "example_data/ST_A3_GSM4797918/data/processed"
-DB = Path("/data/rba3/processed/db")
-OUT = Path("/data/rba3/processed/liuA3_drat"); OUT.mkdir(parents=True, exist_ok=True)
+DB = Path(f"{_DATA}/processed/db")
+OUT = Path(f"{_DATA}/processed/liuA3_drat"); OUT.mkdir(parents=True, exist_ok=True)
 G = {}
 
 

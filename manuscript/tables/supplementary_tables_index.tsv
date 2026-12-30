@@ -1,19 +1,19 @@
 table	title	rows	source
 S1	Lead cases: claim, comparison, handling of the list, dependence of evidence, provenance, finding	11	results/tables/main_audit_table.tsv
 S2	Papers comparing methods: eligibility, origin (search and screening, or cross-check from the component papers), publication type, version read, stratum	204	results/tables/ledger/ft_between_papers_resolved.tsv
-S3	Comparison panels of eligible papers: handling of the list (after the second reading), per-method inputs, gene restriction, candidate pair list before inference, evaluation set after running, quotes, inference input, scope of material for panels without a stated list, stratum	533	results/tables/ledger/ft_between_panels_resolved.tsv
+S3	Comparison panels of eligible papers: handling of the list (after the second reading and the third pass on supplements and code; side-by-side panels with reported vs demonstrated sharing), per-method inputs, gene restriction, candidate pair list before inference, evaluation set after running, quotes, inference input, scope of material for panels without a stated list, stratum	533	results/tables/ledger/ft_between_panels_resolved.tsv
 S4	Collated comparison panels of nine papers	36	results/tables/collation_panels.tsv
 S5	Dependence of evaluation evidence on the inputs, per evaluation; for evaluated pairs, prior listing (D_listed), one list for all methods (D_common) and explicit addition (D_added) are separate rows	17	results/tables/leakage_ledger.tsv
 S6	Papers proposing components: eligibility, access and analysis stratum (duplicates resolved; see S24)	336	results/tables/ledger/ft_feature_papers_resolved.tsv
 S7	Component claims: evidence code, kind of component, quotes, stratum (duplicates resolved; see S24)	1471	results/tables/ledger/ft_feature_claims_resolved.tsv
-S8	Rates of direct tests with bounds: main analysis (peer-reviewed, published version read in full), other strata, sensitivity analyses, codes before the recheck; by kind of component (main)	34	results/tables/ablation_rates.tsv
+S8	Rates of direct tests with bounds: main analysis (peer-reviewed, published version read in full), other strata, sensitivity analyses, codes before the recheck; by kind of component (main)	36	results/tables/ablation_rates.tsv
 S9	SingleCellSignalR Table S2: rows collated against list versions	48	results/tables/r185_tableS2_rows.tsv
 S10	CellCall Table S3 recomputed	5	results/tables/cellcall_tableS3_reagg.tsv
 S11	Liu et al. distance enrichment scores recomputed	16	results/tables/liu2022_A3_des_reagg.tsv
 S12	Two methods x two lists on the intestinal sample: native, shared and decomposed differences; strict decomposition only with identical input (list_a = mono)	8	results/tables/pilot_db_cross.tsv
 S13	CellChat trimean gain with native and shared lists	4	results/tables/pilot_db_feature.tsv
-S14	Testis reimplementation: AUROC per list, score, transcription-factor term, addition and evaluation set	504	results/tables/tx1_auc.tsv
-S15	Testis reimplementation: transcription-factor term gains	24	results/tables/tx1_db_feature.tsv
+S14	Testis reimplementation as first run (matching by name, pairs added as written, first handling of pairs without output): AUROC per list, score, transcription-factor term, addition and evaluation set; superseded by S41-S43 and kept for traceability	504	results/tables/tx1_auc.tsv
+S15	Testis reimplementation as first run: transcription-factor term gains; superseded by S42	24	results/tables/tx1_db_feature.tsv
 S16	Proximity experiment	30	results/tables/sp1_spatial.tsv
 S17	Multimer experiment	90	results/tables/mx1_multimer.tsv
 S18	Multimer experiment: random-thinning control	180	results/tables/mx1_matched_control.tsv
@@ -25,7 +25,7 @@ S23	Papers comparing methods: panel and paper counts by stratum, inference-input
 S24	Papers proposing components coded in two batches: claim-by-claim resolution	51	results/tables/ledger/ft_feature_resolution.tsv
 S25	Direct claims also tested in a factorial design (secondary flag): what the component was crossed with, with quotes	15	results/tables/ablation_d2_flag.tsv
 S26	scTensor simulation rerun evaluated with the original evaluation code: AUCPR per true pattern (rounded to 2 decimals), the unit of the original Fig. 3a	450	results/tables/sx1_origeval_aucpr.tsv
-S27	Component claims recoded, or left unchanged for lack of verification, after rereading the direct tests (post hoc)	19	results/tables/ablation_recheck_changes.tsv
+S27	Component claims recoded, or left unchanged for lack of verification, after rereading the direct tests (post hoc)	20	results/tables/ablation_recheck_changes.tsv
 S28	Recheck of direct tests against the original papers: decisions and quotes (post hoc)	47	results/tables/ledger/recheck/d1_recheck.tsv
 S29	Published versions checked for records first read as preprints; records read as author manuscripts or abstracts (post hoc)	103	results/tables/ledger/recheck/version_check.tsv
 S30	Intestinal sample: ligand-receptor keys actually given to the two methods, per list	4	results/tables/pilot_input_keys.tsv
@@ -39,3 +39,22 @@ S37	Intestinal sample: panel names that neither method can output, with all pare
 S38	Intestinal sample: pairs given to each run and panel rows matched at evaluation, by name and by key	18	results/tables/pilot_evalset_matching.tsv
 S39	Shared list: pairs whose CellChat displayed name differs from the gene names	26	results/tables/pilot_shared_name_mismatch.tsv
 S40	Intestinal sample: counts behind the evaluation-set analysis	17	results/tables/pilot_evalset_summary.tsv
+S41	Testis reimplementation, corrected conditions (matching by composition key, pairs added in the method's notation, pairs without a score tied at one floor on the fixed sets, released-code handling on the released-code set): AUROC per list with the numbers of scored and unscored pairs and the ceiling (post hoc)	504	results/tables/tx1_auc_primary.tsv
+S42	Testis reimplementation, corrected conditions: change from the transcription-factor term, within each list first, then median and range over 13 lists; the 10 common pairs separately	24	results/tables/tx1_db_feature_primary.tsv
+S43	Testis reimplementation: effect of each correction step on the AUROC without the term and on the change from the term	16	results/tables/tx1_steps.tsv
+S44	Testis reimplementation: every named condition (addition x matching x handling of missing pairs x evaluation set), 13 lists and the common list separately; orig_code is the first implementation, released_code the handling of the released code, floor_tied the corrected handling	192	results/tables/tx1_rescore_summary.tsv
+S45	Testis reimplementation, pairs not added, 159 labelled pairs: scored supported and unsupported pairs, ceiling of the AUROC, and values under the tied floor (auc) and under the first implementation (auc_orig_code)	28	results/tables/tx1_ceiling_check.tsv
+S46	Testis reimplementation: the four labelled pairs with a receptor complex, per run: form in the list given, output rows, raw scores and reason for absence	336	results/tables/tx1_wnt_pairs.tsv
+S47	Coverage of the 159 labelled pairs by each list: exact name, composition key and subunit containment	13	results/tables/tx1_resource_coverage_key.tsv
+S48	Testis reimplementation: Spearman coefficients of Fig. 7a-b as first run and under the corrected conditions	6	results/tables/tx1_coverage_correlation.tsv
+S49	Intestinal sample: differences between methods and lists on every evaluation set, matched by displayed name and by independent keys (post hoc)	28	results/tables/pilot_keys_gaps.tsv
+S50	Intestinal sample: evaluation sets under exclusion by name and by gene composition, tail sizes	14	results/tables/pilot_keys_sets.tsv
+S51	Intestinal sample: panel names that CellChat also displays with another gene composition	30	results/tables/pilot_keys_name_vs_composition.tsv
+S52	Intestinal sample: rows excluded by name or by composition, with parent complexes traced by genes	408	results/tables/pilot_keys_excluded.tsv
+S53	Intestinal sample: panel rows matched per run by name and by independent key	18	results/tables/pilot_keys_matching.tsv
+S54	Intestinal sample: counts behind the key analysis, including the duplicate rule of the shared list	23	results/tables/pilot_keys_summary.tsv
+S55	Comparison panels recoded in the third pass from supplements and released code (post hoc)	23	results/tables/between_scope_recheck_changes.tsv
+S56	Side-by-side panels of three papers: sharing reported vs identity of the injected pairs demonstrated; source of truth vs fixed evaluation set	4	results/tables/ledger/recheck3/side_by_side_evidence.tsv
+S57	Records that are versions of one study, and distinct articles on one method (not merged)	126	results/tables/ledger/recheck3/version_groups.tsv
+S58	Two preprint versions of one study: matched claims and panels with the codes of each record	12	results/tables/ledger/recheck3/version_claim_concordance.tsv
+S59	The 159 labelled pairs in the lists of two papers under exact, key and subunit-containment definitions	14	results/tables/ledger/recheck3/label_listing_by_definition.tsv
